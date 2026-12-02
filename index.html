@@ -167,6 +167,14 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-item
 .sw2 input::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .15s}
 .sw2 input:checked{background:var(--acc)}.sw2 input:checked::after{inset-inline-start:21px}
 .kindseg{height:32px}.kindseg button{padding:0 10px;font-size:var(--f12);font-weight:600}
+.pv{border-collapse:collapse;width:100%;font-size:13px}.pv th,.pv td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.pv th{font-size:var(--f12);color:var(--mute);font-weight:600}.pv td{unicode-bidi:plaintext}
+.pvw{overflow:auto;max-height:220px;border:1px solid var(--line);border-radius:var(--r)}
+.g td.rh.pk{font-size:16px;color:var(--mute)}.g td.rh.pk.on{color:var(--warn)}
+#pickbar{position:fixed;left:50%;bottom:136px;transform:translateX(-50%);z-index:45;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:6px 6px 6px 18px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+[dir=rtl] #pickbar{padding:6px 18px 6px 6px}
+.ib.s{position:relative}.ib.s::after{content:'';position:absolute;inset:-6px}
+.updbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:14px;font-weight:600}
+[dir=rtl] .updbar{padding:6px 16px 6px 6px}
 button.btn[disabled]{opacity:.35;cursor:default}
 #login{position:fixed;inset:0;z-index:120;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #login .lc{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
@@ -246,6 +254,8 @@ button.btn[disabled]{opacity:.35;cursor:default}
   </div>
 </div>
 <textarea id="kb" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sheet"></textarea>
+<div id="pickbar" hidden><span id="pkT"></span><button class="btn sm danger" id="pkDel"></button><button class="btn sm" id="pkX"></button></div>
+<input type="file" id="stuFile" accept=".xlsx,.csv,.txt,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 <input id="ed" hidden autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <div class="kp ul" id="kp" hidden>
   <div class="kph" id="kph" data-l="numpad"></div>
@@ -259,7 +269,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP='Marks', VER='1.0.0';
+const APP='Marks', VER='1.1.0';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -310,6 +320,10 @@ en:{courses:'Courses',newCourse:'New course',students:'Students',studentsL:'stud
  account:'Account',signOut:'Sign out',ownerIs:e=>`Owner: ${e}`,yourRole:r=>`Your access: ${r}`,onlyOwner:'Only the course owner can do this',viewOnly:'View only — you can’t change marks in this course',
  synced:'Synced',offline:'Offline — changes are kept on this iPad and sync later',saveErr:'Not saved: you don’t have permission for this change',leave:'Remove me from this course',
  delCourseCloud:'The course, its students and marks are deleted for everyone it is shared with.',restoredN:n=>`${n} courses restored`,fileReady:'File ready',saveFiles:'Save to Files or share',
+ newVer:v=>`New version ${v}`,updNow:'Update',
+ impS:'Import from file (Excel / CSV)',impSNote:'An Excel (.xlsx) or CSV file — for example the participants list downloaded from Moodle. Moodle groups become sections.',impSCols:'Which column is which',colId:'University ID',colName:'Name',colName2:'Second name column (optional, e.g. last name)',colSec:'Section / group',colNone:'— none —',impSPrev:'Preview',
+ impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
+ delOne:'Delete this student',pickMany:'Select several students to delete',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
  cats:['Participation','Exercises','Midterm','Final'],
  K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['⌘I','Import from Grade'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
 ar:{courses:'المساقات',newCourse:'مساق جديد',students:'الطلاب',studentsL:'طالب',weights:'الأوزان',export:'تصدير',numpad:'لوحة الأرقام',addCol:'عمود',addWeek:'جلسة',
@@ -356,6 +370,10 @@ ar:{courses:'المساقات',newCourse:'مساق جديد',students:'الطل�
  account:'الحساب',signOut:'تسجيل الخروج',ownerIs:e=>`المالك: ${e}`,yourRole:r=>`صلاحيتك: ${r}`,onlyOwner:'هذا لمالك المساق فقط',viewOnly:'عرض فقط — لا يمكنك تعديل الدرجات في هذا المساق',
  synced:'متزامن',offline:'بدون إنترنت — التعديلات محفوظة على الآيباد وتُرفع لاحقاً',saveErr:'لم يُحفظ: لا تملك صلاحية هذا التعديل',leave:'إزالتي من هذا المساق',
  delCourseCloud:'سيُحذف المساق وطلابه ودرجاته عند كل من يشاركه.',restoredN:n=>`تمت استعادة ${n} مساق`,fileReady:'الملف جاهز',saveFiles:'حفظ في الملفات أو مشاركة',
+ newVer:v=>`إصدار جديد ${v}`,updNow:'تحديث',
+ impS:'استيراد من ملف (Excel / CSV)',impSNote:'ملف Excel (.xlsx) أو CSV — مثل قائمة المشاركين المحمّلة من مودل. المجموعات في مودل تصبح شُعباً.',impSCols:'أي عمود لأي خانة',colId:'الرقم الجامعي',colName:'الاسم',colName2:'عمود اسم ثانٍ (اختياري، مثل اسم العائلة)',colSec:'الشعبة / المجموعة',colNone:'— لا شيء —',impSPrev:'معاينة',
+ impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
+ delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب للحذف',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
  cats:['المشاركة','التمارين','الامتحان النصفي','النهائي'],
  K:[['الأسهم','التنقل بين الخلايا'],['⇧ الأسهم','توسيع التحديد'],['⌘ الأسهم','القفز إلى الطرف'],['Return · ⇧ Return','الطالب التالي / السابق'],['Tab · ⇧ Tab','العمود التالي / السابق'],['الكتابة','استبدال قيمة الخلية'],['F2 · ⌃U · نقرتان','تعديل الخلية'],['Delete','مسح الدرجات المحددة'],['⌘C · ⌘X · ⌘V','نسخ وقص ولصق (مع الإكسل وNumbers)'],['⌘D','تعبئة للأسفل'],['⌘A','تحديد الكل'],['⌥↑ · ⌥↓','ترتيب حسب هذا العمود'],['⌘Z · ⇧⌘Z','تراجع، إعادة'],['⌘F','بحث'],['⌘1 – ⌘4','الدرجات · المشاركة · النتيجة · التحليل'],['⌘L','قفل الشيت أو فتحه'],['⌘I','استيراد من Grade'],['N','لوحة الأرقام'],['?','هذه القائمة'],['Esc','إغلاق، أو إلغاء التحديد']]}};
 const t=(k,...a)=>{const v=(L[UI.lang]||L.en)[k]??L.en[k];return typeof v==='function'?v(...a):v};
@@ -532,7 +550,7 @@ function render(){
   const secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),cur=UI.sec&&UI.sec[c.id];
   $('#secs').innerHTML=secs.length>1?[`<button class="chip${!cur?' on':''}" data-sec="">${t('all')} · ${c.students.length}</button>`,...secs.map(x=>`<button class="chip${cur===x?' on':''}" data-sec="${esc(x)}">${esc(x)} · ${c.students.filter(s=>s.sec===x).length}</button>`)].join(''):'';
   const gw=$('#gw');
-  if(!c.students.length){gw.innerHTML=`<div class="empty"><span class="t24">${t('noStudents')}</span><span>${t('noStudentsMsg')}</span><button class="btn dark" data-act="addS">${t('addStudents')}</button></div>`;finish();return}
+  if(!c.students.length){gw.innerHTML=`<div class="empty"><span class="t24">${t('noStudents')}</span><span>${t('noStudentsMsg')}</span><div class="row" style="align-items:center"><button class="btn dark" data-act="addS">${t('addStudents')}</button><button class="btn" data-act="impS">${t('impS')}</button></div></div>`;finish();return}
   if(sh==='a'){renderAnalysis(c);finish();return}
   if(sh==='p'&&!nw){gw.innerHTML=`<div class="empty"><span class="t24">${t('noWeeks')}</span><span>${t('noWeeksMsg')}</span><button class="btn dark" data-act="addC">${t('addWeeks')}</button></div>`;finish();return}
   const Lp=stickyOff();
@@ -557,7 +575,7 @@ function render(){
     hd+=`<th${v.k==='c'&&!isAct(c,v.col)?` title="${esc(t('notCounted'))}"`:''} class="${so&&so.key===v.key?'sorted':''}${v.col&&v.col.date?' ses':''}${v.k==='c'&&!isAct(c,v.col)?' inact':''}${st}" data-c="${i}"${v.k==='sub'&&!st?` style="background-color:var(--k${v.cat.k})"`:''}><span class="n" dir="auto">${esc(name)}</span><span class="m">${esc(meta)}${arrow}</span></th>`;
   });
   let body='';
-  ROWS.forEach((s,r)=>{body+=`<tr><td class="rh st" style="inset-inline-start:0" data-rh="${r}">${r+1}</td>`+VC.map((v,i)=>cellHTML(c,s,v,r,i,Lp)).join('')+'</tr>'});
+  ROWS.forEach((s,r)=>{body+=`<tr>${rhCell(s,r)}`+VC.map((v,i)=>cellHTML(c,s,v,r,i,Lp)).join('')+'</tr>'});
   gw.innerHTML=`<table class="g" id="g">${cg}<thead><tr class="band">${band}</tr><tr class="hd">${hd}</tr></thead><tbody>${body}</tbody><tfoot><tr>${footHTML(c,Lp)}</tr></tfoot></table>`;
   finish();
 }
@@ -604,7 +622,7 @@ function renderProg(){
 function refreshRow(r){
   const c=C(),s=ROWS[r],tr=$('#g')?.tBodies[0].rows[r];if(!tr)return;
   CS=ACT=null;const Lp=stickyOff(),sel0=[...tr.cells].map(td=>td.className.match(/\b(sel|act|hl)\b/g)||[]);
-  tr.innerHTML=`<td class="rh st" style="inset-inline-start:0" data-rh="${r}">${r+1}</td>`+VC.map((v,i)=>cellHTML(c,s,v,r,i,Lp)).join('');
+  tr.innerHTML=rhCell(s,r)+VC.map((v,i)=>cellHTML(c,s,v,r,i,Lp)).join('');
   [...tr.cells].forEach((td,i)=>sel0[i]&&td.classList.add(...sel0[i]));
 }
 function refreshFoot(){const tf=$('#g')?.tFoot;if(tf)tf.rows[0].innerHTML=footHTML(C(),stickyOff())}
@@ -714,7 +732,7 @@ function pasteText(tx){
 /* ---------- sort, sheets, lock ---------- */
 function setSort(key,dir){const c=C(),sh=SH();c.sort[sh]=dir?{key,dir}:null;save();const s=ROWS[sel.r];render();if(s){const r=ROWS.indexOf(s);if(r>=0)go(r,sel.c)}
   const v=VC.find(x=>x.key===key);if(dir)toast(t('sortedBy',colTitle(v),sortKind(v)==='txt'?(dir>0?(rtl()?'أ ← ي':'A → Z'):(rtl()?'ي ← أ':'Z → A')):(rtl()?(dir>0?'تصاعدي':'تنازلي'):(dir>0?'low → high':'high → low'))));else toast(t('orig'))}
-function setSheet(sh){if(SH()===sh)return;endEdit(true);closeTip();const s=ROWS[sel.r];UI.sheet=sh;saveUI();render();if(sh!=='a'){const r=s?ROWS.indexOf(s):0;go(Math.max(0,r),1)}focusKb()}
+function setSheet(sh){if(SH()===sh)return;if(PICK)endPick(true);endEdit(true);closeTip();const s=ROWS[sel.r];UI.sheet=sh;saveUI();render();if(sh!=='a'){const r=s?ROWS.indexOf(s):0;go(Math.max(0,r),1)}focusKb()}
 function toggleLock(){const c=C(),sh=LK();if(!c)return;if(!isOwner(c)){toast(t('onlyOwner'));return}c.lock[sh]=!c.lock[sh];save();render();toast(t(c.lock[sh]?'lockedOn':'lockedOff'));focusKb()}
 
 /* ---------- keyboard ---------- */
@@ -727,8 +745,9 @@ kb.addEventListener('keydown',e=>{
   if(k==='Enter'){e.preventDefault();return go(sel.r+(e.shiftKey?-1:1),sel.c)}
   if(k==='Tab'){e.preventDefault();return go(sel.r,sel.c+(e.shiftKey?-1:1))}
   if(k==='Home'){e.preventDefault();return go(m?0:sel.r,0)}if(k==='End'){e.preventDefault();return go(m?ROWS.length-1:sel.r,VC.length-1)}
+  if((k==='Backspace'||k==='Delete')&&m){e.preventDefault();const {r0,r1,c0,c1}=rng4();if(c0===0&&c1===VC.length-1)return askDelete(ROWS.slice(r0,r1+1).map(x=>x.id));return}
   if(k==='Backspace'||k==='Delete'){e.preventDefault();return clearSel()}
-  if(k==='Escape'){e.preventDefault();sel.ar=sel.r;sel.ac=sel.c;return paintSel()}
+  if(k==='Escape'){e.preventDefault();if(PICK){endPick();return}sel.ar=sel.r;sel.ac=sel.c;return paintSel()}
   if(k==='F2'||(e.ctrlKey&&code==='KeyU')){e.preventDefault();return startEdit(null,false)}
   if(m&&code==='KeyZ'){e.preventDefault();return undo(e.shiftKey)}
   if(m&&code==='KeyY'){e.preventDefault();return undo(true)}
@@ -757,13 +776,15 @@ gw.addEventListener('pointerdown',e=>{
   const td=e.target.closest('td[data-r]'),rh=e.target.closest('td[data-rh]');downTd=td;
   if(editing&&!e.target.closest('#ed'))endEdit(true,true);
   if(td){const r=+td.dataset.r,c=+td.dataset.c;wasAct=r===sel.r&&c===sel.c&&sel.ar===r&&sel.ac===c;go(r,c,e.shiftKey);if(e.pointerType==='mouse'){drag=true;gw.setPointerCapture(e.pointerId)}focusKb()}
-  else if(rh){const r=+rh.dataset.rh;sel.r=r;sel.ar=r;sel.ac=0;sel.c=VC.length-1;paintSel();focusKb()}
+  else if(rh&&!PICK){const r=+rh.dataset.rh;if(!e.shiftKey)sel.ar=r;sel.r=r;sel.ac=0;sel.c=VC.length-1;paintSel();focusKb()}
 });
 gw.addEventListener('mousedown',e=>{if(e.target.closest('td,th'))e.preventDefault()});
 gw.addEventListener('pointermove',e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('td[data-r]');if(el){sel.r=+el.dataset.r;sel.c=+el.dataset.c;paintSel()}});
 gw.addEventListener('pointerup',()=>{drag=false});
 gw.addEventListener('click',e=>{
   if(e.target.closest('[data-act="addS"]'))return dlgStudents();
+  if(e.target.closest('[data-act="impS"]'))return pickStudentsFile();
+  const rhc=e.target.closest('td[data-rh]');if(rhc){rowTap(+rhc.dataset.rh,rhc,e.shiftKey);return}
   if(e.target.closest('[data-act="addC"]'))return dlgCol();
   const td=e.target.closest('td[data-r]')||(e.target===gw?downTd:null);
   if(td&&VC[+td.dataset.c]?.k==='f100'&&!e.shiftKey){startEdit();return}
@@ -824,6 +845,7 @@ function parseStudents(tx){
 function dlgStudents(pre){
   if(!guard())return;const c=C(),secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))];
   dlg(t('addStudents'),`
+    <div class="row" style="align-items:center"><button class="btn" id="aimp">${ic('upl')}${t('impS')}</button></div><span class="note" style="margin-top:-6px">${t('impSNote')}</span>
     <div class="row"><div class="fld" style="flex:0 0 140px"><span class="lab">${t('uid')}</span><input type="text" id="aid" inputmode="numeric" autofocus></div><div class="fld"><span class="lab">${t('name')}</span><input type="text" id="anm" dir="auto"></div><div class="fld" style="flex:0 0 96px"><span class="lab">${t('sec')}</span><input type="text" id="asc" list="secl" value="${esc(secs[0]||'')}"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
     <div><button class="btn sm" id="add1">${t('addOne')}</button> <span class="note" id="added"></span></div>
     <div class="fld"><span class="lab">${t('pasteList')}</span><textarea id="alist" rows="6" placeholder="12023041	أحمد خالد النجار	101">${esc(pre||'')}</textarea><span class="note" id="aprev"></span></div>`,
@@ -832,6 +854,7 @@ function dlgStudents(pre){
       if(sid&&c.students.some(s=>s.sid===sid)){toast(t('dupId'));return}
       snap();c.students.push({id:uid(),sid,name,sec});save();render();d.querySelector('#added').textContent=t('addedX',name||sid);d.querySelector('#aid').value='';d.querySelector('#anm').value='';d.querySelector('#aid').focus()};
     d.querySelector('#add1').onclick=add1;
+    d.querySelector('#aimp').onclick=()=>pickStudentsFile();
     d.querySelector('#anm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add1()}});
     d.querySelector('#aid').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();d.querySelector('#anm').focus()}});
     const prev=()=>{const P=parseStudents(d.querySelector('#alist').value),dup=P.filter(s=>s.sid&&c.students.some(x=>x.sid===s.sid)).length;d.querySelector('#aprev').textContent=P.length?t('found',P.length,dup):''};
@@ -1023,6 +1046,123 @@ function drawHist(c,D){
 }
 
 
+/* ---------- students: delete (row menu, multi-select) ---------- */
+let PICK=null;
+function rhCell(s,r){if(PICK){const on=PICK.has(s.id);return `<td class="rh st pk${on?' on':''}" style="inset-inline-start:0" data-rh="${r}">${on?'☑':'☐'}</td>`}return `<td class="rh st" style="inset-inline-start:0" data-rh="${r}">${r+1}</td>`}
+function pickBar(){const b=$('#pickbar');if(!PICK){b.hidden=true;return}b.hidden=false;$('#pkT').textContent=PICK.size?'':t('pickHint');$('#pkDel').textContent=t('delSel',PICK.size);$('#pkDel').disabled=!PICK.size;$('#pkX').textContent=t('cancel')}
+function startPick(ids){PICK=new Set(ids);render();pickBar()}
+function endPick(quiet){PICK=null;pickBar();if(!quiet)render()}
+let lastPick=-1;
+function rowTap(r,el,shift){
+  const s=ROWS[r];if(!s)return;
+  if(PICK){if(shift&&lastPick>=0){const a=Math.min(lastPick,r),b=Math.max(lastPick,r);for(let i=a;i<=b;i++)PICK.add(ROWS[i].id)}else{PICK.has(s.id)?PICK.delete(s.id):PICK.add(s.id)}lastPick=r;
+    ROWS.forEach((x,i)=>{const tr=$('#g')?.tBodies[0].rows[i];if(tr)tr.cells[0].outerHTML=rhCell(x,i)});pickBar();return}
+  if(shift)return;
+  const c=C();if(role(c)==='viewer')return;
+  const {r0,r1,c0,c1}=rng4(),full=c0===0&&c1===VC.length-1,ids=full&&r>=r0&&r<=r1?ROWS.slice(r0,r1+1).map(x=>x.id):[s.id];
+  let h=`<div class="ph">${esc(s.name||s.sid)}</div>`;
+  h+=ids.length>1?`<button data-a="delsel" class="danger">${ic('trash')}${t('delSel',ids.length)}</button>`:`<button data-a="del1" class="danger">${ic('trash')}${t('delOne')}</button>`;
+  h+=`<button data-a="pick">${ic('sel')}${t('pickMany')}</button>`;
+  popAt(el,h,a=>{if(a==='del1')askDelete([s.id]);else if(a==='delsel')askDelete(ids);else if(a==='pick'){lastPick=r;startPick([s.id])}});
+}
+function askDelete(ids){
+  if(!ids.length||!guard())return;
+  confirmDlg(t('delQ',ids.length),t('delMsg'),t('delSel',ids.length),()=>{
+    const c=C(),set=new Set(ids);snap();
+    c.students=c.students.filter(x=>!set.has(x.id));ids.forEach(id=>{delete c.marks[id];if(c.ov)delete c.ov[id]});
+    PICK=null;pickBar();CS=ACT=null;save();render();toast(t('delDone',ids.length))});
+}
+$('#pkDel').onclick=()=>{if(PICK&&PICK.size)askDelete([...PICK])};
+$('#pkX').onclick=()=>endPick();
+
+/* ---------- students: import from Excel (.xlsx) or CSV, e.g. Moodle participants ---------- */
+async function unzipFiles(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),out={};let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip');
+  let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true),td=new TextDecoder();
+  for(let k=0;k<n;k++){
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u.subarray(ds,ds+csize);
+    out[name]={method,data}}
+  return{async text(name){const f=out[name];if(!f)return null;let b=f.data;
+    if(f.method===8)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    return new TextDecoder().decode(b)},has:n=>!!out[n],names:()=>Object.keys(out)};
+}
+async function readXlsx(buf){
+  const z=await unzipFiles(buf),P=new DOMParser(),X=t0=>P.parseFromString(t0,'application/xml');
+  const ss=[];const sst=await z.text('xl/sharedStrings.xml');
+  if(sst)X(sst).querySelectorAll('si').forEach(si=>ss.push([...si.getElementsByTagName('t')].filter(x=>!x.closest('rPh')).map(x=>x.textContent).join('')));
+  let sheet='xl/worksheets/sheet1.xml';
+  try{const wb=X(await z.text('xl/workbook.xml')),rels=X(await z.text('xl/_rels/workbook.xml.rels'));const first=wb.getElementsByTagName('sheet')[0];
+    const rid=first&&(first.getAttribute('r:id')||first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));
+    const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+    if(rel){let tg=rel.getAttribute('Target');tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'');if(z.has(tg))sheet=tg}}catch(_){}
+  const sx=X(await z.text(sheet)),rows=[];
+  const colN=ref=>{const m=ref.match(/^[A-Z]+/)[0];let n=0;for(const ch of m)n=n*26+ch.charCodeAt(0)-64;return n-1};
+  sx.querySelectorAll('sheetData row').forEach(row=>{const a=[];row.querySelectorAll('c').forEach(cl=>{const ref=cl.getAttribute('r'),ty=cl.getAttribute('t');let v='';
+      if(ty==='s'){const vv=cl.getElementsByTagName('v')[0];v=vv?ss[+vv.textContent]||'':''}
+      else if(ty==='inlineStr'){v=[...cl.getElementsByTagName('t')].map(x=>x.textContent).join('')}
+      else{const vv=cl.getElementsByTagName('v')[0];v=vv?vv.textContent:''}
+      a[ref?colN(ref):a.length]=String(v)});
+    rows.push(Array.from(a,x=>x==null?'':x))});
+  return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+}
+function readDelimited(tx){tx=tx.replace(/^﻿/,'');const head=tx.split(/\r?\n/)[0]||'';const cnt=ch=>head.split(ch).length;
+  const d=cnt('\t')>=cnt(',')&&cnt('\t')>=cnt(';')?'\t':cnt(';')>cnt(',')?';':',';
+  if(d===',')return parseCSV(tx);
+  return parseCSV(tx.split(/\r?\n/).map(l=>l.split(d).map(x=>/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(',')).join('\n'))}
+function pickStudentsFile(){if(!C()||!guard())return;const f=$('#stuFile');f.value='';f.click()}
+$('#stuFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  let rows=null;
+  try{const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+    if(u[0]===0x50&&u[1]===0x4b)rows=await readXlsx(buf);
+    else if(u[0]===0xd0&&u[1]===0xcf){toast(t('impSXls'));return}
+    else rows=readDelimited(new TextDecoder().decode(u))}catch(err){console.warn(err)}
+  if(!rows){toast(t('impSBad'));return}
+  if(rows.length<2){toast(t('impSNoRows'));return}
+  closeDlg();dlgImportStudents(rows,f.name)});
+function guessCols(H,rows){
+  const h=H.map(x=>normTx(String(x)).trim()),find=re=>h.findIndex(x=>re.test(x));
+  const phone=/(phone|mobile|جوال|هاتف|الهاتف|موبايل)/;
+  let id=find(/^(id ?number|idnumber|رقم الهويه|الرقم الجامعي|رقم الطالب|student ?id|university ?id|الرقم)$/);
+  if(id<0)id=find(/^(username|user ?name|اسم المستخدم)$/);
+  if(id<0){let best=-1,bs=0;H.forEach((_,i)=>{if(phone.test(h[i]))return;const sc=rows.slice(1,30).filter(r=>/^\d{6,12}$/.test(normNum(r[i]||''))).length;if(sc>bs){bs=sc;best=i}});id=best}
+  let name=find(/^(الاسم رباعيا|الاسم الرباعي|الاسم الكامل|full ?name|student ?name|اسم الطالب|الاسم|name)$/),name2=-1;
+  if(name<0){const fi=find(/^(first ?name|الاسم الاول)$/),la=find(/^(last ?name|surname|اسم العائله|الاسم الاخير)$/);if(fi>=0){name=fi;name2=la}else if(la>=0)name=la}
+  if(name<0)name=find(/(الاسم|name)/);
+  const sec=find(/^(groups?|المجموعات|المجموعه|الشعبه|الشعب|section|sec)$/);
+  return{id,name,name2,sec};
+}
+function dlgImportStudents(rows,fname){
+  const c=C(),H=rows[0].map((x,i)=>String(x).trim()||('#'+(i+1))),data=rows.slice(1),g=guessCols(H,rows);
+  const st={...g};
+  const opt=(sel,allowNone)=>`${allowNone?`<option value="-1"${sel<0?' selected':''}>${t('colNone')}</option>`:''}${H.map((x,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(x)}</option>`).join('')}`;
+  const map=()=>data.map(r=>{const v=i=>i>=0?String(r[i]??'').trim():'';
+    const name=[v(st.name),v(st.name2)].filter(Boolean).join(' ');let sec=normNum(v(st.sec));if(sec.includes(','))sec=sec.split(',')[0].trim();
+    return{sid:normNum(v(st.id)),name,sec}});
+  const body=()=>{const M=map(),ok=M.filter(x=>x.sid||x.name),bySid=new Map(c.students.filter(x=>x.sid).map(x=>[x.sid,x]));
+    const upd=ok.filter(x=>x.sid&&bySid.has(x.sid)).length;
+    return `<span class="note" dir="auto">${esc(fname)} · ${data.length} ${t('studentsL')}</span>
+      <span class="lab">${t('impSCols')}</span>
+      <div class="row"><label class="fld"><span class="lab">${t('colId')}</span><select data-k="id">${opt(st.id,true)}</select></label><label class="fld"><span class="lab">${t('colSec')}</span><select data-k="sec">${opt(st.sec,true)}</select></label></div>
+      <div class="row"><label class="fld"><span class="lab">${t('colName')}</span><select data-k="name">${opt(st.name,true)}</select></label><label class="fld"><span class="lab">${t('colName2')}</span><select data-k="name2">${opt(st.name2,true)}</select></label></div>
+      <span class="lab">${t('impSPrev')}</span>
+      <div class="pvw"><table class="pv"><tr><th>${t('colId')}</th><th>${t('colName')}</th><th>${t('colSec')}</th></tr>${M.slice(0,8).map(x=>`<tr><td dir="ltr">${esc(x.sid)}</td><td>${esc(x.name)}</td><td>${esc(x.sec)}</td></tr>`).join('')}</table></div>
+      <b style="font-size:14px">${esc(t('impSRes',ok.length-upd,upd,M.length-ok.length))}</b>`};
+  dlg(t('impS'),'<div id="isB" style="display:flex;flex-direction:column;gap:12px"></div>',`<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="isGo">${t('impSGo')}</button>`,d=>{
+    d.classList.add('wide');const B=d.querySelector('#isB');B.innerHTML=body();
+    B.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=+e.target.value;B.innerHTML=body()});
+    d.querySelector('#isGo').onclick=()=>{if(!guard())return;
+      const M=map().filter(x=>x.sid||x.name),bySid=new Map(c.students.filter(x=>x.sid).map(x=>[x.sid,x]));let n=0,u=0;snap();
+      M.forEach(x=>{const ex=x.sid&&bySid.get(x.sid);
+        if(ex){let ch=false;if(x.name&&ex.name!==x.name){ex.name=x.name;ch=true}if(x.sec&&ex.sec!==x.sec){ex.sec=x.sec;ch=true}if(ch)u++}
+        else{const s0={id:uid(),sid:x.sid,name:x.name,sec:x.sec};c.students.push(s0);if(x.sid)bySid.set(x.sid,s0);n++}});
+      save();closeDlg();render();toast(t('impSDone',n,u))};
+  });
+}
+
 /* ---------- import from Grade (Grade sheet CSV) ---------- */
 function parseCSV(tx){tx=tx.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;
   for(let i=0;i<tx.length;i++){const ch=tx[i];
@@ -1209,7 +1349,7 @@ $('#bLock').onclick=toggleLock;$('#bImp').onclick=()=>C()&&guard()&&pickImport()
 $('#bLang').onclick=()=>{endEdit(true);UI.lang=rtl()?'en':'ar';saveUI();applyLang();render();if(kpOn())kpShow();focusKb()};
 $('#bTheme').onclick=()=>{UI.theme=UI.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=UI.theme;saveUI()};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh)});
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(!b)return;endEdit(true);S.cur=b.dataset.course;sel={r:0,c:1,ar:0,ac:1};save();render();focusKb()});
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(!b)return;if(PICK)endPick(true);endEdit(true);S.cur=b.dataset.course;sel={r:0,c:1,ar:0,ac:1};save();render();focusKb()});
 $('#secs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;UI.sec=UI.sec||{};UI.sec[C().id]=b.dataset.sec||'';saveUI();render();focusKb()});
 $('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
@@ -1221,13 +1361,22 @@ document.addEventListener('keydown',e=>{
   focusKb();
 });
 document.addEventListener('pointerdown',e=>{if(pop&&!e.target.closest('.pop')&&!e.target.closest('thead'))closePop()});
-// Still like a native app: only real scrollers scroll, no pinch, no page bounce
-let ty=0,tx0=0;
-document.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx0=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchmove',e=>{if(e.touches.length>1){e.preventDefault();return}let el=e.target;const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx0;
-  while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)){const sl=Math.abs(el.scrollLeft),mx=el.scrollWidth-el.clientWidth,rt=cs.direction==='rtl',canY=el.scrollHeight>el.clientHeight&&((dy>0&&el.scrollTop>0)||(dy<0&&el.scrollTop+el.clientHeight<el.scrollHeight)),canX=mx>0&&(rt?((dx<0&&sl>0)||(dx>0&&sl<mx)):((dx>0&&sl>0)||(dx<0&&sl<mx)));if(canY||canX)return}el=el.parentElement}
-  e.preventDefault()},{passive:false});
-document.addEventListener('gesturestart',e=>e.preventDefault());
+// Still like a native app: only real scrollers scroll, no pinch, no page bounce.
+// From Grade 3.4.3: a tap always wobbles a little (the Pencil more than a finger); moves under 10 px are left alone so iPad never drops the tap.
+{let x0=0,y0=0;
+document.addEventListener('touchstart',e=>{x0=e.touches[0]?e.touches[0].clientX:0;y0=e.touches[0]?e.touches[0].clientY:0},{passive:true});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1){if(e.cancelable)e.preventDefault();return}const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(Math.hypot(dx,dy)<10)return;let el=e.target;
+  while(el&&el!==document.body){if(el.matches&&el.matches('input,textarea,select'))return;const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)){const sl=Math.abs(el.scrollLeft),mx=el.scrollWidth-el.clientWidth,rt=cs.direction==='rtl',canY=el.scrollHeight>el.clientHeight&&((dy>0&&el.scrollTop>0)||(dy<0&&el.scrollTop+el.clientHeight<el.scrollHeight)),canX=mx>0&&(rt?((dx<0&&sl>0)||(dx>0&&sl<mx)):((dx>0&&sl>0)||(dx<0&&sl<mx)));if(canY||canX)return}el=el.parentElement}
+  if(e.cancelable)e.preventDefault()},{passive:false});
+// Safety net (Grade 3.4.3): if a finger or Pencil goes down and up on the same button and iPad sends no click, press it ourselves. Grid cells are left out so tap and drag-select keep working.
+const TAP='button,[data-act],label.chk,label.sw2,.chip';let tap=null,pend=null,justSyn=null;
+document.addEventListener('pointerdown',e=>{tap=null;if(e.pointerType==='mouse')return;const el=e.target.closest&&e.target.closest(TAP);if(!el||el.disabled)return;tap={el,id:e.pointerId,x:e.clientX,y:e.clientY}},true);
+document.addEventListener('pointerup',e=>{const tp=tap;tap=null;if(!tp||tp.id!==e.pointerId||Math.hypot(e.clientX-tp.x,e.clientY-tp.y)>12||!tp.el.isConnected||tp.el.disabled)return;
+  const el=tp.el;pend=el;setTimeout(()=>{if(pend!==el)return;pend=null;if(!el.isConnected||el.disabled)return;justSyn={el,t:Date.now()};el.click()},120)},true);
+document.addEventListener('pointercancel',e=>{if(tap&&tap.id===e.pointerId)tap=null},true);
+document.addEventListener('click',e=>{if(!e.isTrusted)return;if(pend&&pend.contains(e.target))pend=null;
+  if(justSyn&&Date.now()-justSyn.t<700&&justSyn.el.contains(e.target)){justSyn=null;e.preventDefault();e.stopPropagation()}},true);
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));}
 addEventListener('focusout',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))scrollTo(0,0)},50));
 addEventListener('resize',()=>{if(editing)placeEd()});
 
@@ -1359,7 +1508,18 @@ onAuthStateChanged(auth,u=>{
   else{ME=null;stopSync();$('#login').hidden=false;$('#gIn').hidden=false;$('#lgErr').textContent='';loginText();render()}
 });
 addEventListener('online',()=>renderInfo());addEventListener('offline',()=>renderInfo());
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+// Updates (Grade 3.4.4): when you come back to the app, it checks once (at most every minute); a newer version shows a small bar with Update.
+{let last=0,shown=false;
+  const check=async()=>{if(shown||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
+    try{const tx=await(await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text(),m=tx.match(/const APP='Marks', VER='([^']+)'/);
+      if(!m||m[1]===VER)return;shown=true;
+      try{const r=await navigator.serviceWorker.getRegistration();if(r)r.update()}catch(_){}
+      const b=document.createElement('div');b.className='updbar';b.setAttribute('role','status');
+      b.innerHTML=`<span>${esc(t('newVer',m[1]))}</span><button type="button" class="btn sm dark go">${t('updNow')}</button><button type="button" class="ib s x" aria-label="✕">${ic('x','i')}</button>`;
+      b.querySelector('.go').onclick=()=>location.reload();b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}catch(_){}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  addEventListener('pageshow',e=>{if(e.persisted)check()});}
 
 load();
 if(UI.theme)document.documentElement.dataset.theme=UI.theme;
