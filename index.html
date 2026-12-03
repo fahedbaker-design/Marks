@@ -15,7 +15,17 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}*{overscroll-behavior:contain}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f16)/1.5 var(--font);font-feature-settings:'tnum' 1;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f16)/1.5 var(--font);font-feature-settings:'tnum' 1;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+/* iPad home-screen app: keep the top bar below the status bar even when the system reports no inset (as in Grade) */
+@media (display-mode:standalone){body{padding-top:max(20px,env(safe-area-inset-top,0px))}}
+html.standalone body{padding-top:max(20px,env(safe-area-inset-top,0px))}
+.csel{flex:0 1 340px;width:auto;min-width:140px;text-overflow:ellipsis}
+.top{flex-wrap:wrap}
+.ib{position:relative}.ib::after{content:'';position:absolute;inset:-4px}
+.htip{position:fixed;z-index:95;max-width:min(280px,90vw);background:var(--btn);color:var(--btnink);border-radius:var(--r);padding:8px 12px;font-size:var(--f12);font-weight:600;line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.htip b{display:block;font-size:var(--f16);font-weight:400}
+.nlist{display:flex;flex-direction:column}.nli{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:8px 0}.nli+.nli{border-top:1px solid var(--line)}
+.bot .sync{font-size:var(--f12);font-weight:600;color:var(--mute)}
 button,input,select,textarea{font:inherit;color:inherit}
 button,th,td,.ul{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .t24{font-size:var(--f24);font-weight:600;line-height:1.25}
@@ -200,7 +210,7 @@ button.btn[disabled]{opacity:.35;cursor:default}
 #nocourse{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--mute)}
 #nocourse .t24{color:var(--ink)}
 .sync{display:inline-flex;align-items:center;gap:6px}.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}.sync.off i{background:var(--warn)}
-@media (max-width:1000px){.side{width:190px}#q{width:150px}.stats .x{display:none}.top .btn .tx{display:none}.top .btn{padding:0 12px}}
+@media (max-width:1000px){#q{width:150px}.stats .x{display:none}.bot .sync .sx{display:none}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style></head><body>
 <div id="login"><div class="lc">
@@ -214,52 +224,46 @@ button.btn[disabled]{opacity:.35;cursor:default}
 </div></div>
 <div id="app">
   <div class="top">
-    <button class="ib" id="bSide" data-t="tCourses"><svg class="i flip" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
-    <span class="sep"></span>
     <button class="ib" id="bUndo" data-t="tUndo"><svg class="i flip" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="ib" id="bRedo" data-t="tRedo"><svg class="i flip" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <span class="sep"></span>
-    <button class="btn" id="bAddS"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span class="tx" data-l="students"></span></button>
-    <button class="btn" id="bAddC"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></svg><span class="tx" id="bAddCt"></span></button>
-    <button class="btn" id="bCats"><svg class="i" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="tx" data-l="weights"></span></button>
-    <button class="btn" id="bImp"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg><span class="tx" data-l="impT"></span></button>
-    <input type="file" id="impFile" accept=".csv,text/csv,text/comma-separated-values" hidden>
-    <span class="sp"></span>
-    <button class="ib lang" id="bLang" data-t="tLang"></button>
+    <button class="ib" id="bAddS" data-t="tStu"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button>
+    <button class="ib" id="bAddC" data-t="tAddC"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></svg></button>
+    <button class="ib" id="bCats" data-t="tWts"><svg class="i" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></button>
+    <span class="sep"></span>
     <button class="ib" id="bKp" data-t="tKp"><svg class="i" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01M16 14v4"/></svg></button>
-    <button class="ib" id="bTheme" data-t="tTheme"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button class="ib" id="bTheme" data-t="tTheme"></button>
+    <button class="ib lang" id="bLang" data-t="tLang"></button>
+    <span class="sep"></span>
+    <button class="ib" id="bNotes" data-t="tNotes"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></button>
     <button class="ib" id="bSet" data-t="tSettings"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></button>
-    <button class="btn dark" id="bExp"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span class="tx" data-l="export"></span></button>
+    <span class="sep"></span>
+    <button class="ib" id="bImp" data-t="tImp"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></button>
+    <input type="file" id="impFile" accept=".csv,text/csv,text/comma-separated-values" hidden>
+    <button class="ib on" id="bExp" data-t="tExp"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></button>
   </div>
   <div class="main" id="main">
-    <aside class="side">
-      <div class="lab" style="padding:0 12px" data-l="courses"></div>
-      <div class="clist" id="clist"></div>
-      <button class="btn" id="bNewC"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span data-l="newCourse"></span></button>
-      <div class="info" id="info"></div>
-    </aside>
     <section class="sheetcol" id="sheetcol">
-      <div class="chead">
-        <div class="tt"><span class="lab" id="ccode"></span><span class="t24" id="cname"></span></div>
-        <input type="search" id="q" autocomplete="off">
-      </div>
       <div class="tabs">
         <div class="seg" id="tabs"></div>
         <button class="ib lockb" id="bLock"></button>
         <span class="locknote" id="locknote"></span>
         <span class="sp"></span>
         <div class="chips" id="secs"></div>
+        <input type="search" id="q" autocomplete="off">
       </div>
       <div class="gwrap" id="gw"></div>
     </section>
     <section id="nocourse" hidden><span class="t24" data-l="noCourses"></span><span data-l="noCoursesMsg"></span><div class="row" style="align-items:center"><button class="btn dark" id="ncNew"><span data-l="newCourse"></span></button><button class="btn" id="ncSample"><span data-l="sampleCourse"></span></button></div></section>
   </div>
   <div class="bot">
+    <select id="cSel" class="csel" aria-label="Course" dir="auto"></select>
+    <span class="pbox" id="pbox"></span>
+    <span class="sep"></span>
     <span class="cref" id="cref" dir="auto"></span>
     <span class="sp"></span>
     <span class="stats" id="stats"></span>
-    <span class="sep"></span>
-    <span class="pbox" id="pbox"></span>
+    <span class="sync" id="sync"></span>
     <button class="ib" id="bKeys" data-t="tKeys"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></button>
   </div>
 </div>
@@ -279,7 +283,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP='Marks', VER='1.3.1';
+const APP='Marks', VER='1.4.0';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -287,7 +291,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 /* ---------- language ---------- */
 const L={
 en:{courses:'Courses',newCourse:'New course',students:'Students',studentsL:'students',weights:'Weights',export:'Export',numpad:'Number pad',addCol:'Column',addWeek:'Session',
- tCourses:'Courses',tUndo:'Undo (⌘Z)',tRedo:'Redo (⇧⌘Z)',tLang:'العربية',tKp:'Number pad for the pencil (N)',tTheme:'Theme',tSettings:'Course settings',tKeys:'Keyboard shortcuts (?)',
+ tCourses:'Courses',tUndo:'Undo (⌘Z)',tRedo:'Redo (⇧⌘Z)',tLang:'العربية',tKp:'Number pad for the pencil (N)',tTheme:'Theme',tSettings:'Course settings',tKeys:'Keyboard shortcuts (?)',tUndoD:'Reverts your last change',tRedoD:'Brings back what you undid',tLangD:'Switch the interface language',tKpD:'Big number keys for entering marks with the pencil',tThemeD:'Switch between light and dark',tSettingsD:'Name, sharing, account, backup and deleting the course',tKeysD:'',tStu:'Students',tStuD:'Add, import from Excel or Moodle, or delete students',tAddC:'New column',tAddCD:'An exercise or exam column in a group',tAddW:'New session',tAddWD:'A participation session by its date, or a whole schedule',tWts:'Groups and weights',tWtsD:'Weights, coursework or final, extra groups and participation items',tImp:'Import from Grade',tImpD:'Reads marks from a Grade CSV into a column',tExp:'Export',tExpD:'Submission file, full workbook or CSV',tNotes:'Notes for changes',tNotesD:'Write what you want changed in the app, then copy it to Claude',syncD:'Changes are saved to Firebase as you type',offlineS:'Offline',sharedN:n=>`shared · ${n}`,nTitle:'Notes for changes',nWhat:'What you want changed in the app',nAdd:'Add',nCopy:'Copy all',nFile:'Save as file',nCopied:'Copied',nNoCopy:'Could not copy',nNone:'No notes yet.',nDel:'Delete note',nHint:'Kept on this iPad. Copy them and send them to Claude for the next update.',
  search:'Search name or ID',grades:'Grades',part:'Participation',lock:'Lock this sheet',unlock:'Unlock this sheet',lockedNote:'Locked — marks can’t be changed',locked:'This sheet is locked',lockedOn:'Sheet locked',lockedOff:'Sheet unlocked',
  all:'All',id:'ID',name:'Name',sec:'Section',student:'Student',course:'Course',subtotal:'Subtotal',bonus:'Extra',xtra:'Extra',points:'points',total:'Total',average:'Average',shown:n=>`${n} shown`,outOf:'Out of',
  weeks:n=>`${n} week${n===1?'':'s'}`,weekN:'Week',exercise:'Exercise',
@@ -338,7 +342,7 @@ en:{courses:'Courses',newCourse:'New course',students:'Students',studentsL:'stud
  cats:['Participation','Exercises','Midterm','Final'],
  K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['⌘I','Import from Grade'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
 ar:{courses:'المساقات',newCourse:'مساق جديد',students:'الطلاب',studentsL:'طالب',weights:'الأوزان',export:'تصدير',numpad:'لوحة الأرقام',addCol:'عمود',addWeek:'جلسة',
- tCourses:'المساقات',tUndo:'تراجع (⌘Z)',tRedo:'إعادة (⇧⌘Z)',tLang:'English',tKp:'لوحة أرقام للقلم (N)',tTheme:'المظهر',tSettings:'إعدادات المساق',tKeys:'اختصارات لوحة المفاتيح (?)',
+ tCourses:'المساقات',tUndo:'تراجع (⌘Z)',tRedo:'إعادة (⇧⌘Z)',tLang:'English',tKp:'لوحة أرقام للقلم (N)',tTheme:'المظهر',tSettings:'إعدادات المساق',tKeys:'اختصارات لوحة المفاتيح (?)',tUndoD:'يرجع آخر تعديل',tRedoD:'يعيد ما تراجعت عنه',tLangD:'تبديل لغة الواجهة',tKpD:'أزرار أرقام كبيرة لرصد الدرجات بالقلم',tThemeD:'بين الفاتح والداكن',tSettingsD:'الاسم، والمشاركة، والحساب، والنسخة الاحتياطية، وحذف المساق',tKeysD:'',tStu:'الطلاب',tStuD:'إضافة، أو استيراد من Excel أو Moodle، أو حذف طلاب',tAddC:'عمود جديد',tAddCD:'تمرين أو امتحان داخل مجموعة',tAddW:'جلسة جديدة',tAddWD:'جلسة مشاركة بتاريخها، أو جدول كامل',tWts:'المجموعات والأوزان',tWtsD:'الأوزان، وفصلي أو نهائي، والمجموعات الإضافية، وبنود المشاركة',tImp:'استيراد من Grade',tImpD:'يقرأ الدرجات من ملف CSV من Grade إلى عمود',tExp:'تصدير',tExpD:'ملف الرصد، أو الملف الكامل، أو CSV',tNotes:'ملاحظات التعديل',tNotesD:'اكتب ما تريد تغييره في التطبيق، ثم انسخه وأرسله إلى Claude',syncD:'التعديلات تُحفظ في Firebase أثناء الكتابة',offlineS:'بدون إنترنت',sharedN:n=>`مشترك · ${n}`,nTitle:'ملاحظات التعديل',nWhat:'ما تريد تغييره في التطبيق',nAdd:'إضافة',nCopy:'نسخ الكل',nFile:'حفظ كملف',nCopied:'نُسخت',nNoCopy:'تعذّر النسخ',nNone:'لا ملاحظات بعد.',nDel:'حذف الملاحظة',nHint:'محفوظة على هذا الآيباد. انسخها وأرسلها إلى Claude للتحديث القادم.',
  search:'بحث بالاسم أو الرقم',grades:'الدرجات',part:'المشاركة',lock:'قفل هذا الشيت',unlock:'فتح هذا الشيت',lockedNote:'مقفل — لا يمكن تعديل الدرجات',locked:'هذا الشيت مقفل',lockedOn:'تم قفل الشيت',lockedOff:'تم فتح الشيت',
  all:'الكل',id:'الرقم الجامعي',name:'الاسم',sec:'الشعبة',student:'الطالب',course:'المساق',subtotal:'المجموع الفرعي',bonus:'إضافي',xtra:'إضافي',points:'نقاط',total:'المجموع',average:'المتوسط',shown:n=>`${n} ظاهر`,outOf:'من',
  weeks:n=>`${n} أسابيع`,weekN:'الأسبوع',exercise:'تمرين',
@@ -400,6 +404,7 @@ const IC={
  upl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
  flag:'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16V12M11 16V8M15 16v-5M19 16V5"/>',
  table:'<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18"/>',grip:'<path d="M4 8h16M4 12h16M4 16h16"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>'};
+IC.moon='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';IC.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';IC.copy='<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>';
 const ic=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`;
 const coll=new Intl.Collator(['ar','en'],{numeric:true,sensitivity:'base'});
 const normNum=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').trim();
@@ -542,7 +547,7 @@ let sel={r:0,c:1,ar:0,ac:1};
 function applyLang(){
   const h=document.documentElement;h.lang=UI.lang;h.dir=rtl()?'rtl':'ltr';
   document.querySelectorAll('[data-l]').forEach(e=>e.textContent=t(e.dataset.l));
-  document.querySelectorAll('[data-t]').forEach(e=>{e.title=t(e.dataset.t);e.setAttribute('aria-label',e.title)});
+  document.querySelectorAll('[data-t]').forEach(e=>{e.removeAttribute('title');e.dataset.tip=tipOf(e.dataset.t);e.setAttribute('aria-label',t(e.dataset.t))});
   $('#bLang').textContent=rtl()?'EN':'ع';
   $('#q').placeholder=t('search');
 }
@@ -554,13 +559,13 @@ function render(){
   S.cur=c.id;if(UI.cur!==c.id){UI.cur=c.id;saveUI()}
   const sh=SH();VC=vcFor(c,sh);ROWS=rowsFor(c,sh,VC);
   renderSide();
-  $('#cname').textContent=c.name;$('#ccode').textContent=c.code||'';
+  
   const pc=partCat(c),nw=c.cols.filter(x=>x.cat===pc.id).length;
   $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${c.lock.g?ic('lock'):ic('table')}${t('grades')}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${c.lock[PKc(c,k)]?ic('lock'):ic('hand')}${esc(catName(k))} · ${c.cols.filter(x=>x.cat===k.id).length}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${c.lock.r?ic('lock'):ic('flag')}${t('results')}${c.curve.on?' · '+t('curved'):''}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
   const lk=c.lock[LK()];$('#bAddC').disabled=sh==='r'||sh==='a';$('#bLock').innerHTML=ic(lk?'lock':'unlock');$('#bLock').classList.toggle('on',lk);$('#bLock').title=t(lk?'unlock':'lock');
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#sheetcol').classList.toggle('locked',lk);
-  $('#bAddCt').textContent=t(sh==='p'?'addWeek':'addCol');
+  {const k=sh==='p'?'tAddW':'tAddC';$('#bAddC').dataset.t=k;$('#bAddC').dataset.tip=tipOf(k);$('#bAddC').setAttribute('aria-label',t(k))}
   const secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),cur=UI.sec&&UI.sec[c.id];
   $('#secs').innerHTML=secs.length>1?[`<button class="chip${!cur?' on':''}" data-sec="">${t('all')} · ${c.students.length}</button>`,...secs.map(x=>`<button class="chip${cur===x?' on':''}" data-sec="${esc(x)}">${esc(x)} · ${c.students.filter(s=>s.sec===x).length}</button>`)].join(''):'';
   const gw=$('#gw');
@@ -616,15 +621,11 @@ function footHTML(c,Lp){
 }
 function finish(){clampSel();paintSel();updBtns();renderInfo();renderProg()}
 function renderSide(){
-  const ppl='<svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-  $('#clist').innerHTML=[...S.courses].sort((a,b)=>coll.compare(a.name,b.name)).map(c=>{const n=(c.memberEmails||[]).length;return `<button class="ci${c.id===S.cur?' on':''}" data-course="${c.id}"><b dir="auto">${esc(c.name)}</b><span class="small">${c.students.length} ${t('studentsL')}${c.code?' · ':''}<bdi>${esc(c.code||'')}</bdi></span>${n>1||!isOwner(c)?`<span class="small sh">${ppl}${isOwner(c)?n:`<bdi>${esc(c.ownerEmail||'')}</bdi>`}</span>`:''}</button>`}).join('');
+  const L=[...S.courses].sort((a,b)=>coll.compare(a.name,b.name)),sel=$('#cSel');
+  sel.innerHTML=(L.length?L.map(c=>{const n=(c.memberEmails||[]).length,sh=!isOwner(c)?' · '+(c.ownerEmail||''):n>1?' · '+t('sharedN',n):'';return `<option value="${c.id}"${c.id===S.cur?' selected':''}>${esc(c.name+(c.code?' — '+c.code:'')+sh)}</option>`}).join(''):`<option value="" selected>${esc(t('noCourses'))}</option>`)+`<option value="__new">+ ${esc(t('newCourse'))}</option>`;
 }
 function renderInfo(){
-  const c=C(),net=navigator.onLine;
-  if(!c){$('#info').innerHTML=`${ME?`<span class="ai" dir="ltr" style="text-align:start">${esc(ME.email)}</span>`:''}<span class="av" dir="ltr" style="text-align:start">${APP} ${VER}</span>`;return}
-  const secs=new Set(c.students.map(s=>s.sec).filter(Boolean)).size,pc=partCat(c),nw=c.cols.filter(x=>catOf(c,x.cat)?.part).length;
-  const kb=Math.ceil(JSON.stringify(S).length/1024);
-  $('#info').innerHTML=`<span class="ai">${t('infoS',c.students.length,secs)}</span><span class="ai">${t('infoC',c.cols.length-nw,nw)}</span><span class="ai">${t('infoK',S.courses.length,kb)}</span><span class="ai sync${net?'':' off'}"><i></i>${t(net?'synced':'offline')}</span>${ME?`<span class="ai" dir="ltr" style="text-align:start">${esc(ME.email)}</span>`:''}<span class="av" dir="ltr" style="text-align:start">${APP} ${VER}</span>`;
+  const net=navigator.onLine,y=$('#sync');y.className='sync'+(net?'':' off');y.innerHTML=`<i></i><span class="sx">${esc(t(net?'synced':'offlineS'))}</span>`;y.dataset.tip=t(net?'synced':'offlineS')+'|'+(net?t('syncD'):t('offline'));
 }
 function renderProg(){
   const c=C(),cols=VC.filter(v=>v.k==='c'&&!v.cat.bonus);let n=0;const all=c.students.length*cols.length;
@@ -967,7 +968,7 @@ function dlgCourse(isNew){
     <div class="fld"><span class="lab">${t('account')}</span><div class="row" style="align-items:center"><span class="note" dir="ltr" style="flex:1;text-align:start">${esc(ME?ME.email:'')}</span><button class="btn sm" id="kout">${t('signOut')}</button></div></div>
     <div class="fld"><span class="lab">${t('backup')}</span><div class="row" style="align-items:center"><button class="btn sm" id="kbk">${t('saveBk')}</button><button class="btn sm" id="krs">${t('restore')}</button><input type="file" id="kfile" accept=".json,application/json" hidden></div></div>
     ${isOwner(c)?`<div class="fld"><span class="lab">${t('danger')}</span><div><button class="btn sm danger" id="kdel">${t('delCourse')}</button></div></div>`:''}
-    <span class="note">${t('dataNote')}</span><span class="note" dir="ltr" style="text-align:start">${APP} ${VER}</span>`}`,
+    <span class="note">${(()=>{const secs=new Set(c.students.map(x=>x.sec).filter(Boolean)).size,nw=c.cols.filter(x=>catOf(c,x.cat)?.part).length;return t('infoS',c.students.length,secs)+' · '+t('infoC',c.cols.length-nw,nw)+' · '+t('infoK',S.courses.length,Math.ceil(JSON.stringify(S).length/1024))})()}</span><span class="note">${t('dataNote')}</span><span class="note" dir="ltr" style="text-align:start">${APP} ${VER}</span>`}`,
   `<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t(isNew?'create':'save')}</button>`,d=>{
     d.querySelector('#ok').onclick=()=>{const n=d.querySelector('#kn').value.trim()||t('untitled'),code=d.querySelector('#kc').value.trim();
       if(isNew){const nc=blankCourse(n,code,S.courses.find(x=>x.id===d.querySelector('#kt').value));migrate(nc);ownCourse(nc);S.courses.push(nc);S.cur=nc.id}
@@ -1385,17 +1386,52 @@ $('#kph').addEventListener('pointerup',()=>d=null)}
 /* ---------- toast ---------- */
 let tt;function toast(m){let x=$('.toast');if(!x){x=document.createElement('div');x.className='toast';document.body.appendChild(x)}x.textContent=m;x.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>x.style.opacity=0,1800)}
 
+/* ---------- notes for changes (as in Organize) ---------- */
+const NOTES=()=>{try{return JSON.parse(localStorage.getItem('marks-notes')||'[]')}catch(e){return[]}};
+const setNotes=L=>{try{localStorage.setItem('marks-notes',JSON.stringify(L))}catch(e){}};
+function dlgNotes(){
+  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const txt=()=>`${APP} ${VER} — ${t('nTitle')}\n\n`+NOTES().map(n=>`- ${n.d}: ${n.t}`).join('\n');
+  dlg(t('nTitle'),`<div class="fld"><span class="lab">${t('nWhat')}</span><textarea id="nT" dir="auto" style="min-height:110px;height:auto;padding:10px 12px"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn dark" id="nAdd">${t('nAdd')}</button></div><div id="nL" class="nlist"></div><span class="note">${t('nHint')}</span>`,
+  `<button class="btn" id="nCopy">${ic('copy')}${t('nCopy')}</button><button class="btn" id="nFile">${t('nFile')}</button>`,d=>{
+    const draw=()=>{const L=NOTES();d.querySelector('#nL').innerHTML=L.length?L.map((n,i)=>`<div class="nli"><span class="lab">${esc(n.d)}</span><span dir="auto">${esc(n.t)}</span><button class="ib s" data-nd="${i}" data-tip="${esc(t('nDel'))}|" aria-label="${esc(t('nDel'))}">${ic('trash','i')}</button></div>`).join(''):`<span class="note">${t('nNone')}</span>`;d.querySelector('#nCopy').disabled=d.querySelector('#nFile').disabled=!L.length};draw();
+    d.querySelector('#nAdd').onclick=()=>{const v=d.querySelector('#nT').value.trim();if(!v)return;const L=NOTES();L.push({d:today(),t:v});setNotes(L);d.querySelector('#nT').value='';draw()};
+    d.querySelector('#nL').addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)return;const L=NOTES();L.splice(+b.dataset.nd,1);setNotes(L);draw()});
+    d.querySelector('#nCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast(t('nCopied'))}catch(err){toast(t('nNoCopy'))}};
+    d.querySelector('#nFile').onclick=()=>saveFile(`marks-notes-${today()}.txt`,new Blob([txt()],{type:'text/plain'}));
+    setTimeout(()=>{const x=d.querySelector('#nT');if(x)x.focus()},60)});
+}
+
+/* ---------- tooltip bubbles, as in Grade: name and what the button does.
+   Hover (mouse, hovering Apple Pencil) after 0.4 s, or long press 0.5 s (finger, Pencil) without running the button. ---------- */
+function tipOf(k){const d=t(k+'D');return t(k)+'|'+(d&&d!==k+'D'?d:'')}
+let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;
+function hBox(){let x=$('#htip');if(!x){x=document.createElement('div');x.id='htip';x.className='htip';x.hidden=true;x.setAttribute('role','tooltip');document.body.appendChild(x)}return x}
+function hShow(el){if(!el.isConnected)return;const v=el.dataset.tip;if(!v)return;const i=v.indexOf('|'),a=i<0?v:v.slice(0,i),b=i<0?'':v.slice(i+1),x=hBox();
+  x.innerHTML=`<b>${esc(a)}</b>${b?esc(b):''}`;x.hidden=false;const r=el.getBoundingClientRect(),w=x.offsetWidth,h=x.offsetHeight;let y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;
+  x.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';x.style.top=Math.max(8,y)+'px';hFor=el;hPend=null}
+function hHide(){clearTimeout(hT);hFor=hPend=null;const x=$('#htip');if(x)x.hidden=true}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||hLp)return;const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||el===hFor||el===hPend)return;clearTimeout(hT);hPend=el;hT=setTimeout(()=>hShow(el),400)});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;if(hPend===el){clearTimeout(hT);hPend=null}if(hFor===el)hHide()});
+document.addEventListener('pointerdown',e=>{hEat=false;hHide();if(hLp){clearTimeout(hLp.t);hLp=null}const el=e.target.closest&&e.target.closest('[data-tip]');if(!el)return;
+  hLp={el,id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(!hLp)return;hLp=null;hShow(el);hEat=true;setTimeout(()=>{if(hFor===el)hHide()},3500)},500)}},true);
+document.addEventListener('pointermove',e=>{if(hLp&&hLp.id===e.pointerId&&Math.hypot(e.clientX-hLp.x,e.clientY-hLp.y)>10){clearTimeout(hLp.t);hLp=null}},true);
+const hEnd=e=>{if(hLp&&hLp.id===e.pointerId){clearTimeout(hLp.t);hLp=null}};document.addEventListener('pointerup',hEnd,true);document.addEventListener('pointercancel',hEnd,true);
+document.addEventListener('click',e=>{if(hEat){hEat=false;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))e.preventDefault()});
+addEventListener('scroll',()=>{if(hFor)hHide()},true);document.addEventListener('keydown',hHide,true);
+
 /* ---------- wiring ---------- */
-$('#bSide').onclick=()=>{UI.noside=!UI.noside;$('#main').classList.toggle('noside',UI.noside);$('#bSide').classList.toggle('on',!UI.noside);saveUI()};
 $('#bUndo').onclick=()=>undo(false);$('#bRedo').onclick=()=>undo(true);
 $('#bAddS').onclick=()=>C()&&dlgStudents();$('#bAddC').onclick=()=>C()&&dlgCol();$('#bCats').onclick=()=>C()&&dlgCats();
-$('#bKp').onclick=()=>C()&&kpToggle();$('#bSet').onclick=()=>C()&&dlgCourse(false);$('#bNewC').onclick=()=>dlgCourse(true);$('#bExp').onclick=()=>C()&&dlgExport();
+$('#bKp').onclick=()=>C()&&kpToggle();$('#bSet').onclick=()=>C()&&dlgCourse(false);$('#bNotes').onclick=dlgNotes;$('#bExp').onclick=()=>C()&&dlgExport();
 $('#ncNew').onclick=()=>dlgCourse(true);$('#ncSample').onclick=()=>{const c=sample();migrate(c);c.name=c.name+' ('+t('sampleCourse')+')';ownCourse(c);S.courses.push(c);S.cur=c.id;save();render()};$('#bKeys').onclick=dlgKeys;
 $('#bLock').onclick=toggleLock;$('#bImp').onclick=()=>C()&&guard()&&pickImport();
 $('#bLang').onclick=()=>{endEdit(true);UI.lang=rtl()?'en':'ar';saveUI();applyLang();render();if(kpOn())kpShow();focusKb()};
-$('#bTheme').onclick=()=>{UI.theme=UI.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=UI.theme;saveUI()};
+const themeIc=()=>{const d=UI.theme==='dark';$('#bTheme').innerHTML=d?ic('sun'):ic('moon');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#2d2d30':'#e8e8e6'};
+$('#bTheme').onclick=()=>{UI.theme=UI.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=UI.theme;themeIc();saveUI()};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(!b)return;if(PICK)endPick(true);endEdit(true);S.cur=b.dataset.course;sel={r:0,c:1,ar:0,ac:1};save();render();focusKb()});
+$('#cSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__new'){renderSide();dlgCourse(true);return}if(!v)return;if(PICK)endPick(true);endEdit(true);S.cur=v;sel={r:0,c:1,ar:0,ac:1};save();render();focusKb()});
 $('#secs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;UI.sec=UI.sec||{};UI.sec[C().id]=b.dataset.sec||'';saveUI();render();focusKb()});
 $('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
@@ -1568,12 +1604,13 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{upda
   addEventListener('pageshow',e=>{if(e.persisted)check()});}
 
 load();
-if(UI.theme)document.documentElement.dataset.theme=UI.theme;
-if(UI.noside)$('#main').classList.add('noside');$('#bSide').classList.toggle('on',!UI.noside);
+if(UI.theme)document.documentElement.dataset.theme=UI.theme;themeIc();
+
 $('#q').value=UI.q||'';
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
 if(UI.kp){kp.hidden=false;$('#bKp').classList.add('on');kpShow()}
 focusKb();
 }
+try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('standalone')}catch(e){}
 </script>
 </body></html>
