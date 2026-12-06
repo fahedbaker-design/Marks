@@ -1,6 +1,6 @@
 // Marks service worker — caches the app shell, Studio Core and the Firebase SDK files.
 // Firestore and sign-in traffic is never touched (Firestore keeps its own offline copy).
-const V='marks-2.0.9';
+const V='marks-2.0.10';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&/^marks-/.test(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
