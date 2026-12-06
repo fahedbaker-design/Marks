@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.5.5">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.5.6">
 <style>
 /* Marks 2 — the grade sheet on Studio Core (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, between the top band and the toolbar.
@@ -269,8 +269,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
   <div class="kpd"><small id="kpc"></small><span id="kpv"></span></div>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.5.5"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.5.5"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.5.6"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.5.6"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -278,7 +278,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP='Marks', VER='2.0.0';const APP_VER='2.0.3';const ST=window.Studio;
+const APP='Marks', VER='2.0.0';const APP_VER='2.0.4';const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
