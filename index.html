@@ -1,10 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.11.1">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.11.2">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
-   Navigator (start): course [▾][+], what acts on the course, sections. 2.2: no Properties card; the details of a column, a student or
-   the course open on demand on the end side of the sheet card (#fProps); undo, redo, number pad, columns in the sheet card's top row.
+   2.3 (user notes 2026-12-09 18:32–18:44): one card from the top margin to the bottom margin. The Navigator (institution, term,
+   courses with their sections) and the Properties (a column, a student, a cell) are spaces inside it that open on demand and
+   push the table aside; each has a small close button at its inner top corner. Course settings are a pop-up window.
    No bottom Toolbar and no status line (user rules 2026-12-08 / 12-09): file info and version are in Settings.
    Data, storage and sync are the same as Marks 1.x; only the interface moved onto Studio Core. */
 :root{--k0:#dfe6f1;--k1:#dfeadf;--k2:#f0e2e5;--k3:#efe7d7;--k4:#e6e0f0;--k5:#d9ebea;--cell:var(--card);--head:#f6f6f5;--lockc:rgba(0,0,0,.03);--s1:#d4862a;--s2:#2f6fed}
@@ -20,7 +21,7 @@ svg.i{width:var(--ic);height:var(--ic)}
 [dir=rtl] svg.flip{transform:scaleX(-1)}
 
 /* ---- the sheet card (workspace) ---- */
-#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:var(--mb);inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
+#tcard{top:calc(var(--sat) + var(--m));bottom:var(--mb);inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
 .s-min #tcard{top:calc(var(--sat) + var(--m))}
 #tcard>.s-top{gap:4px}
 #tabs>button{display:inline-flex;align-items:center;gap:6px}
@@ -205,11 +206,29 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .inf svg.i{width:16px;height:16px}
 .bub{position:fixed;z-index:95;max-width:min(320px,90vw);background:var(--on);color:var(--onink);border-radius:var(--rb);padding:8px 12px;font-size:var(--fs);line-height:1.5;box-shadow:var(--sh)}
 .lab2{display:flex;align-items:center;gap:4px}
-/* 2.2: details on demand, on the end side of the sheet card, under its top row; they float over the table and never change it */
-#fProps{top:calc(var(--sat) + 2 * var(--m) + 48px + 49px);transition:opacity .18s ease,transform .18s ease}
-#fProps.off{opacity:0;pointer-events:none;transform:translateX(16px)}
-[dir=rtl] #fProps.off{transform:translateX(-16px)}
-.s-te>#cProps.s-card{height:calc(100dvh - var(--sat) - 2 * var(--m) - 48px - 49px - var(--mb))!important;max-height:none;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+/* 2.3: the spaces inside the sheet card */
+.tbody{flex:1;min-height:0;display:flex}
+.tbody>#gw{flex:1;min-width:0}
+.pane{width:var(--cw);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--card)}
+.pane[hidden]{display:none}
+#navPane{border-inline-end:1px solid var(--line)}
+#propPane{border-inline-start:1px solid var(--line)}
+.pane>.s-top{border-bottom:1px solid var(--line)}
+.pane>.pb{flex:1;min-height:0;overflow:auto}
+#bNav{max-width:240px;flex:none}
+#bNav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
+.pk+.pk{margin-top:var(--g)}
+.crs{display:flex;flex-direction:column}
+.crs .s-li>.l{cursor:pointer}
+.crs .s-li.sub{padding-inline-start:36px}
+.crs .s-li>.s-btn{width:28px;height:28px;flex:none}
+.irow{display:flex;align-items:center;gap:var(--g)}
+.irow.sub{padding-inline-start:24px}
+.irow>.s-field{flex:1;min-width:0}
+.irow>.n{font-size:var(--fs);color:var(--ink3);min-width:16px;text-align:center}
+/* pop-ups also open from the course-settings window */
+.s-pop{z-index:76}
 /* the new-column button at the end of the header row */
 .g th.addc{text-align:center;padding:0;cursor:pointer;color:var(--ink2)}
 .g th.addc svg.i{width:18px;height:18px}
@@ -222,7 +241,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .s-pop{max-height:70vh;overflow:auto}
 @media (max-width:900px){.qf{width:140px}}
 .s-pop.fit>button>.l{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#cNav.min .tA,#cNav:not(.min) .tC{display:none}
 .st2{display:flex;align-items:center;gap:4px;font-size:var(--fs);font-weight:600;color:var(--ink2)}
 .st2>.n{flex:1}
 .acct{font-size:var(--fs);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
@@ -242,6 +260,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
   <div class="s-stage" id="stage">
     <div class="s-wcard" id="tcard">
       <div class="s-top">
+        <button class="s-btn w" id="bNav" data-tk="tNav"><span id="cTitle"></span></button>
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
         <span class="sp"></span>
@@ -254,29 +273,21 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <button class="s-btn" id="bLock"></button>
         <button class="s-btn" data-s="hideui"></button>
       </div>
-      <div class="s-wbody gwrap" id="gw"></div>
+      <div class="tbody">
+        <aside class="pane" id="navPane" hidden>
+          <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title" data-l="tNav"></span><button class="s-btn" id="bNavX" data-ic="x" data-tk="close"></button></div>
+          <div class="pb wrapc" id="navBody"></div>
+        </aside>
+        <div class="s-wbody gwrap" id="gw"></div>
+        <aside class="pane" id="propPane" hidden>
+          <div class="s-top"><button class="s-btn" id="bSideX" data-ic="x" data-tk="close"></button><span class="s-title" data-l="propsT"></span></div>
+          <div class="pb wrapc" id="propBody"></div>
+        </aside>
+      </div>
     </div>
     <section id="nocourse" hidden><span class="t24" data-l="noCourses"></span><span data-l="noCoursesMsg"></span><div class="row" style="align-items:center"><button class="btn dark" id="ncNew"><span data-l="newCourse"></span></button><button class="btn" id="ncSample"><span data-l="sampleCourse"></span></button></div></section>
   </div>
 
-  <!-- start: courses and sections -->
-  <div class="s-float s-ts">
-    <div class="s-card" id="cNav" data-fold="portrait">
-      <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title"><span class="tA">Marks</span><span class="tC" id="cTitle"></span></span><button class="s-btn" data-s="collapse" data-ic="chevron-up" data-tk="collapse"></button></div>
-      <div class="wrapc" id="navBody"></div>
-    </div>
-  </div>
-
-  <!-- end: actions + properties of the selection -->
-  <div class="s-float s-te off" id="fProps">
-    <div class="s-card" id="cProps">
-      <div class="s-top">
-        <span class="s-title" data-l="propsT"></span>
-        <button class="s-btn" id="bSideX" data-ic="x" data-tk="close"></button>
-      </div>
-      <div class="wrapc" id="propBody"></div>
-    </div>
-  </div>
 
 </div>
 <input type="file" id="impFile" accept=".csv,text/csv,text/comma-separated-values" hidden>
@@ -290,8 +301,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
   <div class="kpd"><small id="kpc"></small><span id="kpv"></span></div>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.11.1"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.11.1"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.11.2"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.11.2"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -299,7 +310,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.2.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.3.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -359,6 +370,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
+ tNav:'Navigator',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -420,6 +432,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
+ tNav:'التنقل',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -911,6 +924,7 @@ function dlg(title,body,foot,onBind){
   onBind&&onBind(ov.querySelector('.dlg'));
   const f=ov.querySelector('[autofocus]');if(f)setTimeout(()=>f.focus(),30);
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&document.querySelector('.s-veil')){e.stopImmediatePropagation();e.preventDefault();closeDlg()}},true);
 function closeDlg(){if(ov){ov.remove();ov=null;focusKb()}}
 function confirmDlg(ti,msg,btn,fn){dlg(ti,`<span>${esc(msg)}</span>`,`<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${esc(btn)}</button>`,d=>d.querySelector('#ok').onclick=()=>{closeDlg();fn()})}
 
@@ -1021,12 +1035,29 @@ function dlgCats(){
 }
 /* terms: an institution and a term, kept on this device and on every course that uses them (only to organise the courses) */
 const termLabel=x=>x&&x.name?x.name+(x.inst?' · '+x.inst:''):'';
-function termsAll(){let L=[];try{L=JSON.parse(localStorage.getItem('marks-terms')||'[]')}catch(e){}S.courses.forEach(c=>{if(c.term&&c.term.id&&!L.some(x=>x.id===c.term.id))L.push({id:c.term.id,inst:c.term.inst||'',name:c.term.name||''})});return L}
-function termsSave(L){try{localStorage.setItem('marks-terms',JSON.stringify(L))}catch(e){}}
+/* institutions and terms (2.3): two lists on this device; every course carries its term {id,name,inst,instId} */
+const LSget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function instData(){const I=LSget('marks-insts',[]),T=LSget('marks-terms',[]);
+  const instOf=nm=>{nm=String(nm||'').trim();if(!nm)return'';let i=I.find(y=>y.name===nm);if(!i){i={id:uid(),name:nm};I.push(i)}return i.id};
+  T.forEach(x=>{if(x.instId==null)x.instId=instOf(x.inst)});   // 2.2.0 kept the institution as text
+  S.courses.forEach(c=>{const m=c.term;if(!m||!m.id)return;
+    if(!m.instId&&m.inst&&role(c)!=='viewer')m.instId=instOf(m.inst);else if(m.instId&&!I.some(y=>y.id===m.instId))I.push({id:m.instId,name:m.inst||''});
+    if(!T.some(x=>x.id===m.id))T.push({id:m.id,name:m.name||'',instId:m.instId||''})});
+  T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});return{I,T}}
+function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})))}
+function termsAll(){return instData().T}
+function termsSave(L){const {I}=instData();L.forEach(x=>{if(!x.instId&&x.inst){let i=I.find(y=>y.name===x.inst);if(!i){i={id:uid(),name:x.inst};I.push(i)}x.instId=i.id}});instSave(I,L)}
+// renaming an institution or a term changes it on every course that carries it
+function renameInst(id,name){name=String(name||'').trim();const {I,T}=instData(),i=I.find(x=>x.id===id);if(!i||!name||i.name===name)return;i.name=name;instSave(I,T);
+  let ch=0;S.courses.forEach(c=>{if(c.term&&c.term.instId===id&&role(c)!=='viewer'){c.term={...c.term,inst:name};ch=1}});if(ch)save();renderSide()}
+function renameTerm(id,name){name=String(name||'').trim();const {I,T}=instData(),x=T.find(y=>y.id===id);if(!x||!name||x.name===name)return;x.name=name;instSave(I,T);
+  let ch=0;S.courses.forEach(c=>{if(c.term&&c.term.id===id&&role(c)!=='viewer'){c.term={...c.term,name};ch=1}});if(ch)save();renderSide()}
+function askName(title,val,cb){dlg(title,`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" value="${esc(val||'')}" autofocus></label>`,`<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
+  const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;closeDlg();cb(v)};d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
 function blankCourse(name,code,tpl){return{id:uid(),name,code,cats:tpl?JSON.parse(JSON.stringify(tpl.cats)):defCats(),cols:tpl?tpl.cols.map(x=>({...x,id:uid()})):[],students:[],marks:{},sort:{g:null,p:null},lock:{g:false,p:false}}}
 // the new-course window: name, code, term, template, and its groups and weights (user note 2026-12-09)
 function dlgCourse(){
-  const T=termsAll(),last=(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
+  const T=termsAll(),last=(UI.nTerm&&T.find(x=>x.id===UI.nTerm))||(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
   dlg(t('newCourseT'),`
     <div class="row"><div class="fld"><span class="lab">${t('cName')}</span><input type="text" id="kn" dir="auto" autofocus></div><div class="fld" style="flex:0 0 200px"><span class="lab">${t('cCode')}</span><input type="text" id="kc" dir="auto" placeholder="ARCH 212"></div></div>
     ${T.length?`<div class="fld"><span class="lab">${t('termL')}</span><select id="kterm">${T.map(x=>`<option value="${esc(x.id)}"${last&&x.id===last.id?' selected':''}>${esc(termLabel(x))}</option>`).join('')}<option value="">${esc(t('noTerm'))}</option></select></div>`
@@ -1039,7 +1070,7 @@ function dlgCourse(){
     d.querySelector('#ok').onclick=()=>{const n=d.querySelector('#kn').value.trim()||t('untitled'),code=d.querySelector('#kc').value.trim();let term=null;
       const ts=d.querySelector('#kterm');if(ts)term=T.find(x=>x.id===ts.value)||null;
       else{const a=d.querySelector('#kinst').value.trim(),b=d.querySelector('#ksem').value.trim();if(b){term={id:uid(),inst:a,name:b};const L=termsAll();L.push(term);termsSave(L)}}
-      const nc=blankCourse(n,code,tpl);nc.cats=catsOut(W);if(term){nc.term={id:term.id,inst:term.inst||'',name:term.name};UI.term=term.id;saveUI()}
+      const nc=blankCourse(n,code,tpl);nc.cats=catsOut(W);if(term){nc.term={id:term.id,inst:term.inst||'',name:term.name,instId:term.instId||''};UI.term=UI.nTerm=term.id;if(term.instId)UI.nInst=term.instId;saveUI()}
       migrate(nc);ownCourse(nc);S.courses.push(nc);S.cur=nc.id;save();closeDlg();render()};
   });
 }
@@ -1450,9 +1481,9 @@ function moveOldNotes(){try{const old=JSON.parse(localStorage.getItem('marks-not
 /* ---------- Studio Core 2.0: start card (courses, sections), properties card, info ---------- */
 // what the properties card shows: the course (nothing chosen), a cell, a column, or a student
 let FOC='course';
-const sideOn=()=>!$('#fProps').classList.contains('off');
-function openSide(f){if(f)FOC=f;$('#fProps').classList.remove('off');renderProps(true)}
-function closeSide(){$('#fProps').classList.add('off');focusKb()}
+const sideOn=()=>!$('#propPane').hidden;
+function openSide(f){if(f)FOC=f;$('#propPane').hidden=false;renderProps(true);reveal()}
+function closeSide(){$('#propPane').hidden=true;focusKb()}
 // sections that start folded until the user opens them once
 const DEFOLD={'m-share':1,'m-pass':1,'m-sd':1};
 const secF=k=>{if(!k)return false;try{const o=JSON.parse(localStorage.getItem('studio-secs')||'{}');if(k in o)return !!o[k]}catch(e){}return !!DEFOLD[k]};
@@ -1464,15 +1495,13 @@ const LI=(icn,label,act,cls,n)=>`<button class="s-li${cls?' '+cls:''}" data-pa="
 const SEG=(key,opts,cur)=>`<div class="s-seg" data-pk="${key}">${opts.map(([v,l])=>`<button data-v="${esc(v)}" class="${String(v)===String(cur)?'on':''}">${esc(l)}</button>`).join('')}</div>`;
 let propsT=0;
 function renderProps(now){cancelAnimationFrame(propsT);if(now)return props0();propsT=requestAnimationFrame(props0)}
-function props0(){const P=$('#propBody');if(!P||!sideOn())return;
+function props0(){csDraw();const P=$('#propBody');if(!P||!sideOn())return;
   // never redraw under a field the user is typing in
   if(P.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))return;
-  ST.morph($('#cProps'),()=>{P.innerHTML=propsHTML();ST.icons(P);ST.apply(P)},{inner:P})}
+  P.innerHTML=propsHTML();ST.icons(P);ST.apply(P)}
 function selMulti(){const {r0,r1,c0,c1}=rng4();return PICK&&PICK.size?PICK.size>1:(r0!==r1||c0!==c1)}
 function propsHTML(){
-  const c=C();if(!c)return SEC(t('courses'),'',`<div class="s-hint">${esc(t('noCoursesMsg'))}</div>`,'',1);
-  if(!c.students.length||SH()==='a'||!VC.length)return courseProps(c);
-  if(FOC==='course')return courseProps(c);
+  const c=C();if(!c||!c.students.length||SH()==='a'||!VC.length)return `<div class="s-sec"><div class="s-hint">${esc(t('pickHintP'))}</div></div>`;
   if(FOC==='row')return rowProps(c);
   if(FOC==='col')return colProps(c,VC[sel.c],false);
   return cellProps(c);
@@ -1548,8 +1577,8 @@ function courseProps(c){
   const gc=VC.length&&SH()==='g'?VC.filter(v=>v.k==='c'&&!v.cat.bonus):c.cols.filter(x=>!catOf(c,x.cat)?.part&&!catOf(c,x.cat)?.bonus).map(col=>({col}));let mk=0;const all=c.students.length*gc.length;
   c.students.forEach(s=>gc.forEach(v=>{if(mark(c,s,v.col.id)!=null)mk++}));
   let h=SEC(t('pCourse'),own?PB('trash-2','delCourseT','delCourse','bad'):'',
-    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—')):`<div class="s-grid">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name,'','c3')}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'','','c3')}<button class="s-sel c3" data-pa="term"><span class="v">${esc(termLabel(c.term)||t('noTerm'))}</span>${ST.ic('chevron-down')}</button></div><div class="s-list">${LI('scale',t('tWts'),'cats')}</div>`)+
-    VAL(t('students'),c.students.length)+VAL(t('secsT'),secs.length)+VAL(t('pCols'),c.cols.length-nw)+VAL(t('pSess'),nw)+(all?VAL(t('pMarked'),`${mk} / ${all} · ${Math.round(mk/all*100)}%`):''),'m-course',1);
+    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+`<div class="s-list">${LI('upload',t('tExp'),'exp')}</div>`:`<div class="s-grid">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name,'','c3')}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'','','c3')}<button class="s-sel c3" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(termLabel(c.term)||t('noTerm'))}</span>${ST.ic('chevron-down')}</button></div><div class="s-list">${LI('users',t('tStuL'),'stu','',c.students.length)}${LI('download',t('tImp'),'impc')}${LI('upload',t('tExp'),'exp')}${LI('scale',t('tWts'),'cats')}</div>`)+
+    VAL(t('secsT'),secs.length)+VAL(t('pCols'),c.cols.length-nw)+VAL(t('pSess'),nw)+(all?VAL(t('pMarked'),`${mk} / ${all} · ${Math.round(mk/all*100)}%`):''),'m-course',1);
   // sharing with colleagues
   let sb='';
   if(!own)sb=`<div class="s-hint" dir="auto">${esc(t('ownerIs',c.ownerEmail||''))} · ${esc(t('yourRole',t(role(c)==='editor'?'roleEd':'roleVi')))}</div>`;
@@ -1570,16 +1599,28 @@ function courseProps(c){
   return h;
 }
 let NEWROLE='ed';
+// course settings: a window of its own, opened from the Navigator (the settings button in front of each course)
+function courseSet(id){if(id&&(!C()||C().id!==id))pickCourse(id);const c=C();if(!c)return;
+  ST.sheet({title:c.name,body:'<div class="wrapc" id="csBody"></div>',onOpen:d=>{csDraw();bindProps(d.querySelector('#csBody'),csDraw)}})}
+function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c);ST.icons(b);ST.apply(b)}
 // the start card: courses and sections
+function navState(){const c=C(),{I,T}=instData();
+  const ci=I.find(x=>x.id===UI.nInst)||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[0]||null;
+  const TT=ci?T.filter(x=>x.instId===ci.id):T.filter(x=>!x.instId),none=S.courses.filter(x=>!x.term||!x.term.id).length;
+  const ct=UI.nTerm==='none'?null:(TT.find(x=>x.id===UI.nTerm)||(c&&c.term&&TT.find(x=>x.id===c.term.id))||TT[TT.length-1]||null);
+  const list=!I.length&&!T.length?S.courses:ct?S.courses.filter(x=>x.term&&x.term.id===ct.id):S.courses.filter(x=>!x.term||!x.term.id);
+  return{I,T,ci,TT,ct,none,list}}
 function renderSide(){
-  const c=C(),cur=c&&UI.sec&&UI.sec[c.id],sh=SH(),ed=c&&role(c)!=='viewer';
-  $('#cTitle').textContent=c?c.name:'Marks';
-  const NL=(icn,tk,act,n)=>`<button class="s-li" data-na="${act}">${ST.ic(icn)}<span class="l">${esc(t(tk))}</span>${n!=null?`<span class="n">${esc(n)}</span>`:''}</button>`;
-  let h=SEC(t('course'),'',`<div class="pk"><button class="s-sel" id="nCourse"${S.courses.length?'':' disabled'}><span class="v">${esc(c?c.name:t('noCourses'))}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="new" data-ic="plus" data-tk="newCourse"></button></div>`+
-    (c?`<div class="s-list">${NL('sliders-horizontal','tCourseSet','set')}${ed?NL('users','tStuL','stu',c.students.length):''}${ed?NL('download','tImp','imp'):''}${NL('upload','tExp','exp')}</div>`:''),'n-course');
-  if(c){const secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare);
-    if(secs.length>1)h+=SEC(t('secsT'),'',`<div class="s-list"><button class="s-li${!cur?' on':''}" data-fsec="">${ST.ic('users')}<span class="l">${esc(t('all'))}</span><span class="n">${c.students.length}</span></button>${secs.map(x=>`<button class="s-li${cur===x?' on':''}" data-fsec="${esc(x)}">${ST.ic(cur===x?'eye':'eye-off')}<span class="l" dir="auto">${esc(x)}</span><span class="n">${c.students.filter(s=>s.sec===x).length}</span></button>`).join('')}</div>`,'n-secs')}
-  const nb=$('#navBody');nb.innerHTML=h;ST.icons(nb);ST.apply(nb);
+  const c=C();$('#cTitle').textContent=c?c.name:t('courses');
+  const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
+  const {I,ci,TT,ct,none,list}=navState(),cur=c&&UI.sec&&UI.sec[c.id];UI.cOpen=UI.cOpen||{};
+  let h=`<div class="s-sec"><div class="pk"><button class="s-sel" id="nInst"${I.length?'':' disabled'}><span class="k">${esc(t('instL'))}</span><span class="v">${esc(ci?ci.name:'—')}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newInst" data-ic="plus" data-tk="addInst"></button></div>
+    <div class="pk"><button class="s-sel" id="nTerm"${TT.length||none?'':' disabled'}><span class="k">${esc(t('termL'))}</span><span class="v">${esc(ct?ct.name:(TT.length||none?t('noTerm'):'—'))}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newTerm" data-ic="plus" data-tk="addTerm"></button></div></div>`;
+  const L=[...list].sort((a,b)=>coll.compare(a.name,b.name));
+  h+=SEC(t('courses'),`<button class="s-btn" data-na="new" data-ic="plus" data-tk="newCourse"></button>`,`<div class="crs">${L.map(x=>{const on=c&&x.id===c.id,op=UI.cOpen[x.id]??on,secs=[...new Set(x.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),cs=UI.sec&&UI.sec[x.id];
+      return `<div class="s-li${on?' on':''}"><button class="s-btn" data-cfold="${x.id}" data-ic="${op?'chevron-up':'chevron-down'}" data-tk="${op?'collapse':'expand'}"${secs.length>1?'':' style="visibility:hidden"'}></button><span class="l" dir="auto" data-course="${x.id}">${esc(x.name)}</span><span class="n">${x.students.length}</span><button class="s-btn" data-cset="${x.id}" data-ic="sliders-horizontal" data-tk="tCourseSet"></button></div>`+
+        (op&&secs.length>1?[['',t('all'),x.students.length],...secs.map(s=>[s,s,x.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const sel2=on&&(cs||'')===v;return `<button class="s-li sub${sel2?' on':''}" data-fsec="${esc(v)}" data-fc="${x.id}">${ST.ic(v?(sel2?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join(''):'')}).join('')||`<div class="s-hint">${esc(t('noCourses'))}</div>`}</div>`,'n-course');
+  nb.innerHTML=h;ST.icons(nb);ST.apply(nb);
 }
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
@@ -1591,9 +1632,9 @@ function propAct(a,el){
   const c=C();if(!c)return;const v=VC[sel.c],s=ROWS[sel.r],sh=SH();
   const colOp=fn=>{if(!guard())return;snap();fn();save();redrawCells();renderProps()};
   switch(a){
-    case'term':{if(role(c)==='viewer')return;const T=termsAll();if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name};UI.term=x.id;saveUI();save();renderProps();renderSide()})}
-    case'delCourse':if(!isOwner(c))return;return confirmDlg(t('delCourseQ',c.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(x=>x!==c);S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()});
-    case'bulkGo':{const inp=$('#propBody [data-pf=bulk]');if(!inp)return;const T=bulkTargets();if(T.length>1&&guard())bulkApply(T,inp.value,()=>{});return}
+    case'term':{if(role(c)==='viewer')return;const T=termsAll();if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name,instId:x.instId||''};UI.term=UI.nTerm=x.id;if(x.instId)UI.nInst=x.instId;saveUI();save();renderProps();renderSide()})}
+    case'delCourse':if(!isOwner(c))return;return confirmDlg(t('delCourseQ',c.name),t('delCourseCloud'),t('delCourse'),()=>{ST.closeSheet();S.courses=S.courses.filter(x=>x!==c);S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()});
+    case'bulkGo':{const inp=document.querySelector('#propBody [data-pf=bulk]');if(!inp)return;const T=bulkTargets();if(T.length>1&&guard())bulkApply(T,inp.value,()=>{});return}
     case'bulkCol':{if(!guard())return;sel.ac=sel.c;sel.r=0;sel.ar=ROWS.length-1;FOC='cell';paintSel();return startEdit(null,false)}
     case'imp':return v&&v.col&&guard()&&pickImport(v.col.id);
     case'zero':return v&&v.col&&colOp(()=>c.students.forEach(x=>{if(mark(c,x,v.col.id)==null)(c.marks[x.id]=c.marks[x.id]||{})[v.col.id]=0}));
@@ -1601,6 +1642,7 @@ function propAct(a,el){
     case'del':if(!v||!v.col||!guard())return;{const so=c.sort[SKs(sh)];return confirmDlg(t('delColQ',colName(v.col)),t('delColMsg'),t('delCol'),()=>{snap();c.cols=c.cols.filter(x=>x!==v.col);if(so&&so.key===v.key)c.sort[SKs(sh)]=null;save();FOC='course';render()})}
     case'part':return setSheet('p',v.cat.id);
     case'cats':return dlgCats();
+    case'stu':return dlgStudents();case'impc':return guard()&&pickImport();case'exp':return dlgExport();
     case'group':{if(!v||!v.col||!guard())return;const gc=c.cats.filter(k=>!k.part);return SEL(el,gc.map(k=>({t:k.name+(k.bonus?` · ${t('xtra')} +${+k.weight||0}%`:` · ${+k.weight||0}%`),v:k.id,sw:`var(--k${k.k})`})),v.col.cat,id=>{if(id===v.col.cat)return;snap();const col=v.col;c.cols=c.cols.filter(x=>x!==col);col.cat=id;const at=c.cols.map(x=>x.cat).lastIndexOf(id);c.cols.splice(at<0?c.cols.length:at+1,0,col);save();render();const i=VC.findIndex(x=>x.col===col);if(i>=0){sel.c=sel.ac=i;paintSel()}})}
     case'delRow':return s&&askDelete([s.id]);
     case'delRows':{const {r0,r1}=rng4();return askDelete(ROWS.slice(r0,r1+1).map(x=>x.id))}
@@ -1610,7 +1652,7 @@ function propAct(a,el){
     case'noDrop':case'round':if(c.lock.r||!isOwner(c))return;c.curve[a]=!c.curve[a];save();if(SH()==='a')fillAnalysis(c);else if(SH()==='r')redrawCells();renderProps();return;
   }
 }
-function shareAdd(){const c=C(),inp=$('#propBody [data-pf=shareEmail]'),em=(inp?inp.value:'').trim().toLowerCase();
+function shareAdd(){const c=C(),inp=document.querySelector('[data-pf=shareEmail]'),em=(inp?inp.value:'').trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(t('shareBad'));return}
   updateDoc(cRef(c.id),{memberEmails:arrayUnion(em),editorEmails:NEWROLE==='ed'?arrayUnion(em):arrayRemove(em)}).then(()=>{toast(t('shareDone',em));if(inp)inp.value='';renderProps()}).catch(failed)}
 // a field in the properties card was changed (Return or leaving the field)
@@ -1645,13 +1687,20 @@ $('#bKp').onclick=()=>C()&&kpToggle();$('#bCols').onclick=e=>colsMenu(e.currentT
 $('#ncNew').onclick=()=>dlgCourse(true);$('#ncSample').onclick=()=>{const c=sample();migrate(c);c.name=c.name+' ('+t('sampleCourse')+')';ownCourse(c);S.courses.push(c);S.cur=c.id;save();render()};
 $('#bLock').onclick=toggleLock;
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
-function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='course';save();render();focusKb();ST.enter($('#gw'));if(!$('#cNav').classList.contains('min'))ST.fold($('#cNav'),true,true)}
-$('#navBody').addEventListener('click',e=>{
-  const cb=e.target.closest('#nCourse');if(cb){const c=C();SEL(cb,[...S.courses].sort((a,b)=>coll.compare(termLabel(a.term),termLabel(b.term))||coll.compare(a.name,b.name)).map(x=>({t:x.name+(x.term?' · '+x.term.name:'')+' · '+x.students.length,v:x.id,ic:(x.memberEmails||[]).length>1||!isOwner(x)?'users':'table-2'})),c&&c.id,id=>{if(!c||id!==c.id)pickCourse(id)});return}
-  const sc=e.target.closest('[data-fsec]');if(sc&&C()){UI.sec=UI.sec||{};UI.sec[C().id]=sc.dataset.fsec||'';saveUI();render();focusKb();return}
-  const n=e.target.closest('[data-na]');if(!n)return;const a=n.dataset.na;
-  if(a==='new')return dlgCourse(true);if(!C())return;
-  if(a==='set')return openSide('course');if(a==='stu')return dlgStudents();if(a==='imp')return guard()&&pickImport();if(a==='exp')return dlgExport()});
+function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
+function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
+$('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
+$('#navBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let n;
+  if(n=g('#nInst')){const {I,ci}=navState();return SEL(n,I.map(x=>({t:x.name,v:x.id})),ci&&ci.id,id=>{UI.nInst=id;UI.nTerm=null;saveUI();renderSide()})}
+  if(n=g('#nTerm')){const {TT,ct,none}=navState();return SEL(n,[...TT.map(x=>({t:x.name,v:x.id})),...(none?[{t:t('noTerm'),v:'none'}]:[])],ct?ct.id:'none',id=>{UI.nTerm=id;saveUI();renderSide()})}
+  if(n=g('[data-cfold]')){const id=n.dataset.cfold,c=C();UI.cOpen=UI.cOpen||{};UI.cOpen[id]=!(UI.cOpen[id]??(c&&c.id===id));saveUI();renderSide();return}
+  if(n=g('[data-cset]'))return courseSet(n.dataset.cset);
+  if(n=g('[data-fsec]')){const id=n.dataset.fc;if(!C()||C().id!==id)pickCourse(id);UI.sec=UI.sec||{};UI.sec[id]=n.dataset.fsec||'';saveUI();render();focusKb();return}
+  if(n=g('[data-course]')){if(!C()||C().id!==n.dataset.course)pickCourse(n.dataset.course);return}
+  if(!(n=g('[data-na]')))return;const a=n.dataset.na;
+  if(a==='new')return dlgCourse();
+  if(a==='newInst')return askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;UI.nTerm=null;saveUI();renderSide()});
+  if(a==='newTerm'){const {ci}=navState();if(!ci){toast(t('addInstFirst'));return}return askName(t('addTerm'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v,instId:ci.id};T.push(x);instSave(I,T);UI.nTerm=x.id;UI.term=x.id;saveUI();renderSide()})}});
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
@@ -1665,9 +1714,8 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   // a backup comes back as new courses owned by you (new ids), so it never overwrites anyone's live course
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();const g=ST.gh();
-  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('termsT'))}</span>${INF(t('termsH'))}</div>
-    <div class="s-list" id="aTerms"></div>
-    <div class="s-row"><label class="s-field s-fill"><input id="aInst" dir="auto" autocomplete="off" placeholder="${esc(t('instPh'))}"></label><label class="s-field s-fill"><input id="aSem" dir="auto" autocomplete="off" placeholder="${esc(t('termPh'))}"></label><button class="s-btn f" id="aTermAdd" data-ic="plus" data-tk="add"></button></div>
+  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('instsT'))}</span>${INF(t('instsH'))}</div>
+    <div class="wrapc" id="aInsts" style="gap:var(--g)"></div>
     <div class="st2"><span class="n">${esc(t('account'))}</span></div>
     <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
     <div class="st2"><span class="n">${esc(t('ghKey'))}</span>${INF(t('ghKeyH'))}</div>
@@ -1675,23 +1723,29 @@ function appSettings(){renderInfo();const g=ST.gh();
     <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
     <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
   onOpen:d=>{
-    const tl=()=>{const L=termsAll(),b=d.querySelector('#aTerms');b.innerHTML=L.map(x=>`<div class="s-li"><span class="l" dir="auto">${esc(termLabel(x))}</span><span class="n">${S.courses.filter(c=>c.term&&c.term.id===x.id).length}</span><button class="s-btn" data-tdel="${esc(x.id)}" data-ic="trash-2" data-tk="nDel"></button></div>`).join('');ST.icons(b);ST.apply(b)};tl();
-    d.querySelector('#aTerms').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;const id=b.dataset.tdel;if(S.courses.some(c=>c.term&&c.term.id===id)){toast(t('termUsed'));return}termsSave(termsAll().filter(x=>x.id!==id));tl()});
-    const addT=()=>{const a=d.querySelector('#aInst').value.trim(),n=d.querySelector('#aSem').value.trim();if(!n){d.querySelector('#aSem').focus();return}const L=termsAll(),x={id:uid(),inst:a,name:n};L.push(x);termsSave(L);UI.term=x.id;saveUI();d.querySelector('#aSem').value='';tl()};
-    d.querySelector('#aTermAdd').onclick=addT;d.querySelector('#aSem').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addT()}});
+    const tl=()=>{const {I,T}=instData(),b=d.querySelector('#aInsts'),G=[...I];if(T.some(x=>!x.instId))G.push({id:'',name:''});
+      const row=(k,id,v,cls,n,del)=>`<div class="irow${cls}"><label class="s-field s-fill"><span class="k">${esc(k)}</span><input ${id} dir="auto" autocomplete="off" value="${esc(v)}"${id?'':' disabled'}></label>${n!=null?`<span class="n">${n}</span>`:''}${del}</div>`;
+      b.innerHTML=G.map(i=>row(t('instL'),i.id?`data-iname="${esc(i.id)}"`:'',i.id?i.name:t('instNone'),'',null,i.id?`<button class="s-btn" data-idel="${esc(i.id)}" data-ic="trash-2" data-tk="nDel"></button>`:'')+
+        T.filter(x=>(x.instId||'')===i.id).map(x=>row(t('termL'),`data-tname="${esc(x.id)}"`,x.name,' sub',S.courses.filter(c=>c.term&&c.term.id===x.id).length,`<button class="s-btn" data-tdel="${esc(x.id)}" data-ic="trash-2" data-tk="nDel"></button>`)).join('')).join('')||`<div class="s-hint">${esc(t('noInst'))}</div>`;ST.icons(b);ST.apply(b)};tl();
+    d.querySelector('#aInsts').addEventListener('change',e=>{const x=e.target;if(x.dataset.iname)renameInst(x.dataset.iname,x.value);else if(x.dataset.tname)renameTerm(x.dataset.tname,x.value)});
+    d.querySelector('#aInsts').addEventListener('click',e=>{const a=e.target.closest('[data-idel]'),b=e.target.closest('[data-tdel]');const {I,T}=instData();
+      if(a){const id=a.dataset.idel;if(T.some(x=>x.instId===id)){toast(t('instUsed'));return}instSave(I.filter(x=>x.id!==id),T);if(UI.nInst===id)UI.nInst=null;tl();renderSide();return}
+      if(b){const id=b.dataset.tdel;if(S.courses.some(c=>c.term&&c.term.id===id)){toast(t('termUsed'));return}instSave(I,T.filter(x=>x.id!==id));if(UI.nTerm===id)UI.nTerm=null;tl();renderSide()}});
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     d.querySelector('#aKeyOk').onclick=()=>{const v=d.querySelector('#aKey').value.trim();ST.setGh(v);toast(t(v?'ghSaved':'ghCleared'));if(v){ST.sendNotes(true);busLater();busCheck();orgLater()}};
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
-$('#propBody').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b){e.preventDefault();propAct(b.dataset.pa,b)}});
-$('#propBody').addEventListener('change',e=>{const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
+function bindProps(P,redraw){
+P.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b){e.preventDefault();propAct(b.dataset.pa,b)}});
+P.addEventListener('change',e=>{const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
   const x=e.target;if(x.dataset.pf)propField(x);
-  if(x.dataset.cv!=null||x.dataset.pass!=null){const c=C();if(SH()==='r')redrawCells();renderInfo()}});
-$('#propBody').addEventListener('keydown',e=>{const x=e.target;if(e.key==='Enter'&&x.matches('input')){e.preventDefault();if(x.dataset.pf==='bulk')return propAct('bulkGo');if(x.dataset.pf==='shareEmail')return shareAdd();x.blur()}
+  if(x.dataset.cv!=null||x.dataset.pass!=null){if(SH()==='r')redrawCells();renderInfo()}});
+P.addEventListener('keydown',e=>{const x=e.target;if(e.key==='Enter'&&x.matches('input')){e.preventDefault();if(x.dataset.pf==='bulk')return propAct('bulkGo');if(x.dataset.pf==='shareEmail')return shareAdd();x.blur()}
   else if(e.key==='Escape'&&x.matches('input')){e.preventDefault();x.blur();focusKb()}});
-$('#propBody').addEventListener('focusout',e=>{const x=e.target;if(x.matches&&x.matches('input')&&!$('#propBody').contains(e.relatedTarget))setTimeout(()=>renderProps(),0)});
-$('#propBody').addEventListener('input',e=>{const x=e.target,c=C();if(!c)return;
+P.addEventListener('focusout',e=>{const x=e.target;if(x.matches&&x.matches('input')&&!P.contains(e.relatedTarget))setTimeout(redraw,0)});
+P.addEventListener('input',e=>{const x=e.target,c=C();if(!c)return;
   if(x.dataset.cv!=null){if(!isOwner(c)||c.lock.r)return;const v=normNum(x.value);if(v===''||isNaN(+v))return;c.curve[x.dataset.cv]=+v;save();if(SH()==='a')fillAnalysis(c)}
-  if(x.dataset.pass!=null){if(role(c)==='viewer')return;const v=normNum(x.value),key=x.dataset.pass;if(key===''){if(v===''||isNaN(+v))return;c.pass.all=+v}else{if(v==='')delete c.pass.sec[key];else if(!isNaN(+v))c.pass.sec[key]=+v;else return}save();if(SH()==='a')fillAnalysis(c)}});
+  if(x.dataset.pass!=null){if(role(c)==='viewer')return;const v=normNum(x.value),key=x.dataset.pass;if(key===''){if(v===''||isNaN(+v))return;c.pass.all=+v}else{if(v==='')delete c.pass.sec[key];else if(!isNaN(+v))c.pass.sec[key]=+v;else return}save();if(SH()==='a')fillAnalysis(c)}})}
+bindProps($('#propBody'),()=>renderProps());
 $('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
 document.addEventListener('keydown',e=>{
@@ -1917,7 +1971,7 @@ ST.init({app:APP,ver:VER,strings:STR,lang:UI.lang,stage:'table.g',update:true,
   onTheme:th=>{UI.theme=th;saveUI();if(SH()==='a'&&C())render()}});
 if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
 UI.lang=ST.lang();UI.theme=ST.theme();
-try{if(localStorage.getItem('studio-card-cNav')==null)ST.fold($('#cNav'),true,false)}catch(e){}
+if(UI.navOn)navOpen(true);$('#bNav').prepend(document.createRange().createContextualFragment(ST.ic('panel-left','flip')));
 
 $('#q').value=UI.q||'';
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
