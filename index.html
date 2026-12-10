@@ -103,15 +103,14 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 
 /* ---- number pad (Pencil). 2.4 (user 2026-12-10, like adding a number with the pencil in Keynote): no button in the top row;
    a small keyboard button stands beside the chosen mark cell, outside it; a tap opens the pad as a bubble next to the cell ---- */
-.kpb{position:fixed;z-index:39;background:var(--card);box-shadow:var(--sh)}
+td.kpt{color:var(--on)}
+/* the button is Studio.anchorBtn and the bubble is placed with Studio.beside (core 1.14.0) */
 .kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:236px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
-.kph{height:36px;display:flex;align-items:center;padding:0 4px 0 12px;font-size:var(--fs);font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
-.kpd{margin:10px 10px 0;height:38px;border-radius:var(--rb);background:var(--btn);display:flex;align-items:center;padding:0 10px;font-size:19px;font-weight:600;gap:8px;direction:ltr}
-.kpd small{flex:1;font-size:var(--fs);color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:left}
+.kph{height:32px;display:flex;align-items:center;padding:0 4px;font-size:var(--fs);font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
 .kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;direction:ltr}
 .kpg button{height:42px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .kpg button:active{background:var(--btnh)}.kpg button.q{font-size:var(--fs);font-weight:600}
-.kpg button.go{background:var(--on);color:var(--onink)}
+.kpg button.w2{grid-column:span 2}.kpg button.go{background:var(--on);color:var(--onink)}
 .kpg svg.i{width:18px;height:18px}
 
 /* ---- dialogs (same look as Studio sheets) ---- */
@@ -297,10 +296,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div id="pickbar" hidden><span id="pkT"></span><button class="btn sm danger" id="pkDel"></button><button class="btn sm" id="pkX"></button></div>
 <input type="file" id="stuFile" accept=".xlsx,.csv,.txt,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 <input id="ed" hidden autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-<button class="s-btn kpb" id="kpBtn" data-ic="keyboard" data-tk="tKp" hidden></button>
 <div class="kp ul" id="kp" hidden>
-  <div class="kph" id="kph"><span data-l="numpad"></span><span class="sp"></span><button class="s-btn" id="kpX" data-ic="x" data-tk="close"></button></div>
-  <div class="kpd"><small id="kpc"></small><span id="kpv"></span></div>
+  <div class="kph" id="kph"><span class="sp"></span><button class="s-btn" id="kpX" data-ic="x" data-tk="close"></button></div>
   <div class="kpg" id="kpg"></div>
 </div>
 <script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.14.0"></script>
@@ -1444,41 +1441,35 @@ async function saveFile(name,blob){
 /* ---------- number pad (pencil) ---------- */
 const kp=$('#kp');let kbuf='';
 const kpOn=()=>!kp.hidden;
-function kpBuild(){
-  const v=VC[sel.c],max=v&&v.k==='c'?+v.col.max:null;
-  const q=max!=null&&max<=3?Array.from({length:max+1},(_,i)=>i):max!=null?[0,max/2,max]:[];
-  const nx=rtl()?'left':'right';
-  $('#kpg').innerHTML=[...q.slice(0,4).map(x=>`<button class="q" data-q="${x}">${fmt(x)}</button>`),...Array(Math.max(0,4-Math.min(4,q.length))).fill('<span></span>'),
-    ...['7','8','9','bk','4','5','6','clr','1','2','3','up','0','.','nx','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='clr'?`<button class="q" data-k="clr">${t('clear')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:`<button data-k="${k}">${k}</button>`)].join('');
+// 2.4 (user 2026-12-10): digits only, no quick values; one ⌫ removes the last digit, or clears the mark when nothing is typed
+function kpBuild(){const nx=rtl()?'left':'right';
+  $('#kpg').innerHTML=['7','8','9','bk','4','5','6','up','1','2','3','nx','0','.','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='0'?`<button class="w2" data-k="0">0</button>`:`<button data-k="${k}">${k}</button>`).join('');
 }
-function kpShow(){if(!kpOn())return;kbuf='';const s=ROWS[sel.r],v=VC[sel.c];$('#kpc').textContent=s?s.name:'';$('#kpv').textContent=s&&v?(v.txt?'':fmt(val(C(),s,v))):'';kpBuild()}
+// 2.4 (user 2026-12-10): no title, no display row and no student name on the pad: the digits being typed show in the chosen cell itself
+function kpEcho(){const td=$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;if(kbuf===''){td.classList.remove('kpt');refreshRow(sel.r);paintSel();return}td.textContent=kbuf;td.classList.add('kpt')}
+function kpShow(){document.querySelectorAll('#g td.kpt').forEach(td=>{td.classList.remove('kpt');refreshRow([...td.parentElement.parentElement.rows].indexOf(td.parentElement))});if(!kpOn())return;kbuf='';kpBuild()}
 function kpToggle(){kp.hidden=!kp.hidden;if(kpOn())kpNear();kpShow();kpBtnPlace()}
 // the active cell, when it takes a mark by hand
 function kpCell(){const c=C(),v=VC[sel.c],g=$('#g');if(!c||!g||SH()==='a'||FOC!=='cell'||PICK||editing||!v||(v.k!=='c'&&v.k!=='totF')||isLocked())return null;
   return g.tBodies[0].rows[sel.r]?.cells[sel.c+1]||null}
-// the small button beside the active cell (outside it, at the end of the reading direction)
-function kpBtnPlace(){const b=$('#kpBtn'),td=kpOn()?null:kpCell();if(!td){b.hidden=true;return}
-  const r=td.getBoundingClientRect(),w=$('#gw').getBoundingClientRect();if(r.bottom<w.top||r.top>w.bottom||r.right<w.left||r.left>w.right){b.hidden=true;return}
-  b.hidden=false;const bw=b.offsetWidth,bh=b.offsetHeight,x=rtl()?r.left-bw-4:r.right+4;Object.assign(b.style,{left:Math.max(4,Math.min(innerWidth-bw-4,x))+'px',top:(r.top+(r.height-bh)/2)+'px'})}
-// the pad opens as a bubble beside the cell (to its side, so the next cells down stay in view); its title still drags it
-function kpNear(){const td=kpCell()||$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;const r=td.getBoundingClientRect(),W=kp.offsetWidth,H=kp.offsetHeight;
-  let x=rtl()?r.left-W-8:r.right+8,y=r.top-40;if(x<8||x+W>innerWidth-8)x=rtl()?r.right+8:r.left-W-8;x=Math.max(8,Math.min(innerWidth-W-8,x));y=Math.max(8,Math.min(innerHeight-H-8,y));
-  Object.assign(kp.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'})}
-$('#kpBtn').onclick=()=>{if(!kpOn())kpToggle()};$('#kpX').onclick=()=>{if(kpOn())kpToggle()};
+// the small button beside the active cell (core Studio.anchorBtn); the pad opens beside the cell (core Studio.beside); its title still drags it
+const KB=ST.anchorBtn({ic:'keyboard',tk:'tKp',onClick:()=>{if(!kpOn())kpToggle()}});
+function kpBtnPlace(){KB.at(kpOn()?null:kpCell(),$('#gw'))}
+function kpNear(){const td=kpCell()||$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(td)ST.beside(kp,td)}
+$('#kpX').onclick=()=>{if(kpOn())kpToggle()};
 addEventListener('resize',()=>kpBtnPlace());
 kp.addEventListener('pointerdown',e=>{if(!e.target.closest('.kph'))e.preventDefault()});
 $('#kpg').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=ROWS[sel.r],v=VC[sel.c];if(!s||!v)return;
   const T=bulkTargets();
-  if(T.length>1&&(b.dataset.q!=null||b.dataset.k==='go'||b.dataset.k==='clr')){const x=b.dataset.q!=null?b.dataset.q:b.dataset.k==='clr'?'':kbuf;if(b.dataset.k==='go'&&kbuf==='')return;if(!guard())return;bulkApply(T,x,()=>{});kbuf='';$('#kpv').textContent='';return}
+  const clr=b.dataset.k==='bk'&&kbuf==='';if(T.length>1&&(b.dataset.k==='go'||clr)){const x=clr?'':kbuf;if(b.dataset.k==='go'&&kbuf==='')return;if(!guard())return;bulkApply(T,x,()=>{});kbuf='';return}
   const put=x=>{if(v.k!=='c'&&v.k!=='totF'){toast(t('pickMark'));return false}if(!guard())return false;if(!applyOne(s,v,x))return false;if(SH()==='r')redrawCells();else{refreshRow(sel.r);refreshFoot();renderProg()}return true};
-  if(b.dataset.q!=null){if(put(b.dataset.q))go(sel.r+1,sel.c);return}
   const k=b.dataset.k;
   if(k==='go'){if(kbuf===''||put(kbuf))go(sel.r+1,sel.c);return}
   if(k==='up'){go(sel.r-1,sel.c);return}if(k==='nx'){go(sel.r,sel.c+1);return}
-  if(k==='clr'){kbuf='';put('');kpShow();return}
+  if(k==='bk'&&kbuf===''){put('');kpShow();return}
   if(k==='bk')kbuf=kbuf.slice(0,-1);else if(k==='.'){if(!kbuf.includes('.'))kbuf+=(kbuf?'':'0')+'.'}else kbuf+=k;
-  $('#kpv').textContent=kbuf;
+  kpEcho();
 });
 {let d=null;$('#kph').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const b=kp.getBoundingClientRect();d={x:e.clientX-b.left,y:e.clientY-b.top};e.target.setPointerCapture(e.pointerId)});
 const kpAt=(x,y)=>{x=Math.max(0,Math.min(innerWidth-kp.offsetWidth,x));y=Math.max(0,Math.min(innerHeight-kp.offsetHeight,y));Object.assign(kp.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'});return[x,y]};
