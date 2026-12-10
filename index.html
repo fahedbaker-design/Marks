@@ -104,10 +104,11 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 /* ---- number pad (Pencil). 2.4 (user 2026-12-10, like adding a number with the pencil in Keynote): no button in the top row;
    a small keyboard button stands beside the chosen mark cell, outside it; a tap opens the pad as a bubble next to the cell ---- */
 td.kpt{color:var(--on)}
+/* pad keys keep the core 40 px touch area (4 × 40 + gaps = 184 px) */
 /* the button is Studio.anchorBtn and the bubble is placed with Studio.beside (core 1.14.0) */
-.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:176px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
+.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:184px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
 .kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;direction:ltr}
-.kpg button{height:36px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.kpg button{height:40px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .kpg button:active{background:var(--btnh)}.kpg button.q{font-size:var(--fs);font-weight:600}
 .kpg button.go{background:var(--on);color:var(--onink)}
 .kpg svg.i{width:18px;height:18px}
