@@ -104,6 +104,10 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .mem{display:grid;grid-template-columns:minmax(0,1fr) auto var(--c);gap:6px;align-items:center}
 .mem .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start;font-size:var(--fs)}
 .mem .s-seg{height:28px}
+.mem.own{display:flex;gap:8px}
+.mem.own .em{min-width:0}
+.mem.add .s-field{min-width:0}
+.mem.add .s-seg{height:var(--c)}
 .s-val>.v.ok{color:var(--good)}.s-val>.v.no{color:var(--bad)}
 .dotv{display:inline-flex;align-items:center;gap:6px}.dotv i{width:7px;height:7px;border-radius:50%;background:var(--good)}.dotv.off i{background:var(--bad)}
 
@@ -252,7 +256,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .s-pop{max-height:70vh;overflow:auto}
 .s-pop.fit>button>.l{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .st2{display:flex;align-items:center;gap:4px;font-size:var(--fs);font-weight:600;color:var(--ink2)}
-.st2>.n{flex:1}
+.st2>.n{flex:none}  /* the ⓘ right after the title (user 2026-12-10) */
 .acct{font-size:var(--fs);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
 </style>
 </head>
@@ -316,7 +320,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.4';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.6.5';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1593,9 +1597,9 @@ function courseProps(c){
   let sb='';
   if(!own)sb=`<div class="s-hint" dir="auto">${esc(t('ownerIs',c.ownerEmail||''))} · ${esc(t('yourRole',t(role(c)==='editor'?'roleEd':'roleVi')))}</div>`;
   else{const mem=(c.memberEmails||[]).filter(e=>e!==c.ownerEmail);
-    sb=`<div class="mem"><span class="em">${esc(c.ownerEmail||'')}</span><span class="s-hint">${esc(t('owner'))}</span><span></span></div>`+
+    sb=`<div class="mem own"><span class="s-hint">${esc(t('owner'))}</span><span class="em">${esc(c.ownerEmail||'')}</span></div>`+
       mem.map(e=>`<div class="mem" data-em="${esc(e)}"><span class="em">${esc(e)}</span><div class="s-seg" data-pk="role"><button data-v="ed" class="${(c.editorEmails||[]).includes(e)?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${(c.editorEmails||[]).includes(e)?'':'on'}">${esc(t('roleVi'))}</button></div><button class="s-btn" data-pa="unshare" data-ic="trash-2" data-tk="nDel"></button></div>`).join('')+
-      `<label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-grid"><div class="s-seg c2" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
+      `<div class="mem add"><label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-seg" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
   h+=SEC(t('shareT'),own?INF(t('shareNote')):'',sb,'m-share');
   // 2.5 (user 2026-12-10): open this course to assistants through marks-bus (owner only)
   if(own)h+=SEC(t('openT'),INF(t('openNote')),SEG('busOn',[['1',t('on')],['0',t('off')]],c.bus?'1':'0'),'m-bus');
@@ -1683,7 +1687,7 @@ const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid()
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
   const net=navigator.onLine,n=$('#netc');if(n){n.hidden=net;if(!net)n.innerHTML=ST.ic('cloud-off')+`<span>${esc(t('offlineS'))}</span>`}
-  ST.info(ME?[ME.email,t('infoK',S.courses.length,Math.ceil(JSON.stringify(S.courses.map(snapC)).length/1024))]:[])}
+  ST.info(ME?[t('infoK',S.courses.length,Math.ceil(JSON.stringify(S.courses.map(snapC)).length/1024))]:[])}
 function renderProg(){renderInfo()}
 // actions in the properties card
 function propAct(a,el){
@@ -1765,9 +1769,9 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();
   ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
-    <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
+    <div class="s-row"><label class="s-field s-fill"><input readonly dir="ltr" value="${esc(ME?ME.email:'')}"></label><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
     <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
-    <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
+    <div class="s-row"><span class="s-fill"></span><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
   onOpen:d=>{
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     /* core rule 12: the key is the core «مفتاح GitHub» row at the bottom; Marks only adds its hint and what to do after saving */
