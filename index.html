@@ -260,7 +260,9 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
   <div class="s-stage" id="stage">
     <div class="s-wcard" id="tcard">
       <div class="s-top">
+        <button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
         <button class="s-btn w" id="bNav" data-tk="tNav"><span id="cTitle"></span></button>
+        <button class="s-btn" id="bAdd"></button>
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
         <span class="sp"></span>
@@ -275,7 +277,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
       </div>
       <div class="tbody">
         <aside class="pane" id="navPane" hidden>
-          <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title" data-l="tNav"></span><button class="s-btn" id="bAdd"></button><button class="s-btn" id="bNavX" data-ic="x" data-tk="close"></button></div>
           <div class="pb wrapc" id="navBody"></div>
         </aside>
         <div class="s-wbody gwrap" id="gw"></div>
@@ -1735,7 +1736,7 @@ $('#bLock').onclick=toggleLock;
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
-$('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
+$('#bNav').onclick=()=>navOpen($('#navPane').hidden);
 ST.addMenu($('#bAdd'),()=>{const P=navPlace(),c=P.course||C();return[{ic:'graduation-cap',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:()=>addTerm(P.inst?P.inst.id:'')},
   {ic:'file',t:t('wCourse'),act:()=>dlgCourse(P.term?P.term.id:'')},...(c&&role(c)!=='viewer'?[{ic:'users-round',t:t('wSec'),act:addSection}]:[])]});
 $('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]');NAVAT=r?r.dataset.tid:''},true);
