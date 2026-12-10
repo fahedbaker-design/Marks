@@ -1612,9 +1612,9 @@ function navTree(){const {I,T}=instData();
   const tn=x=>({id:'t:'+x.id,t:x.name,kind:'term',ref:x.id,kids:crs(S.courses.filter(c=>c.term&&c.term.id===x.id))});
   const N=I.map(i=>({id:'i:'+i.id,t:i.name,kind:'inst',ref:i.id,kids:T.filter(x=>x.instId===i.id).map(tn)}));
   const loose=T.filter(x=>!x.instId||!I.some(i=>i.id===x.instId));
-  if(loose.length)N.push({id:'i:',t:t('instNone'),kind:'inst',ref:'',kids:loose.map(tn)});
+  if(loose.length)N.push({id:'i:',t:t('instNone'),kind:'inst',ref:'',noSet:true,kids:loose.map(tn)});
   const none=S.courses.filter(c=>!c.term||!c.term.id||!T.some(x=>x.id===c.term.id));
-  if(none.length)N.push(I.length||T.length?{id:'t:',t:t('noTerm'),kind:'term',ref:'',ic:'folder',kids:crs(none)}:crs(none));
+  if(none.length)N.push(I.length||T.length?{id:'t:',t:t('noTerm'),kind:'term',ref:'',ic:'folder',noSet:true,kids:crs(none)}:crs(none));
   return N.flat()}
 function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
