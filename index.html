@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.13.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.14.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -35,7 +35,7 @@ svg.i{width:var(--ic);height:var(--ic)}
 
 /* ---- the grade table ---- */
 .gwrap{-webkit-overflow-scrolling:touch;background:var(--card)}
-table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;min-width:100%;font-variant-numeric:tabular-nums;margin-bottom:24px}
+table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-variant-numeric:tabular-nums;margin-bottom:24px}
 .g th,.g td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-color:var(--cell)}
 .g thead th{position:sticky;z-index:3;background-color:var(--head);text-align:start;cursor:pointer}
 .g tr.band th{top:0;height:26px;font-size:var(--fx);font-weight:600;color:var(--ink)}
@@ -101,13 +101,14 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .s-val>.v.ok{color:var(--good)}.s-val>.v.no{color:var(--bad)}
 .dotv{display:inline-flex;align-items:center;gap:6px}.dotv i{width:7px;height:7px;border-radius:50%;background:var(--good)}.dotv.off i{background:var(--bad)}
 
-/* ---- number pad (Pencil) ---- */
-.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:236px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
-.kph{height:32px;display:flex;align-items:center;padding:0 12px;font-size:var(--fs);font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
-.kpd{margin:10px 10px 0;height:38px;border-radius:var(--rb);background:var(--btn);display:flex;align-items:center;padding:0 10px;font-size:19px;font-weight:600;gap:8px;direction:ltr}
-.kpd small{flex:1;font-size:var(--fs);color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:left}
-.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;direction:ltr}
-.kpg button{height:42px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+/* ---- number pad (Pencil). 2.4 (user 2026-12-10, like adding a number with the pencil in Keynote): no button in the top row;
+   a small keyboard button stands beside the chosen mark cell, outside it; a tap opens the pad as a bubble next to the cell ---- */
+td.kpt{color:var(--on)}
+/* pad keys keep the core 40 px touch area (4 × 40 + gaps = 184 px) */
+/* the button is Studio.anchorBtn and the bubble is placed with Studio.beside (core 1.14.0) */
+.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:184px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
+.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;direction:ltr}
+.kpg button{height:40px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .kpg button:active{background:var(--btnh)}.kpg button.q{font-size:var(--fs);font-weight:600}
 .kpg button.go{background:var(--on);color:var(--onink)}
 .kpg svg.i{width:18px;height:18px}
@@ -212,6 +213,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .pane{width:var(--cw);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--card)}
 .pane[hidden]{display:none}
 #navPane{border-inline-end:1px solid var(--line)}
+#navTree{margin:0;padding:6px}   /* 2.4: the tree keeps the side-card width; only a small inner margin so the counts stay inside */
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
@@ -267,15 +269,13 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <label class="s-field qf" id="qf"><span class="k" data-ic="search"></span><input type="search" id="q" autocomplete="off" data-ph="search"></label>
         <span class="netc" id="netc" hidden></span>
         <button class="s-btn" id="bCols" data-ic="eye" data-tk="tCols"></button>
-        <button class="s-btn" id="bKp" data-ic="calculator" data-tk="tKp"></button>
         <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
         <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
         <button class="s-btn" id="bLock"></button>
-        <button class="s-btn" data-s="hideui"></button>
+        <button class="s-btn" id="bAdd"></button><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
       </div>
       <div class="tbody">
         <aside class="pane" id="navPane" hidden>
-          <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title" data-l="tNav"></span><button class="s-btn" id="bNavX" data-ic="x" data-tk="close"></button></div>
           <div class="pb wrapc" id="navBody"></div>
         </aside>
         <div class="s-wbody gwrap" id="gw"></div>
@@ -297,12 +297,10 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <input type="file" id="stuFile" accept=".xlsx,.csv,.txt,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 <input id="ed" hidden autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <div class="kp ul" id="kp" hidden>
-  <div class="kph" id="kph" data-l="numpad"></div>
-  <div class="kpd"><small id="kpc"></small><span id="kpv"></span></div>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.13.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.13.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.14.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.14.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -310,7 +308,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.3.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.4.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -370,7 +368,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
- tNav:'Navigator',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
+ tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -432,7 +430,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
- tNav:'التنقل',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
+ tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -610,7 +608,7 @@ function applyLang(){
 function render(){
   CS=ACT=null;const c=C();
   $('#nocourse').hidden=!!c;$('#tcard').hidden=!c;
-  $('#bKp').disabled=!c;
+
   if(!c){renderSide();renderInfo();updBtns();renderProps();return}
   S.cur=c.id;if(UI.cur!==c.id){UI.cur=c.id;saveUI()}
   const sh=SH();{const H=hidK(c);VC=vcFor(c,sh).filter(v=>v.k==='name'||!H.includes(v.key))}ROWS=rowsFor(c,sh,VC);if(sh!=='a')fitW(c,VC);
@@ -721,7 +719,7 @@ function paintSel(){
   B[sel.r]?.cells[0].classList.add('hl');
   g.querySelectorAll('th.colsel').forEach(e=>e.classList.remove('colsel'));
   g.tHead.rows[1].cells[sel.c+1]?.classList.add('hl');if(FOC==='col')g.tHead.rows[1].cells[sel.c+1]?.classList.add('colsel');
-  statsBar();
+  statsBar();kpBtnPlace();
 }
 function statsBar(){if(sideOn())renderProps();selBar()}
 // several cells selected: a small bar with count, sum, average and «one value for all» (the Properties card is gone)
@@ -883,7 +881,7 @@ let hdTap=null,rhTap=null;
 function hdSort(i){const c=C(),v=VC[i];if(!c||!v)return;const so=c.sort[SKs(SH())],cur=so&&so.key===v.key?so.dir:0,txt=sortKind(v)==='txt';
   const nx=txt?{0:1,1:-1,'-1':0}[cur]:{0:-1,'-1':1,1:0}[cur];setSort(v.key,nx);FOC='col';paintSel()}
 gw.addEventListener('dblclick',e=>{const d0=e.target.closest('td[data-r]')||downTd;if(d0&&VC[+d0.dataset.c]?.k==='f100')return;if(!editing&&(e.target.closest('td[data-r]')||(e.target===gw&&downTd)))startEdit(null,false)});
-gw.addEventListener('scroll',()=>{if(editing)placeEd();if(pop&&Date.now()-popT>400)closePop()},{passive:true});
+gw.addEventListener('scroll',()=>{if(editing)placeEd();kpBtnPlace();if(pop&&Date.now()-popT>400)closePop()},{passive:true});
 
 /* ---------- column menu ---------- */
 let pop=null,popT=0;
@@ -935,11 +933,11 @@ function parseStudents(tx){
     if(!name&&p.length===1&&!sid)name=p[0];return{sid,name,sec};
   }).filter(s=>s.name||s.sid);
 }
-function dlgStudents(pre){
+function dlgStudents(pre,sec0){
   if(!guard())return;const c=C(),secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))];
   dlg(t('addStudents'),`
     <div class="row" style="align-items:center"><button class="btn" id="aimp">${ic('upl')}${t('impS')}</button>${INF(t('impSNote'))}</div>
-    <div class="row"><div class="fld" style="flex:0 0 140px"><span class="lab">${t('uid')}</span><input type="text" id="aid" inputmode="numeric" autofocus></div><div class="fld"><span class="lab">${t('name')}</span><input type="text" id="anm" dir="auto"></div><div class="fld" style="flex:0 0 96px"><span class="lab">${t('sec')}</span><input type="text" id="asc" list="secl" value="${esc(secs[0]||'')}"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
+    <div class="row"><div class="fld" style="flex:0 0 140px"><span class="lab">${t('uid')}</span><input type="text" id="aid" inputmode="numeric" autofocus></div><div class="fld"><span class="lab">${t('name')}</span><input type="text" id="anm" dir="auto"></div><div class="fld" style="flex:0 0 96px"><span class="lab">${t('sec')}</span><input type="text" id="asc" list="secl" value="${esc(sec0!=null?sec0:secs[0]||'')}"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
     <div><button class="btn sm" id="add1">${t('addOne')}</button> <span class="note" id="added"></span></div>
     <div class="fld"><span class="lab">${t('pasteList')}</span><textarea id="alist" rows="6" placeholder="12023041	أحمد خالد النجار	101">${esc(pre||'')}</textarea><span class="note" id="aprev"></span></div>`,
   `<button class="btn" data-x>${t('done')}</button><button class="btn dark" id="addL">${t('addList')}</button>`,d=>{
@@ -1044,7 +1042,7 @@ function instData(){const I=LSget('marks-insts',[]),T=LSget('marks-terms',[]);
     if(!m.instId&&m.inst&&role(c)!=='viewer')m.instId=instOf(m.inst);else if(m.instId&&!I.some(y=>y.id===m.instId))I.push({id:m.instId,name:m.inst||''});
     if(!T.some(x=>x.id===m.id))T.push({id:m.id,name:m.name||'',instId:m.instId||''})});
   T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});return{I,T}}
-function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})))}
+function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})));if(READY)busLater()}
 function termsAll(){return instData().T}
 function termsSave(L){const {I}=instData();L.forEach(x=>{if(!x.instId&&x.inst){let i=I.find(y=>y.name===x.inst);if(!i){i={id:uid(),name:x.inst};I.push(i)}x.instId=i.id}});instSave(I,L)}
 // renaming an institution or a term changes it on every course that carries it
@@ -1056,11 +1054,11 @@ function askName(title,val,cb){dlg(title,`<label class="fld"><span class="lab">$
   const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;closeDlg();cb(v)};d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
 function blankCourse(name,code,tpl){return{id:uid(),name,code,cats:tpl?JSON.parse(JSON.stringify(tpl.cats)):defCats(),cols:tpl?tpl.cols.map(x=>({...x,id:uid()})):[],students:[],marks:{},sort:{g:null,p:null},lock:{g:false,p:false}}}
 // the new-course window: name, code, term, template, and its groups and weights (user note 2026-12-09)
-function dlgCourse(){
-  const T=termsAll(),last=(UI.nTerm&&T.find(x=>x.id===UI.nTerm))||(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
+function dlgCourse(pre){   // pre: the term id from the chosen place in the Navigator ('' = no term)
+  const T=termsAll(),last=typeof pre==='string'?T.find(x=>x.id===pre)||null:(UI.nTerm&&T.find(x=>x.id===UI.nTerm))||(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
   dlg(t('newCourseT'),`
     <div class="row"><div class="fld"><span class="lab">${t('cName')}</span><input type="text" id="kn" dir="auto" autofocus></div><div class="fld" style="flex:0 0 200px"><span class="lab">${t('cCode')}</span><input type="text" id="kc" dir="auto" placeholder="ARCH 212"></div></div>
-    ${T.length?`<div class="fld"><span class="lab">${t('termL')}</span><select id="kterm">${T.map(x=>`<option value="${esc(x.id)}"${last&&x.id===last.id?' selected':''}>${esc(termLabel(x))}</option>`).join('')}<option value="">${esc(t('noTerm'))}</option></select></div>`
+    ${T.length?`<div class="fld"><span class="lab">${t('termL')}</span><select id="kterm">${T.map(x=>`<option value="${esc(x.id)}"${last&&x.id===last.id?' selected':''}>${esc(termLabel(x))}</option>`).join('')}<option value=""${last?'':' selected'}>${esc(t('noTerm'))}</option></select></div>`
       :`<div class="row"><div class="fld"><span class="lab lab2">${t('instL')}${INF(t('termsH'))}</span><input type="text" id="kinst" dir="auto" placeholder="${esc(t('instPh'))}"></div><div class="fld"><span class="lab">${t('termL')}</span><input type="text" id="ksem" dir="auto" placeholder="${esc(t('termPh'))}"></div></div>`}
     <div class="fld"><span class="lab">${t('tpl')}</span><select id="kt"><option value="">${t('tplStd')}</option>${S.courses.map(x=>`<option value="${x.id}">${esc(t('tplSame',x.name))}</option>`).join('')}</select></div>
     ${catsHTML(true)}`,
@@ -1442,34 +1440,38 @@ async function saveFile(name,blob){
 /* ---------- number pad (pencil) ---------- */
 const kp=$('#kp');let kbuf='';
 const kpOn=()=>!kp.hidden;
-function kpBuild(){
-  const v=VC[sel.c],max=v&&v.k==='c'?+v.col.max:null;
-  const q=max!=null&&max<=3?Array.from({length:max+1},(_,i)=>i):max!=null?[0,max/2,max]:[];
-  const nx=rtl()?'left':'right';
-  $('#kpg').innerHTML=[...q.slice(0,4).map(x=>`<button class="q" data-q="${x}">${fmt(x)}</button>`),...Array(Math.max(0,4-Math.min(4,q.length))).fill('<span></span>'),
-    ...['7','8','9','bk','4','5','6','clr','1','2','3','up','0','.','nx','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='clr'?`<button class="q" data-k="clr">${t('clear')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:`<button data-k="${k}">${k}</button>`)].join('');
+// 2.4 (user 2026-12-10): a small pad, digits only, no title row (× is one of the keys), no quick values; one ⌫ removes the last digit, or clears the mark when nothing is typed
+function kpBuild(){   // → / ← : the next column, in the reading direction
+  $('#kpg').innerHTML=['7','8','9','x','4','5','6','bk','1','2','3','up','nx','0','.','go']   /* order: user 2026-12-10 15:19 */.map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(rtl()?'left':'right')}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='x'?`<button data-k="x">${ST.ic('x')}</button>`:`<button data-k="${k}">${k}</button>`).join('');
 }
-function kpShow(){if(!kpOn())return;kbuf='';const s=ROWS[sel.r],v=VC[sel.c];$('#kpc').textContent=s?s.name:'';$('#kpv').textContent=s&&v?(v.txt?'':fmt(val(C(),s,v))):'';kpBuild()}
-function kpToggle(){kp.hidden=!kp.hidden;if(window.kpPlace)kpPlace();$('#bKp').classList.toggle('on',kpOn());UI.kp=kpOn();saveUI();kpShow()}
-kp.addEventListener('pointerdown',e=>{if(!e.target.closest('.kph'))e.preventDefault()});
+// 2.4 (user 2026-12-10): no title, no display row and no student name on the pad: the digits being typed show in the chosen cell itself
+function kpEcho(){const td=$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;if(kbuf===''){td.classList.remove('kpt');refreshRow(sel.r);paintSel();return}td.textContent=kbuf;td.classList.add('kpt')}
+function kpShow(){document.querySelectorAll('#g td.kpt').forEach(td=>{td.classList.remove('kpt');refreshRow([...td.parentElement.parentElement.rows].indexOf(td.parentElement))});if(!kpOn())return;kbuf='';kpBuild()}
+function kpToggle(){kp.hidden=!kp.hidden;if(kpOn())kpNear();kpShow();kpBtnPlace()}
+// the active cell, when it takes a mark by hand
+function kpCell(){const c=C(),v=VC[sel.c],g=$('#g');if(!c||!g||SH()==='a'||FOC!=='cell'||PICK||editing||!v||(v.k!=='c'&&v.k!=='totF')||isLocked())return null;
+  return g.tBodies[0].rows[sel.r]?.cells[sel.c+1]||null}
+// the small button beside the active cell (core Studio.anchorBtn); the pad opens beside the cell (core Studio.beside); its title still drags it
+const KB=ST.anchorBtn({ic:'keyboard',tk:'tKp',onClick:()=>{if(!kpOn())kpToggle()}});
+function kpBtnPlace(){KB.at(kpOn()?null:kpCell(),$('#gw'))}
+function kpNear(){const td=kpCell()||$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(td)ST.beside(kp,td)}
+
+addEventListener('resize',()=>kpBtnPlace());
+kp.addEventListener('pointerdown',e=>e.preventDefault());
 $('#kpg').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=ROWS[sel.r],v=VC[sel.c];if(!s||!v)return;
   const T=bulkTargets();
-  if(T.length>1&&(b.dataset.q!=null||b.dataset.k==='go'||b.dataset.k==='clr')){const x=b.dataset.q!=null?b.dataset.q:b.dataset.k==='clr'?'':kbuf;if(b.dataset.k==='go'&&kbuf==='')return;if(!guard())return;bulkApply(T,x,()=>{});kbuf='';$('#kpv').textContent='';return}
+  const clr=b.dataset.k==='bk'&&kbuf==='';if(T.length>1&&(b.dataset.k==='go'||clr)){const x=clr?'':kbuf;if(b.dataset.k==='go'&&kbuf==='')return;if(!guard())return;bulkApply(T,x,()=>{});kbuf='';return}
   const put=x=>{if(v.k!=='c'&&v.k!=='totF'){toast(t('pickMark'));return false}if(!guard())return false;if(!applyOne(s,v,x))return false;if(SH()==='r')redrawCells();else{refreshRow(sel.r);refreshFoot();renderProg()}return true};
-  if(b.dataset.q!=null){if(put(b.dataset.q))go(sel.r+1,sel.c);return}
   const k=b.dataset.k;
   if(k==='go'){if(kbuf===''||put(kbuf))go(sel.r+1,sel.c);return}
+  if(k==='x'){kpToggle();return}
   if(k==='up'){go(sel.r-1,sel.c);return}if(k==='nx'){go(sel.r,sel.c+1);return}
-  if(k==='clr'){kbuf='';put('');kpShow();return}
+  if(k==='bk'&&kbuf===''){put('');kpShow();return}
   if(k==='bk')kbuf=kbuf.slice(0,-1);else if(k==='.'){if(!kbuf.includes('.'))kbuf+=(kbuf?'':'0')+'.'}else kbuf+=k;
-  $('#kpv').textContent=kbuf;
+  kpEcho();
 });
-{let d=null;$('#kph').addEventListener('pointerdown',e=>{const b=kp.getBoundingClientRect();d={x:e.clientX-b.left,y:e.clientY-b.top};e.target.setPointerCapture(e.pointerId)});
-const kpAt=(x,y)=>{x=Math.max(0,Math.min(innerWidth-kp.offsetWidth,x));y=Math.max(0,Math.min(innerHeight-kp.offsetHeight,y));Object.assign(kp.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'});return[x,y]};
-$('#kph').addEventListener('pointermove',e=>{if(!d)return;d.p=kpAt(e.clientX-d.x,e.clientY-d.y)});
-$('#kph').addEventListener('pointerup',()=>{if(d&&d.p){UI.kpPos=d.p;saveUI()}d=null});
-window.kpPlace=()=>{if(UI.kpPos&&!kp.hidden)kpAt(UI.kpPos[0],UI.kpPos[1])}}
+
 
 /* ---------- toast ---------- */
 function toast(m){ST.toast(m)}
@@ -1604,24 +1606,70 @@ function courseSet(id){if(id&&(!C()||C().id!==id))pickCourse(id);const c=C();if(
   ST.sheet({title:c.name,body:'<div class="wrapc" id="csBody"></div>',onOpen:d=>{csDraw();bindProps(d.querySelector('#csBody'),csDraw)}})}
 function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c);ST.icons(b);ST.apply(b)}
 // the start card: courses and sections
-function navState(){const c=C(),{I,T}=instData();
-  const ci=I.find(x=>x.id===UI.nInst)||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[0]||null;
-  const TT=ci?T.filter(x=>x.instId===ci.id):T.filter(x=>!x.instId),none=S.courses.filter(x=>!x.term||!x.term.id).length;
-  const ct=UI.nTerm==='none'?null:(TT.find(x=>x.id===UI.nTerm)||(c&&c.term&&TT.find(x=>x.id===c.term.id))||TT[TT.length-1]||null);
-  const list=!I.length&&!T.length?S.courses:ct?S.courses.filter(x=>x.term&&x.term.id===ct.id):S.courses.filter(x=>!x.term||!x.term.id);
-  return{I,T,ci,TT,ct,none,list}}
+/* 2.4 (core 1.14.0 rule 9, user decision 2026-12-10): the Navigator is one tree, institution › term › course.
+   A tap on an institution or a term folds it; press and hold any row for its menu «تسمية · حذف» (renamed in place; user 2026-12-10:
+   the name is the only setting of an institution or a term). A tap on a course chooses it; a tap on the chosen course opens its settings. The sections of the chosen course follow the tree. */
+const secsOf=c=>[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare);
+function navTree(){const {I,T}=instData();
+  const crs=L=>[...L].sort((a,b)=>coll.compare(a.name,b.name)).map(x=>{const ss=secsOf(x);   // sections are a level under their course (user 2026-12-10)
+    return{id:'c:'+x.id,t:x.name,n:x.students.length,cid:x.id,...(ss.length>1?{pick:true,kids:ss.map(v=>({id:'s:'+x.id+':'+v,t:v,n:x.students.filter(y=>y.sec===v).length,cid:x.id,sec:v,noSet:true}))}:{})}});
+  const tn=x=>({id:'t:'+x.id,t:x.name,kind:'term',ref:x.id,kids:crs(S.courses.filter(c=>c.term&&c.term.id===x.id))});
+  const N=I.map(i=>({id:'i:'+i.id,t:i.name,kind:'inst',ref:i.id,kids:T.filter(x=>x.instId===i.id).map(tn)}));
+  // a term in no institution and a course in no term stand at the top level (user 2026-12-10: existing courses show as pages; drag them in)
+  T.filter(x=>!x.instId||!I.some(i=>i.id===x.instId)).forEach(x=>N.push({...tn(x),ic:'folder'}));
+  N.push(...crs(S.courses.filter(c=>!c.term||!c.term.id||!T.some(x=>x.id===c.term.id))));
+  return N}
 function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
   const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
-  const {I,ci,TT,ct,none,list}=navState(),cur=c&&UI.sec&&UI.sec[c.id];UI.cOpen=UI.cOpen||{};
-  let h=`<div class="s-sec"><div class="pk"><button class="s-sel" id="nInst"${I.length?'':' disabled'}><span class="k">${esc(t('instL'))}</span><span class="v">${esc(ci?ci.name:'—')}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newInst" data-ic="plus" data-tk="addInst"></button></div>
-    <div class="pk"><button class="s-sel" id="nTerm"${TT.length||none?'':' disabled'}><span class="k">${esc(t('termL'))}</span><span class="v">${esc(ct?ct.name:(TT.length||none?t('noTerm'):'—'))}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newTerm" data-ic="plus" data-tk="addTerm"></button></div></div>`;
-  const L=[...list].sort((a,b)=>coll.compare(a.name,b.name));
-  h+=SEC(t('courses'),`<button class="s-btn" data-na="new" data-ic="plus" data-tk="newCourse"></button>`,`<div class="crs">${L.map(x=>{const on=c&&x.id===c.id,op=UI.cOpen[x.id]??on,secs=[...new Set(x.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),cs=UI.sec&&UI.sec[x.id];
-      return `<div class="s-li${on?' on':''}"><button class="s-btn" data-cfold="${x.id}" data-ic="${op?'chevron-up':'chevron-down'}" data-tk="${op?'collapse':'expand'}"${secs.length>1?'':' style="visibility:hidden"'}></button><span class="l" dir="auto" data-course="${x.id}">${esc(x.name)}</span><span class="n">${x.students.length}</span><button class="s-btn" data-cset="${x.id}" data-ic="sliders-horizontal" data-tk="tCourseSet"></button></div>`+
-        (op&&secs.length>1?[['',t('all'),x.students.length],...secs.map(s=>[s,s,x.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const sel2=on&&(cs||'')===v;return `<button class="s-li sub${sel2?' on':''}" data-fsec="${esc(v)}" data-fc="${x.id}">${ST.ic(v?(sel2?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join(''):'')}).join('')||`<div class="s-hint">${esc(t('noCourses'))}</div>`}</div>`,'n-course');
-  nb.innerHTML=h;ST.icons(nb);ST.apply(nb);
+  const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id];
+  let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
+  nb.innerHTML=h;
+  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?(cs&&secsOf(c).includes(cs)?'s:'+c.id+':'+cs:'c:'+c.id):null,onRename:nodeRename,menu:nodeMenu,onMove:nodeMove,canDrop:nodeCanDrop,
+    onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;UI.sec=UI.sec||{};const was=UI.sec[x.id]||'',now=nd.sec||'';
+      if(C()&&C().id===x.id){if(!nd.sec&&!was)return courseSet(x.id);UI.sec[x.id]=now;saveUI();render();focusKb();return}
+      UI.sec[x.id]=now;if(x.term&&x.term.id)UI.nTerm=x.term.id;saveUI();pickCourse(x.id)}});
+  ST.icons(nb);ST.apply(nb);
 }
+// the press-and-hold menu of a row: «تسمية» (in place) and «حذف» (an institution or a term only when empty; a course by its owner)
+function nodeRename(nd,v){v=String(v||'').trim();if(!v||nd.sec!=null)return;
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||role(x)==='viewer'||x.name===v){renderSide();return}if(C()===x)snap();x.name=v;save();render();return}
+  if(nd.ref)(nd.kind==='inst'?renameInst:renameTerm)(nd.ref,v)}
+function nodeMenu(nd){if(nd.sec!=null)return[];
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||!isOwner(x))return[];
+    return[{t:t('delW'),act:()=>confirmDlg(t('delCourseQ',x.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(y=>y!==x);if(S.cur===x.id)S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()})}]}
+  if(!nd.ref)return[];const inst=nd.kind==='inst';
+  return[{t:t('delW'),act:()=>{const {I,T}=instData(),x=(inst?I:T).find(y=>y.id===nd.ref);if(!x)return;
+    if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
+    confirmDlg(t(inst?'delInstQ':'delTermQ',x.name),t('delEmptyMsg'),t('delW'),()=>{const {I,T}=instData();
+      if(inst){instSave(I.filter(y=>y.id!==x.id),T);if(UI.nInst===x.id)UI.nInst=null}else{instSave(I,T.filter(y=>y.id!==x.id));if(UI.nTerm===x.id)UI.nTerm=null}saveUI();renderSide()})}}]}
+// drag (core Studio.tree onMove): a course into a term or out to the top; a term into an institution or out to the top
+function nodeCanDrop(nd,to){if(nd.sec!=null)return false;if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);return !!x&&role(x)!=='viewer'&&(!to||to.kind==='term')}
+  if(nd.kind==='term')return !to||to.kind==='inst';return false}
+function nodeMove(nd,to){if(!nodeCanDrop(nd,to))return;
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid),{T}=instData(),tm=to&&T.find(y=>y.id===to.ref);if((x.term&&x.term.id||'')===(tm?tm.id:''))return;
+    if(C()===x)snap();if(tm){x.term={id:tm.id,name:tm.name,inst:tm.inst||'',instId:tm.instId||''};UI.nTerm=tm.id;saveUI()}else delete x.term;save();renderSide();return}
+  const {I,T}=instData(),tm=T.find(y=>y.id===nd.ref),ii=to?to.ref:'';if(!tm||(tm.instId||'')===ii)return;
+  tm.instId=ii;instSave(I,T);const iname=(I.find(y=>y.id===ii)||{}).name||'';let ch=0;
+  S.courses.forEach(c=>{if(c.term&&c.term.id===tm.id&&role(c)!=='viewer'){c.term={...c.term,instId:ii,inst:iname};ch=1}});if(ch)save();renderSide()}
+// the one «إضافة» menu (core 1.14.0 rule 8): institution · term · course
+function addTerm(iid){const {I}=instData();
+  dlg(t('addTerm'),`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" autofocus></label>`+
+    (I.length?`<label class="fld"><span class="lab">${t('instL')}</span><select id="anInst">${I.map(x=>`<option value="${esc(x.id)}"${x.id===iid?' selected':''}>${esc(x.name)}</option>`).join('')}<option value=""${iid?'':' selected'}>${esc(t('instNone'))}</option></select></label>`:''),
+    `<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
+    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;const si=d.querySelector('#anInst'),ii=si?si.value:'';closeDlg();
+      const {I,T}=instData(),x={id:uid(),name:v,instId:ii};T.push(x);instSave(I,T);if(ii)UI.nInst=ii;UI.nTerm=UI.term=x.id;NAVAT='t:'+x.id;saveUI();renderSide()};
+    d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
+// the chosen place in the Navigator: the last row tapped (a fold counts), else the chosen course or section; a new item goes there
+let NAVAT=null;
+function navPlace(){const {I,T}=instData(),c=C(),id=NAVAT!=null?NAVAT:(c?'c:'+c.id:'');let inst=null,term=null,course=null;
+  if(id.startsWith('i:'))inst=I.find(x=>x.id===id.slice(2))||null;
+  else if(id.startsWith('t:'))term=T.find(x=>x.id===id.slice(2))||null;
+  else if(id.startsWith('c:')||id.startsWith('s:')){course=S.courses.find(x=>x.id===id.split(':')[1])||null;term=course&&course.term&&T.find(x=>x.id===course.term.id)||null}
+  if(term&&!inst)inst=I.find(x=>x.id===term.instId)||null;return{inst,term,course}}
+function addSection(){const {course}=navPlace(),c=course||C();if(!c)return;
+  const go=()=>askName(t('wSec'),'',v=>dlgStudents('',normNum(v)));if(C()!==c){pickCourse(c.id);setTimeout(go,0)}else go()}
+const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;NAVAT='i:'+x.id;saveUI();renderSide()});
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
   const net=navigator.onLine,n=$('#netc');if(n){n.hidden=net;if(!net)n.innerHTML=ST.ic('cloud-off')+`<span>${esc(t('offlineS'))}</span>`}
@@ -1681,7 +1729,7 @@ function propSeg(key,val,seg){
 
 /* ---------- wiring ---------- */
 $('#bUndo').onclick=()=>undo(false);$('#bRedo').onclick=()=>undo(true);
-$('#bKp').onclick=()=>C()&&kpToggle();$('#bCols').onclick=e=>colsMenu(e.currentTarget);$('#bSideX').onclick=closeSide;
+$('#bCols').onclick=e=>colsMenu(e.currentTarget);$('#bSideX').onclick=closeSide;
 {const go2=()=>{const T=bulkTargets(),v=$('#sbV').value;if(T.length>1&&v!==''&&guard())bulkApply(T,v,()=>{$('#sbV').value=''})};$('#sbGo').onclick=go2;
  $('#sbV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go2()}else if(e.key==='Escape'){e.preventDefault();$('#sbV').blur();focusKb()}e.stopPropagation()})}
 $('#ncNew').onclick=()=>dlgCourse(true);$('#ncSample').onclick=()=>{const c=sample();migrate(c);c.name=c.name+' ('+t('sampleCourse')+')';ownCourse(c);S.courses.push(c);S.cur=c.id;save();render()};
@@ -1689,18 +1737,10 @@ $('#bLock').onclick=toggleLock;
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
-$('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
-$('#navBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let n;
-  if(n=g('#nInst')){const {I,ci}=navState();return SEL(n,I.map(x=>({t:x.name,v:x.id})),ci&&ci.id,id=>{UI.nInst=id;UI.nTerm=null;saveUI();renderSide()})}
-  if(n=g('#nTerm')){const {TT,ct,none}=navState();return SEL(n,[...TT.map(x=>({t:x.name,v:x.id})),...(none?[{t:t('noTerm'),v:'none'}]:[])],ct?ct.id:'none',id=>{UI.nTerm=id;saveUI();renderSide()})}
-  if(n=g('[data-cfold]')){const id=n.dataset.cfold,c=C();UI.cOpen=UI.cOpen||{};UI.cOpen[id]=!(UI.cOpen[id]??(c&&c.id===id));saveUI();renderSide();return}
-  if(n=g('[data-cset]'))return courseSet(n.dataset.cset);
-  if(n=g('[data-fsec]')){const id=n.dataset.fc;if(!C()||C().id!==id)pickCourse(id);UI.sec=UI.sec||{};UI.sec[id]=n.dataset.fsec||'';saveUI();render();focusKb();return}
-  if(n=g('[data-course]')){if(!C()||C().id!==n.dataset.course)pickCourse(n.dataset.course);return}
-  if(!(n=g('[data-na]')))return;const a=n.dataset.na;
-  if(a==='new')return dlgCourse();
-  if(a==='newInst')return askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;UI.nTerm=null;saveUI();renderSide()});
-  if(a==='newTerm'){const {ci}=navState();if(!ci){toast(t('addInstFirst'));return}return askName(t('addTerm'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v,instId:ci.id};T.push(x);instSave(I,T);UI.nTerm=x.id;UI.term=x.id;saveUI();renderSide()})}});
+$('#bNav').onclick=()=>navOpen($('#navPane').hidden);
+ST.addMenu($('#bAdd'),()=>{const P=navPlace(),c=P.course||C();return[{ic:'graduation-cap',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:()=>addTerm(P.inst?P.inst.id:'')},
+  {ic:'file',t:t('wCourse'),act:()=>dlgCourse(P.term?P.term.id:'')},...(c&&role(c)!=='viewer'?[{ic:'users-round',t:t('wSec'),act:addSection}]:[])]});
+$('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]');NAVAT=r?r.dataset.tid:''},true);
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
@@ -1714,23 +1754,13 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   // a backup comes back as new courses owned by you (new ids), so it never overwrites anyone's live course
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();const g=ST.gh();
-  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('instsT'))}</span>${INF(t('instsH'))}</div>
-    <div class="wrapc" id="aInsts" style="gap:var(--g)"></div>
-    <div class="st2"><span class="n">${esc(t('account'))}</span></div>
+  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
     <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
     <div class="st2"><span class="n">${esc(t('ghKey'))}</span>${INF(t('ghKeyH'))}</div>
     <div class="s-row"><label class="s-field s-fill"><input id="aKey" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" value="${esc(g.token||'')}"></label><button class="s-btn w f" id="aKeyOk">${esc(t('save'))}</button></div>
     <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
     <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
   onOpen:d=>{
-    const tl=()=>{const {I,T}=instData(),b=d.querySelector('#aInsts'),G=[...I];if(T.some(x=>!x.instId))G.push({id:'',name:''});
-      const row=(k,id,v,cls,n,del)=>`<div class="irow${cls}"><label class="s-field s-fill"><span class="k">${esc(k)}</span><input ${id} dir="auto" autocomplete="off" value="${esc(v)}"${id?'':' disabled'}></label>${n!=null?`<span class="n">${n}</span>`:''}${del}</div>`;
-      b.innerHTML=G.map(i=>row(t('instL'),i.id?`data-iname="${esc(i.id)}"`:'',i.id?i.name:t('instNone'),'',null,i.id?`<button class="s-btn" data-idel="${esc(i.id)}" data-ic="trash-2" data-tk="nDel"></button>`:'')+
-        T.filter(x=>(x.instId||'')===i.id).map(x=>row(t('termL'),`data-tname="${esc(x.id)}"`,x.name,' sub',S.courses.filter(c=>c.term&&c.term.id===x.id).length,`<button class="s-btn" data-tdel="${esc(x.id)}" data-ic="trash-2" data-tk="nDel"></button>`)).join('')).join('')||`<div class="s-hint">${esc(t('noInst'))}</div>`;ST.icons(b);ST.apply(b)};tl();
-    d.querySelector('#aInsts').addEventListener('change',e=>{const x=e.target;if(x.dataset.iname)renameInst(x.dataset.iname,x.value);else if(x.dataset.tname)renameTerm(x.dataset.tname,x.value)});
-    d.querySelector('#aInsts').addEventListener('click',e=>{const a=e.target.closest('[data-idel]'),b=e.target.closest('[data-tdel]');const {I,T}=instData();
-      if(a){const id=a.dataset.idel;if(T.some(x=>x.instId===id)){toast(t('instUsed'));return}instSave(I.filter(x=>x.id!==id),T);if(UI.nInst===id)UI.nInst=null;tl();renderSide();return}
-      if(b){const id=b.dataset.tdel;if(S.courses.some(c=>c.term&&c.term.id===id)){toast(t('termUsed'));return}instSave(I,T.filter(x=>x.id!==id));if(UI.nTerm===id)UI.nTerm=null;tl();renderSide()}});
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     d.querySelector('#aKeyOk').onclick=()=>{const v=d.querySelector('#aKey').value.trim();ST.setGh(v);toast(t(v?'ghSaved':'ghCleared'));if(v){ST.sendNotes(true);busLater();busCheck();orgLater()}};
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
@@ -1771,9 +1801,10 @@ function busLater(){clearTimeout(busT);busT=setTimeout(busIndex,4000)}
 async function ghPutRetry(path,make,msg){for(let i=0;i<3;i++){const f=await ST.ghFile(path);const txt=make(f.text);if(txt==null)return false;
   try{await ST.ghPut(path,txt,f.sha,msg);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
 async function busIndex(){if(!ghOn())return;
-  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
-  const key=JSON.stringify(courses);if(key===busIdx)return;
-  try{await ghPutRetry('marks-index.json',txt=>{try{if(txt&&JSON.stringify(JSON.parse(txt).courses)===key)return null}catch(e){}return JSON.stringify({at:new Date().toISOString(),courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
+  const {I,T}=instData(),insts=I.map(x=>({id:x.id,name:x.name})),terms=T.map(x=>({id:x.id,name:x.name,inst:x.instId||''}));
+  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),stu:c.students.map(x=>({sid:x.sid||'',name:x.name||'',sec:x.sec||''})),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
+  const key=JSON.stringify({insts,terms,courses});if(key===busIdx)return;
+  try{await ghPutRetry('marks-index.json',txt=>{try{if(txt){const o=JSON.parse(txt);if(JSON.stringify({insts:o.insts,terms:o.terms,courses:o.courses})===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),insts,terms,courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
 // a batch that was applied while offline is marked done when the connection is back
 const busQ=()=>{try{return JSON.parse(localStorage.getItem('marks-bus-done')||'[]')}catch(e){return[]}},busQset=q=>{try{localStorage.setItem('marks-bus-done',JSON.stringify(q))}catch(e){}};
 async function busMarkDone(){const q=busQ();if(!q.length||!ghOn())return;
@@ -1975,7 +2006,7 @@ if(UI.navOn)navOpen(true);$('#bNav').prepend(document.createRange().createContex
 
 $('#q').value=UI.q||'';
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
-if(UI.kp){kp.hidden=false;if(window.kpPlace)kpPlace();$('#bKp').classList.add('on');kpShow()}
+
 focusKb();
 }
 try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('standalone')}catch(e){}
