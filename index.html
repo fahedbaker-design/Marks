@@ -308,7 +308,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.4.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.4.2';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1041,12 +1041,15 @@ function instData(){const I0=LSget('marks-insts',[]),T=LSget('marks-terms',[]),k
   const I=[],remap={};I0.forEach(i=>{const f=key(i.name)&&I.find(y=>key(y.name)===key(i.name));if(f){remap[i.id]=f.id;dirty=true}else I.push(i)});
   const instOf=nm=>{nm=key(nm);if(!nm)return'';let i=I.find(y=>key(y.name)===nm);if(!i){i={id:uid(),name:nm};I.push(i);dirty=true}return i.id};
   T.forEach(x=>{if(x.instId==null){x.instId=instOf(x.inst);dirty=true}else if(remap[x.instId]){x.instId=remap[x.instId];dirty=true}});   // 2.2.0 kept the institution as text
-  S.courses.forEach(c=>{const m=c.term;if(!m||!m.id)return;let id=remap[m.instId]||m.instId||'';
-    if(id&&!I.some(y=>y.id===id)){const same=key(m.inst)&&I.find(y=>key(y.name)===key(m.inst));if(same){remap[id]=same.id;id=same.id}else{I.push({id,name:m.inst||''});dirty=true}}
-    if(!id&&m.inst)id=instOf(m.inst);
-    let x=T.find(y=>y.id===m.id);if(!x){x={id:m.id,name:m.name||'',instId:id};T.push(x);dirty=true}else if(!x.instId&&id){x.instId=id;dirty=true}
-    // the course follows this device's term, so every copy of it ends with the same institution id
-    if(role(c)!=='viewer'&&m.instId!==x.instId){m.instId=x.instId;m.inst=(I.find(i=>i.id===x.instId)||{}).name||''}});
+  let conv=false;
+  S.courses.forEach(c=>{const m=c.term;if(!m||!m.id)return;let x=T.find(y=>y.id===m.id);
+    // 2.4.2: a term this device knows keeps its own institution; the course's copy never brings back an institution that was deleted here
+    if(!x){let id=remap[m.instId]||m.instId||'';
+      if(id&&!I.some(y=>y.id===id)){const same=key(m.inst)&&I.find(y=>key(y.name)===key(m.inst));if(same){remap[id]=same.id;id=same.id}else{I.push({id,name:m.inst||''});dirty=true}}
+      if(!id&&m.inst)id=instOf(m.inst);x={id:m.id,name:m.name||'',instId:id};T.push(x);dirty=true}
+    // the course follows this device's term, and is saved so, so every copy of it ends with the same institution id
+    if(role(c)!=='viewer'&&(m.instId||'')!==(x.instId||'')){m.instId=x.instId||'';m.inst=(I.find(i=>i.id===x.instId)||{}).name||'';conv=true}});
+  if(conv&&READY)setTimeout(save,0);
   T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});
   if(dirty){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})))}
   return{I,T}}
@@ -1644,8 +1647,8 @@ function nodeRename(nd,v){v=String(v||'').trim();if(!v||nd.sec!=null)return;
   if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||role(x)==='viewer'||x.name===v){renderSide();return}if(C()===x)snap();x.name=v;save();render();return}
   if(nd.ref)(nd.kind==='inst'?renameInst:renameTerm)(nd.ref,v)}
 function nodeMenu(nd){if(nd.sec!=null)return[];
-  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||!isOwner(x))return[];
-    return[{t:t('delW'),act:()=>confirmDlg(t('delCourseQ',x.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(y=>y!==x);if(S.cur===x.id)S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()})}]}
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||role(x)==='viewer')return[];
+    return[{t:t('delW'),act:()=>!isOwner(x)?toast(t('onlyOwner')):confirmDlg(t('delCourseQ',x.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(y=>y!==x);if(S.cur===x.id)S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()})}]}
   if(!nd.ref)return[];const inst=nd.kind==='inst';
   return[{t:t('delW'),act:()=>{const {I,T}=instData(),x=(inst?I:T).find(y=>y.id===nd.ref);if(!x)return;
     if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
