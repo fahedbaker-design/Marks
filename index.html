@@ -1441,8 +1441,8 @@ async function saveFile(name,blob){
 const kp=$('#kp');let kbuf='';
 const kpOn=()=>!kp.hidden;
 // 2.4 (user 2026-12-10): a small pad, digits only, no title row (× is one of the keys), no quick values; one ⌫ removes the last digit, or clears the mark when nothing is typed
-function kpBuild(){const nx=rtl()?'left':'right';
-  $('#kpg').innerHTML=['7','8','9','bk','4','5','6','up','1','2','3','nx','0','.','x','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='x'?`<button data-k="x">${ST.ic('x')}</button>`:`<button data-k="${k}">${k}</button>`).join('');
+function kpBuild(){   // → / ← : the next column, in the reading direction
+  $('#kpg').innerHTML=['7','8','9','bk','4','5','6','up','1','2','3','nx','0','.','x','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(rtl()?'left':'right')}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='x'?`<button data-k="x">${ST.ic('x')}</button>`:`<button data-k="${k}">${k}</button>`).join('');
 }
 // 2.4 (user 2026-12-10): no title, no display row and no student name on the pad: the digits being typed show in the chosen cell itself
 function kpEcho(){const td=$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;if(kbuf===''){td.classList.remove('kpt');refreshRow(sel.r);paintSel();return}td.textContent=kbuf;td.classList.add('kpt')}
