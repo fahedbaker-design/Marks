@@ -308,7 +308,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.4.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.4.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1035,13 +1035,21 @@ function dlgCats(){
 const termLabel=x=>x&&x.name?x.name+(x.inst?' · '+x.inst:''):'';
 /* institutions and terms (2.3): two lists on this device; every course carries its term {id,name,inst,instId} */
 const LSget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-function instData(){const I=LSget('marks-insts',[]),T=LSget('marks-terms',[]);
-  const instOf=nm=>{nm=String(nm||'').trim();if(!nm)return'';let i=I.find(y=>y.name===nm);if(!i){i={id:uid(),name:nm};I.push(i)}return i.id};
-  T.forEach(x=>{if(x.instId==null)x.instId=instOf(x.inst)});   // 2.2.0 kept the institution as text
-  S.courses.forEach(c=>{const m=c.term;if(!m||!m.id)return;
-    if(!m.instId&&m.inst&&role(c)!=='viewer')m.instId=instOf(m.inst);else if(m.instId&&!I.some(y=>y.id===m.instId))I.push({id:m.instId,name:m.inst||''});
-    if(!T.some(x=>x.id===m.id))T.push({id:m.id,name:m.name||'',instId:m.instId||''})});
-  T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});return{I,T}}
+function instData(){const I0=LSget('marks-insts',[]),T=LSget('marks-terms',[]),key=n=>String(n||'').trim();let dirty=false;
+  // 2.4.1: one institution per name. Up to 2.4.0 a course whose term carried the institution's name without its id got a new id each
+  // time (in memory, then saved with the course), so the same institution showed up several times. Duplicates merge into the first one.
+  const I=[],remap={};I0.forEach(i=>{const f=key(i.name)&&I.find(y=>key(y.name)===key(i.name));if(f){remap[i.id]=f.id;dirty=true}else I.push(i)});
+  const instOf=nm=>{nm=key(nm);if(!nm)return'';let i=I.find(y=>key(y.name)===nm);if(!i){i={id:uid(),name:nm};I.push(i);dirty=true}return i.id};
+  T.forEach(x=>{if(x.instId==null){x.instId=instOf(x.inst);dirty=true}else if(remap[x.instId]){x.instId=remap[x.instId];dirty=true}});   // 2.2.0 kept the institution as text
+  S.courses.forEach(c=>{const m=c.term;if(!m||!m.id)return;let id=remap[m.instId]||m.instId||'';
+    if(id&&!I.some(y=>y.id===id)){const same=key(m.inst)&&I.find(y=>key(y.name)===key(m.inst));if(same){remap[id]=same.id;id=same.id}else{I.push({id,name:m.inst||''});dirty=true}}
+    if(!id&&m.inst)id=instOf(m.inst);
+    let x=T.find(y=>y.id===m.id);if(!x){x={id:m.id,name:m.name||'',instId:id};T.push(x);dirty=true}else if(!x.instId&&id){x.instId=id;dirty=true}
+    // the course follows this device's term, so every copy of it ends with the same institution id
+    if(role(c)!=='viewer'&&m.instId!==x.instId){m.instId=x.instId;m.inst=(I.find(i=>i.id===x.instId)||{}).name||''}});
+  T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});
+  if(dirty){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})))}
+  return{I,T}}
 function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})));if(READY)busLater()}
 function termsAll(){return instData().T}
 function termsSave(L){const {I}=instData();L.forEach(x=>{if(!x.instId&&x.inst){let i=I.find(y=>y.name===x.inst);if(!i){i={id:uid(),name:x.inst};I.push(i)}x.instId=i.id}});instSave(I,L)}
