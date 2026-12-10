@@ -217,7 +217,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
-#bNav{max-width:240px;flex:none;background:none}
+#bNav{width:var(--cw);max-width:none;flex:none;background:none;justify-content:flex-start}
 #bNav svg.i,#tabs>button svg.i{stroke-width:var(--sw)}  /* user 2026-12-10: same weight as the other icons */
 #bNav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
 .s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
@@ -233,6 +233,9 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 /* pop-ups also open from the course-settings window */
 .s-pop{z-index:76}
 /* the new-column button at the end of the header row */
+.g tr.band .bico{display:inline-flex;vertical-align:middle;width:22px;height:22px;margin-inline-start:4px;align-items:center;justify-content:center;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:6px;padding:0}
+.g tr.band .bico svg.i{width:14px;height:14px;stroke-width:var(--sw)}
+.g tr.band .bico:hover{background:var(--btn)}
 .g th.addc{text-align:center;padding:0;cursor:pointer;color:var(--ink2)}
 .g th.addc svg.i{width:18px;height:18px}
 .g td.addc{background-color:transparent;border-inline-end:0}
@@ -267,7 +270,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
         <span class="sp"></span>
-        <label class="s-field qf" id="qf"><span class="k" data-ic="search"></span><input type="search" id="q" autocomplete="off" data-ph="search"></label>
+        <label class="s-field qf" id="qf" hidden><span class="k" data-ic="search"></span><input type="search" id="q" autocomplete="off" data-ph="search"></label>
         <span class="netc" id="netc" hidden></span>
         <button class="s-btn" id="bCols" data-ic="eye" data-tk="tCols"></button>
         <span class="s-vsep"></span>
@@ -311,7 +314,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.6.2';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -372,7 +375,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
  tNav:'Navigator',openT:'Open to assistants',openNote:'An assistant can see this course (its students and columns) and send marks for it from Grade, through the private repository marks-bus. You still review every batch before it is applied. Closed or locked courses refuse their marks.',busRej:(f,x,r)=>`${f} sent «${x}» for a course that is ${r==='locked'?'locked':'not open to assistants'}: refused`,wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
- propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
+ propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Total',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks receives marks from Grade and Check, opens courses to assistants (marks-bus), and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
  dueT:'Organize',due:'Due date',dueH:'With a due date this exercise goes to Organize as a task with its stages: prepare, create on Moodle, explanation on YouTube, receive, grade, post marks. When every student has a mark in this column, the grading stage is ticked there.',orgSent:'In Organize',orgWait:'Waiting to send to Organize',orgNoKey:'Add the GitHub key in Settings to send it to Organize',orgGraded:'In Organize · graded',orgOwner:'Only the course owner sends exercises to Organize',orgNote:n=>`Marks: ${n} change(s) to exercises`,
@@ -434,7 +437,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
  tNav:'التنقل',openT:'متاح للمساعدين',openNote:'يرى المساعد هذا المساق (طلابه وأعمدته) ويرسل درجاته من Grade عبر المستودع الخاص marks-bus. تراجع كل دفعة قبل تطبيقها. المساق المغلق أو المقفل يرفض درجاته.',busRej:(f,x,r)=>`أرسل ${f} «${x}» لمساق ${r==='locked'?'مقفل':'غير متاح للمساعدين'}: رُفضت`,wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
- propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
+ propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'إجمالي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يستقبل Marks الدرجات من Grade وCheck، ويفتح المساقات للمساعدين (marks-bus)، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
  dueT:'Organize',due:'موعد التسليم',dueH:'إذا كان للتمرين موعد تسليم يُضاف إلى Organize مهمةً بمراحلها: تجهيز التمرين، إنشاؤه على مودل، رفع الشرح على يوتيوب وربطه، الاستلام، التصحيح، رصد الدرجات والتغذية الراجعة. وعندما يُرصد لكل الطلاب في هذا العمود تُعلَّم مرحلة التصحيح هناك منجزة.',orgSent:'في Organize',orgWait:'بانتظار الإرسال إلى Organize',orgNoKey:'أضف مفتاح GitHub في الإعدادات ليُرسل إلى Organize',orgGraded:'في Organize · صُحّح',orgOwner:'مالك المساق وحده يرسل التمارين إلى Organize',orgNote:n=>`Marks: ${n} تعديل على التمارين`,
@@ -609,13 +612,14 @@ function render(){
   if(sh==='a'){renderAnalysis(c);finish();return}
   if(sh==='p'&&!nw){gw.innerHTML=`<div class="empty"><span class="t24">${t('noWeeks')}</span><span>${t('noWeeksMsg')}</span><button class="btn dark" data-act="addC">${t('addWeeks')}</button></div>`;finish();return}
   const Lp=stickyOff();
-  const addc=(sh==='g'||sh==='p')&&role(c)!=='viewer';  // + at the end of the header row: a new column (or session)
+  const canAdd=(sh==='g'||sh==='p')&&role(c)!=='viewer',addc=canAdd&&sh==='g'&&!c.cols.some(x=>!catOf(c,x.cat)?.part);  // «+» sits in each group's band; the end column only while no group has a column
+  const bplus=k=>canAdd?`<button class="bico" data-act="addC" data-cat="${k.id}" data-tk="${sh==='p'?'tAddW':'tAddC'}">${ST.ic('plus')}</button>`:'';  // + at the end of the header row: a new column (or session)
   const cg=`<colgroup><col style="width:44px">${VC.map(v=>`<col style="width:${v.w}px">`).join('')}${addc?'<col style="width:44px">':''}</colgroup>`;
   const nfx=VC.filter(v=>v.k==='sid'||v.k==='name'||v.k==='sec').length;
-  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${t('student')}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
+  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${t('student')}<button class="bico" data-act="find" data-tk="search">${ST.ic('search')}</button></th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
   if(sh==='r')band+=`<th colspan="4" data-band="o">${t('origL')}</th><th colspan="3" data-band="f" style="background-color:var(--k0)">${t('final')}${c.curve.on?' · '+t('curved'):''}</th><th data-band="x"></th>`;
-  else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}</th>`}
-  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
+  else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}${bplus(pc)}</th>`}
+  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}${bplus(k)}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
   const so=c.sort[SKs(sh)];
   let hd=`<th class="st" style="inset-inline-start:0;text-align:center" data-c="-1"><span class="m" style="justify-content:center">#</span></th>`;
   VC.forEach((v,i)=>{
@@ -642,11 +646,11 @@ function colsMenu(btn){const c=C();if(!c||SH()==='a')return;const H=hidK(c),all=
 const HT={cw0:'cwH',fin0:'finH',cwF:'cwH',finF:'finH'};
 function hdName(c,v){let name,meta;
   if(v.k==='c'&&v.col.date){name=dayName(v.col.date);meta=dm(v.col.date)}
-  else if(v.k==='c'){name=v.col.name;meta='/ '+fmt(+v.col.max)}
-  else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta='/ '+fmt(mx)}
-  else if(v.k==='sub'){name=v.part||v.cat.part?catName(v.cat):v.cat.bonus?t('bonus'):t('subH');meta=v.cat.bonus?'+ '+fmt(+v.cat.weight||0):'/ '+fmt(+v.cat.weight||0)}
-  else if(v.k==='tot'){name=t('total');meta='/ '+fmt(wsum(c))}
-  else if(RT[v.k]){name=t(HT[v.k]||RT[v.k]);meta=v.mx!=null?'/ '+fmt(v.mx):''}
+  else if(v.k==='c'){name=v.col.name;meta=''}
+  else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta=''}
+  else if(v.k==='sub'){name=v.cat.bonus?t('bonus'):t('subH');meta=''}
+  else if(v.k==='tot'){name='';meta=''}
+  else if(RT[v.k]){name=t(HT[v.k]||RT[v.k]);meta=''}
   else{name=v.label;meta=''}
   return{name,meta}}
 function hdTip(c,v){const d=[];
@@ -823,7 +827,7 @@ kb.addEventListener('keydown',e=>{
   if(m&&code==='Digit1'){e.preventDefault();return setSheet('g')}
   if(m&&code==='Digit2'){e.preventDefault();const L=partCats(C());if(SH()==='p'&&L.length>1){const i=L.indexOf(partCat(C()));return setSheet('p',L[(i+1)%L.length].id)}return setSheet('p')}
   if(m&&code==='KeyA'){e.preventDefault();sel.ar=0;sel.ac=0;sel.r=ROWS.length-1;sel.c=VC.length-1;return paintSel()}
-  if(m&&code==='KeyF'){e.preventDefault();if($('.s-app').classList.contains('s-min'))ST.toggleUI(false);return $('#q').focus()}
+  if(m&&code==='KeyF'){e.preventDefault();if($('.s-app').classList.contains('s-min'))ST.toggleUI(false);return findOpen()}
   if(m&&code==='Digit3'){e.preventDefault();return setSheet('r')}
   if(m&&code==='Digit4'){e.preventDefault();return setSheet('a')}
   if(m)return;
@@ -851,7 +855,8 @@ gw.addEventListener('click',e=>{
   if(e.target.closest('[data-act="addS"]'))return dlgStudents();
   if(e.target.closest('[data-act="impS"]'))return pickStudentsFile();
   const rhc=e.target.closest('td[data-rh]');if(rhc){if(PICK){rowTap(+rhc.dataset.rh,rhc,e.shiftKey);return}const r=+rhc.dataset.rh,now=Date.now();if(rhTap&&rhTap.r===r&&now-rhTap.t<400){rhTap=null;openSide('row')}else rhTap={r,t:now};return}
-  if(e.target.closest('[data-act="addC"]'))return dlgCol();
+  {const a=e.target.closest('[data-act="addC"]');if(a)return dlgCol(null,a.dataset.cat)}
+  if(e.target.closest('[data-act="find"]'))return findOpen();
   const td=e.target.closest('td[data-r]')||(e.target===gw?downTd:null);
   if(td&&VC[+td.dataset.c]?.k==='f100'&&!e.shiftKey){startEdit();return}
   if(td&&wasAct&&!kpOn()){wasAct=false;startEdit(null,false);return}
@@ -937,12 +942,12 @@ function dlgStudents(pre,sec0){
     d.querySelector('#addL').onclick=()=>{const P=parseStudents(d.querySelector('#alist').value).filter(s=>!(s.sid&&c.students.some(x=>x.sid===s.sid)));if(!P.length){closeDlg();return}snap();P.forEach(s=>c.students.push({id:uid(),...s}));save();closeDlg();render();toast(t('nAdded',P.length))};
   });
 }
-function dlgCol(col){
+function dlgCol(col,cat0){
   const c=C(),sh=SH(),pc=partCat(c),isNew=!col,isP=col?!!catOf(c,col.cat)?.part:sh==='p';
   if(!guard())return;
   if(isP)return dlgSession(col);
   const gcats=c.cats.filter(k=>!k.part);
-  if(isNew)col=isP?{name:t('weekN'),cat:pc.id,max:2}:{name:t('exercise'),cat:(gcats.find(k=>/exer|تمار/i.test(k.name))||gcats[0]||{}).id,max:10};
+  if(isNew)col=isP?{name:t('weekN'),cat:pc.id,max:2}:{name:t('exercise'),cat:(gcats.find(k=>k.id===cat0)||gcats.find(k=>/exer|تمار/i.test(k.name))||gcats[0]||{}).id,max:10};
   dlg(isNew?t(isP?'addWeekT':'addColT'):t('editColT'),`
     ${isP?'':`<div class="fld"><span class="lab">${t('group')}</span><select id="ccat">${gcats.map(k=>`<option value="${k.id}"${k.id===col.cat?' selected':''}>${esc(k.name)}${k.bonus?` · ${t('xtra')} +${+k.weight||0}%`:` · ${+k.weight||0}%`}</option>`).join('')}</select></div>`}
     <div class="row"><div class="fld"><span class="lab">${t('colName')}</span><input type="text" id="cnm" dir="auto" value="${esc(col.name)}" autofocus></div><div class="fld" style="flex:0 0 100px"><span class="lab">${t('outOfF')}</span><input type="text" id="cmx" inputmode="decimal" value="${esc(col.max)}"></div>${isNew?`<div class="fld" style="flex:0 0 100px"><span class="lab">${t('howMany')}</span><input type="text" id="cn" inputmode="numeric" value="1"></div>`:''}</div>
@@ -1773,6 +1778,8 @@ P.addEventListener('input',e=>{const x=e.target,c=C();if(!c)return;
   if(x.dataset.pass!=null){if(role(c)==='viewer')return;const v=normNum(x.value),key=x.dataset.pass;if(key===''){if(v===''||isNaN(+v))return;c.pass.all=+v}else{if(v==='')delete c.pass.sec[key];else if(!isNaN(+v))c.pass.sec[key]=+v;else return}save();if(SH()==='a')fillAnalysis(c)}})}
 bindProps($('#propBody'),()=>renderProps());
 $('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
+function findOpen(){$('#qf').hidden=false;$('#q').focus()}
+$('#q').addEventListener('blur',()=>{if(!$('#q').value)$('#qf').hidden=true});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
 document.addEventListener('keydown',e=>{
   if(!C()&&!ov)return;
@@ -2016,7 +2023,7 @@ if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
 UI.lang=ST.lang();UI.theme=ST.theme();
 if(UI.navOn)navOpen(true);$('#bNav').prepend(document.createRange().createContextualFragment(ST.ic('panel-left','flip')));
 
-$('#q').value=UI.q||'';
+$('#q').value=UI.q||'';$('#qf').hidden=!UI.q;
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
 
 focusKb();
