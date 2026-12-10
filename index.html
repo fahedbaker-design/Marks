@@ -370,7 +370,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
- tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
+ tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -432,7 +432,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
- tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
+ tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -935,11 +935,11 @@ function parseStudents(tx){
     if(!name&&p.length===1&&!sid)name=p[0];return{sid,name,sec};
   }).filter(s=>s.name||s.sid);
 }
-function dlgStudents(pre){
+function dlgStudents(pre,sec0){
   if(!guard())return;const c=C(),secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))];
   dlg(t('addStudents'),`
     <div class="row" style="align-items:center"><button class="btn" id="aimp">${ic('upl')}${t('impS')}</button>${INF(t('impSNote'))}</div>
-    <div class="row"><div class="fld" style="flex:0 0 140px"><span class="lab">${t('uid')}</span><input type="text" id="aid" inputmode="numeric" autofocus></div><div class="fld"><span class="lab">${t('name')}</span><input type="text" id="anm" dir="auto"></div><div class="fld" style="flex:0 0 96px"><span class="lab">${t('sec')}</span><input type="text" id="asc" list="secl" value="${esc(secs[0]||'')}"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
+    <div class="row"><div class="fld" style="flex:0 0 140px"><span class="lab">${t('uid')}</span><input type="text" id="aid" inputmode="numeric" autofocus></div><div class="fld"><span class="lab">${t('name')}</span><input type="text" id="anm" dir="auto"></div><div class="fld" style="flex:0 0 96px"><span class="lab">${t('sec')}</span><input type="text" id="asc" list="secl" value="${esc(sec0!=null?sec0:secs[0]||'')}"><datalist id="secl">${secs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
     <div><button class="btn sm" id="add1">${t('addOne')}</button> <span class="note" id="added"></span></div>
     <div class="fld"><span class="lab">${t('pasteList')}</span><textarea id="alist" rows="6" placeholder="12023041	أحمد خالد النجار	101">${esc(pre||'')}</textarea><span class="note" id="aprev"></span></div>`,
   `<button class="btn" data-x>${t('done')}</button><button class="btn dark" id="addL">${t('addList')}</button>`,d=>{
@@ -1056,11 +1056,11 @@ function askName(title,val,cb){dlg(title,`<label class="fld"><span class="lab">$
   const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;closeDlg();cb(v)};d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
 function blankCourse(name,code,tpl){return{id:uid(),name,code,cats:tpl?JSON.parse(JSON.stringify(tpl.cats)):defCats(),cols:tpl?tpl.cols.map(x=>({...x,id:uid()})):[],students:[],marks:{},sort:{g:null,p:null},lock:{g:false,p:false}}}
 // the new-course window: name, code, term, template, and its groups and weights (user note 2026-12-09)
-function dlgCourse(){
-  const T=termsAll(),last=(UI.nTerm&&T.find(x=>x.id===UI.nTerm))||(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
+function dlgCourse(pre){   // pre: the term id from the chosen place in the Navigator ('' = no term)
+  const T=termsAll(),last=typeof pre==='string'?T.find(x=>x.id===pre)||null:(UI.nTerm&&T.find(x=>x.id===UI.nTerm))||(UI.term&&T.find(x=>x.id===UI.term))||T[T.length-1];let tpl=null;const W=defCats();
   dlg(t('newCourseT'),`
     <div class="row"><div class="fld"><span class="lab">${t('cName')}</span><input type="text" id="kn" dir="auto" autofocus></div><div class="fld" style="flex:0 0 200px"><span class="lab">${t('cCode')}</span><input type="text" id="kc" dir="auto" placeholder="ARCH 212"></div></div>
-    ${T.length?`<div class="fld"><span class="lab">${t('termL')}</span><select id="kterm">${T.map(x=>`<option value="${esc(x.id)}"${last&&x.id===last.id?' selected':''}>${esc(termLabel(x))}</option>`).join('')}<option value="">${esc(t('noTerm'))}</option></select></div>`
+    ${T.length?`<div class="fld"><span class="lab">${t('termL')}</span><select id="kterm">${T.map(x=>`<option value="${esc(x.id)}"${last&&x.id===last.id?' selected':''}>${esc(termLabel(x))}</option>`).join('')}<option value=""${last?'':' selected'}>${esc(t('noTerm'))}</option></select></div>`
       :`<div class="row"><div class="fld"><span class="lab lab2">${t('instL')}${INF(t('termsH'))}</span><input type="text" id="kinst" dir="auto" placeholder="${esc(t('instPh'))}"></div><div class="fld"><span class="lab">${t('termL')}</span><input type="text" id="ksem" dir="auto" placeholder="${esc(t('termPh'))}"></div></div>`}
     <div class="fld"><span class="lab">${t('tpl')}</span><select id="kt"><option value="">${t('tplStd')}</option>${S.courses.map(x=>`<option value="${x.id}">${esc(t('tplSame',x.name))}</option>`).join('')}</select></div>
     ${catsHTML(true)}`,
@@ -1651,15 +1651,23 @@ function nodeMove(nd,to){if(!nodeCanDrop(nd,to))return;
   tm.instId=ii;instSave(I,T);const iname=(I.find(y=>y.id===ii)||{}).name||'';let ch=0;
   S.courses.forEach(c=>{if(c.term&&c.term.id===tm.id&&role(c)!=='viewer'){c.term={...c.term,instId:ii,inst:iname};ch=1}});if(ch)save();renderSide()}
 // the one «إضافة» menu (core 1.14.0 rule 8): institution · term · course
-function addTerm(){const {I}=instData();if(!I.length){toast(t('addInstFirst'));return}
-  const c=C(),def=(UI.nInst&&I.find(x=>x.id===UI.nInst))||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[I.length-1];
+function addTerm(iid){const {I}=instData();
   dlg(t('addTerm'),`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" autofocus></label>`+
-    (I.length>1?`<label class="fld"><span class="lab">${t('instL')}</span><select id="anInst">${I.map(x=>`<option value="${esc(x.id)}"${x===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''),
+    (I.length?`<label class="fld"><span class="lab">${t('instL')}</span><select id="anInst">${I.map(x=>`<option value="${esc(x.id)}"${x.id===iid?' selected':''}>${esc(x.name)}</option>`).join('')}<option value=""${iid?'':' selected'}>${esc(t('instNone'))}</option></select></label>`:''),
     `<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
-    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;const si=d.querySelector('#anInst'),iid=si?si.value:def.id;closeDlg();
-      const {I,T}=instData(),x={id:uid(),name:v,instId:iid};T.push(x);instSave(I,T);UI.nInst=iid;UI.nTerm=UI.term=x.id;saveUI();renderSide()};
+    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;const si=d.querySelector('#anInst'),ii=si?si.value:'';closeDlg();
+      const {I,T}=instData(),x={id:uid(),name:v,instId:ii};T.push(x);instSave(I,T);if(ii)UI.nInst=ii;UI.nTerm=UI.term=x.id;NAVAT='t:'+x.id;saveUI();renderSide()};
     d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
-const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;saveUI();renderSide()});
+// the chosen place in the Navigator: the last row tapped (a fold counts), else the chosen course or section; a new item goes there
+let NAVAT=null;
+function navPlace(){const {I,T}=instData(),c=C(),id=NAVAT!=null?NAVAT:(c?'c:'+c.id:'');let inst=null,term=null,course=null;
+  if(id.startsWith('i:'))inst=I.find(x=>x.id===id.slice(2))||null;
+  else if(id.startsWith('t:'))term=T.find(x=>x.id===id.slice(2))||null;
+  else if(id.startsWith('c:')||id.startsWith('s:')){course=S.courses.find(x=>x.id===id.split(':')[1])||null;term=course&&course.term&&T.find(x=>x.id===course.term.id)||null}
+  if(term&&!inst)inst=I.find(x=>x.id===term.instId)||null;return{inst,term,course}}
+function addSection(){const {course}=navPlace(),c=course||C();if(!c)return;
+  const go=()=>askName(t('wSec'),'',v=>dlgStudents('',normNum(v)));if(C()!==c){pickCourse(c.id);setTimeout(go,0)}else go()}
+const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;NAVAT='i:'+x.id;saveUI();renderSide()});
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
   const net=navigator.onLine,n=$('#netc');if(n){n.hidden=net;if(!net)n.innerHTML=ST.ic('cloud-off')+`<span>${esc(t('offlineS'))}</span>`}
@@ -1728,7 +1736,9 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
 $('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
-ST.addMenu($('#bAdd'),()=>[{ic:'university',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:addTerm},{ic:'file',t:t('wCourse'),act:()=>dlgCourse()}]);
+ST.addMenu($('#bAdd'),()=>{const P=navPlace(),c=P.course||C();return[{ic:'graduation-cap',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:()=>addTerm(P.inst?P.inst.id:'')},
+  {ic:'file',t:t('wCourse'),act:()=>dlgCourse(P.term?P.term.id:'')},...(c&&role(c)!=='viewer'?[{ic:'users-round',t:t('wSec'),act:addSection}]:[])]});
+$('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]');NAVAT=r?r.dataset.tid:''},true);
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
