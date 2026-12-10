@@ -1607,31 +1607,33 @@ function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.a
 /* 2.4 (core 1.14.0 rule 9, user decision 2026-12-10): the Navigator is one tree, institution › term › course.
    A tap on an institution or a term folds it; press and hold any row for its menu «تسمية · حذف» (renamed in place; user 2026-12-10:
    the name is the only setting of an institution or a term). A tap on a course chooses it; a tap on the chosen course opens its settings. The sections of the chosen course follow the tree. */
+const secsOf=c=>[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare);
 function navTree(){const {I,T}=instData();
-  const crs=L=>[...L].sort((a,b)=>coll.compare(a.name,b.name)).map(x=>({id:'c:'+x.id,t:x.name,ic:'file',n:x.students.length,cid:x.id}));
+  const crs=L=>[...L].sort((a,b)=>coll.compare(a.name,b.name)).map(x=>{const ss=secsOf(x);   // sections are a level under their course (user 2026-12-10)
+    return{id:'c:'+x.id,t:x.name,n:x.students.length,cid:x.id,...(ss.length>1?{pick:true,kids:ss.map(v=>({id:'s:'+x.id+':'+v,t:v,n:x.students.filter(y=>y.sec===v).length,cid:x.id,sec:v,noSet:true}))}:{})}});
   const tn=x=>({id:'t:'+x.id,t:x.name,kind:'term',ref:x.id,kids:crs(S.courses.filter(c=>c.term&&c.term.id===x.id))});
   const N=I.map(i=>({id:'i:'+i.id,t:i.name,kind:'inst',ref:i.id,kids:T.filter(x=>x.instId===i.id).map(tn)}));
-  const loose=T.filter(x=>!x.instId||!I.some(i=>i.id===x.instId));
-  if(loose.length)N.push({id:'i:',t:t('instNone'),kind:'inst',ref:'',noSet:true,kids:loose.map(tn)});
-  const none=S.courses.filter(c=>!c.term||!c.term.id||!T.some(x=>x.id===c.term.id));
-  if(none.length)N.push(I.length||T.length?{id:'t:',t:t('noTerm'),kind:'term',ref:'',ic:'folder',noSet:true,kids:crs(none)}:crs(none));
-  return N.flat()}
+  // a term in no institution and a course in no term stand at the top level (user 2026-12-10: existing courses show as pages; drag them in)
+  T.filter(x=>!x.instId||!I.some(i=>i.id===x.instId)).forEach(x=>N.push({...tn(x),ic:'folder'}));
+  N.push(...crs(S.courses.filter(c=>!c.term||!c.term.id||!T.some(x=>x.id===c.term.id))));
+  return N}
 function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
   const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
-  const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id],secs=c?[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare):[];
+  const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id];
   let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
-  if(secs.length>1)h+=SEC(t('secsT'),'',`<div class="crs">${[['',t('all'),c.students.length],...secs.map(s=>[s,s,c.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const on=(cs||'')===v;return `<button class="s-li sub${on?' on':''}" data-fsec="${esc(v)}" data-fc="${c.id}">${ST.ic(v?(on?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join('')}</div>`,'n-secs');
   nb.innerHTML=h;
-  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?'c:'+c.id:null,onRename:nodeRename,menu:nodeMenu,
-    onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;if(C()&&C().id===x.id)return courseSet(x.id);if(x.term&&x.term.id){UI.nTerm=x.term.id;saveUI()}pickCourse(x.id)}});
+  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?(cs&&secsOf(c).includes(cs)?'s:'+c.id+':'+cs:'c:'+c.id):null,onRename:nodeRename,menu:nodeMenu,onMove:nodeMove,canDrop:nodeCanDrop,
+    onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;UI.sec=UI.sec||{};const was=UI.sec[x.id]||'',now=nd.sec||'';
+      if(C()&&C().id===x.id){if(!nd.sec&&!was)return courseSet(x.id);UI.sec[x.id]=now;saveUI();render();focusKb();return}
+      UI.sec[x.id]=now;if(x.term&&x.term.id)UI.nTerm=x.term.id;saveUI();pickCourse(x.id)}});
   ST.icons(nb);ST.apply(nb);
 }
 // the press-and-hold menu of a row: «تسمية» (in place) and «حذف» (an institution or a term only when empty; a course by its owner)
-function nodeRename(nd,v){v=String(v||'').trim();if(!v)return;
+function nodeRename(nd,v){v=String(v||'').trim();if(!v||nd.sec!=null)return;
   if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||role(x)==='viewer'||x.name===v){renderSide();return}if(C()===x)snap();x.name=v;save();render();return}
   if(nd.ref)(nd.kind==='inst'?renameInst:renameTerm)(nd.ref,v)}
-function nodeMenu(nd){
+function nodeMenu(nd){if(nd.sec!=null)return[];
   if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||!isOwner(x))return[];
     return[{t:t('delW'),act:()=>confirmDlg(t('delCourseQ',x.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(y=>y!==x);if(S.cur===x.id)S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()})}]}
   if(!nd.ref)return[];const inst=nd.kind==='inst';
@@ -1639,6 +1641,15 @@ function nodeMenu(nd){
     if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
     confirmDlg(t(inst?'delInstQ':'delTermQ',x.name),t('delEmptyMsg'),t('delW'),()=>{const {I,T}=instData();
       if(inst){instSave(I.filter(y=>y.id!==x.id),T);if(UI.nInst===x.id)UI.nInst=null}else{instSave(I,T.filter(y=>y.id!==x.id));if(UI.nTerm===x.id)UI.nTerm=null}saveUI();renderSide()})}}]}
+// drag (core Studio.tree onMove): a course into a term or out to the top; a term into an institution or out to the top
+function nodeCanDrop(nd,to){if(nd.sec!=null)return false;if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);return !!x&&role(x)!=='viewer'&&(!to||to.kind==='term')}
+  if(nd.kind==='term')return !to||to.kind==='inst';return false}
+function nodeMove(nd,to){if(!nodeCanDrop(nd,to))return;
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid),{T}=instData(),tm=to&&T.find(y=>y.id===to.ref);if((x.term&&x.term.id||'')===(tm?tm.id:''))return;
+    if(C()===x)snap();if(tm){x.term={id:tm.id,name:tm.name,inst:tm.inst||'',instId:tm.instId||''};UI.nTerm=tm.id;saveUI()}else delete x.term;save();renderSide();return}
+  const {I,T}=instData(),tm=T.find(y=>y.id===nd.ref),ii=to?to.ref:'';if(!tm||(tm.instId||'')===ii)return;
+  tm.instId=ii;instSave(I,T);const iname=(I.find(y=>y.id===ii)||{}).name||'';let ch=0;
+  S.courses.forEach(c=>{if(c.term&&c.term.id===tm.id&&role(c)!=='viewer'){c.term={...c.term,instId:ii,inst:iname};ch=1}});if(ch)save();renderSide()}
 // the one «إضافة» menu (core 1.14.0 rule 8): institution · term · course
 function addTerm(){const {I}=instData();if(!I.length){toast(t('addInstFirst'));return}
   const c=C(),def=(UI.nInst&&I.find(x=>x.id===UI.nInst))||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[I.length-1];
@@ -1717,8 +1728,6 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
 $('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
-$('#navBody').addEventListener('click',e=>{const n=e.target.closest('[data-fsec]');if(!n)return;
-  const id=n.dataset.fc;if(!C()||C().id!==id)pickCourse(id);UI.sec=UI.sec||{};UI.sec[id]=n.dataset.fsec||'';saveUI();render();focusKb()});
 ST.addMenu($('#bAdd'),()=>[{ic:'university',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:addTerm},{ic:'file',t:t('wCourse'),act:()=>dlgCourse()}]);
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
@@ -1781,7 +1790,7 @@ async function ghPutRetry(path,make,msg){for(let i=0;i<3;i++){const f=await ST.g
   try{await ST.ghPut(path,txt,f.sha,msg);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
 async function busIndex(){if(!ghOn())return;
   const {I,T}=instData(),insts=I.map(x=>({id:x.id,name:x.name})),terms=T.map(x=>({id:x.id,name:x.name,inst:x.instId||''}));
-  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
+  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
   const key=JSON.stringify({insts,terms,courses});if(key===busIdx)return;
   try{await ghPutRetry('marks-index.json',txt=>{try{if(txt){const o=JSON.parse(txt);if(JSON.stringify({insts:o.insts,terms:o.terms,courses:o.courses})===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),insts,terms,courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
 // a batch that was applied while offline is marked done when the connection is back

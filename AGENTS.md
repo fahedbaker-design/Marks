@@ -11,6 +11,6 @@ Since 2.4.0:
 { "at": ISO time,
   "insts":  [{ "id", "name" }],
   "terms":  [{ "id", "name", "inst": institution id or "" }],
-  "courses":[{ "id", "name", "code", "term": term id or "", "cols": [{ "id", "name", "max" }] }] }
+  "courses":[{ "id", "name", "code", "term": term id or "", "secs": [section names], "cols": [{ "id", "name", "max" }] }] }
 ```
 A course whose `term` is empty or unknown goes under «بلا فصل»; a term whose `inst` is empty or unknown under «بلا مؤسسة». Only courses you can edit are listed.
