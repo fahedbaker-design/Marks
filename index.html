@@ -1800,7 +1800,7 @@ async function ghPutRetry(path,make,msg){for(let i=0;i<3;i++){const f=await ST.g
   try{await ST.ghPut(path,txt,f.sha,msg);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
 async function busIndex(){if(!ghOn())return;
   const {I,T}=instData(),insts=I.map(x=>({id:x.id,name:x.name})),terms=T.map(x=>({id:x.id,name:x.name,inst:x.instId||''}));
-  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
+  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),stu:c.students.map(x=>({sid:x.sid||'',name:x.name||'',sec:x.sec||''})),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
   const key=JSON.stringify({insts,terms,courses});if(key===busIdx)return;
   try{await ghPutRetry('marks-index.json',txt=>{try{if(txt){const o=JSON.parse(txt);if(JSON.stringify({insts:o.insts,terms:o.terms,courses:o.courses})===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),insts,terms,courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
 // a batch that was applied while offline is marked done when the connection is back
