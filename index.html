@@ -394,9 +394,9 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks receives marks from Grade and Check, opens courses to assistants (marks-bus), and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
  dueT:'Organize',due:'Due date',dueH:'With a due date this exercise goes to Organize as a task with its stages: prepare, create on Moodle, explanation on YouTube, receive, grade, post marks. When every student has a mark in this column, the grading stage is ticked there.',orgSent:'In Organize',orgWait:'Waiting to send to Organize',orgNoKey:'Add the GitHub key in Settings to send it to Organize',orgGraded:'In Organize · graded',orgOwner:'Only the course owner sends exercises to Organize',orgNote:n=>`Marks: ${n} change(s) to exercises`,
  busNew:(f,e,n)=>`New marks from ${f}: ${e} (${n})`,busOpen:'Review',busLater:'Later',busT:f=>`Marks from ${f}`,busFile:(f,c,e,n,g)=>`From ${f}: ${c} · ${e} — ${n} students, ${g} with a mark.`,impDiff:n=>`${n} differ from the marks in this column`,
- delCourseT:'Delete this course',tStuL:'Students',impStu:'Import students',ioT:'Export',
+ delCourseT:'Delete this course',tStuL:'Students',impStu:'Student list',expMk:'Mark sheet',
  cats:['Participation','Exercises','Midterm','Final'],
- K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['⌘I','Import from Grade'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
+ K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
 ar:{tMenu:'القائمة',tMenuD:'الإعدادات، وملاحظات التعديل، والمظهر، واللغة، والاختصارات',tLock:'قفل هذه الورقة',tLockD:'لا يستطيع أحد تغيير الدرجات فيها · ⌘L',tUnlock:'فتح القفل',tUnlockD:'يمكن تغيير الدرجات مرة أخرى · ⌘L',tSd:'التعديل بالانحراف المعياري',tSdD:'المتوسط والانحراف المستهدفان، في خصائص المساق',
 on:'مفعّل',off:'متوقف',yes:'نعم',no:'لا',pCells:n=>`${n} خانة`,pValue:'القيمة',pAll:'قيمة للكل',pAllH:n=>`تُدخل قيمة واحدة في ${n} خانة؛ بزر الإدخال أو بعلامة الصح.`,pApply:'إدخال',pCol:'العمود',pStats:'إحصاءات',pMarked:'المرصود',
 sAsc:'تصاعدي',sDesc:'تنازلي',sAZ:'أ ← ي',sZA:'ي ← أ',sOrig:'الأصلي',pStuN:n=>`${n} طلاب`,delSel0:'حذف الطلاب المحددين',pCourse:'المساق',pCols:'الأعمدة',pSess:'الجلسات',secsT:'الشعب',
@@ -456,9 +456,9 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يستقبل Marks الدرجات من Grade وCheck، ويفتح المساقات للمساعدين (marks-bus)، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
  dueT:'Organize',due:'موعد التسليم',dueH:'إذا كان للتمرين موعد تسليم يُضاف إلى Organize مهمةً بمراحلها: تجهيز التمرين، إنشاؤه على مودل، رفع الشرح على يوتيوب وربطه، الاستلام، التصحيح، رصد الدرجات والتغذية الراجعة. وعندما يُرصد لكل الطلاب في هذا العمود تُعلَّم مرحلة التصحيح هناك منجزة.',orgSent:'في Organize',orgWait:'بانتظار الإرسال إلى Organize',orgNoKey:'أضف مفتاح GitHub في الإعدادات ليُرسل إلى Organize',orgGraded:'في Organize · صُحّح',orgOwner:'مالك المساق وحده يرسل التمارين إلى Organize',orgNote:n=>`Marks: ${n} تعديل على التمارين`,
  busNew:(f,e,n)=>`درجات جديدة من ${f}: ${e} (${n})`,busOpen:'عرض',busLater:'لاحقًا',busT:f=>`درجات من ${f}`,busFile:(f,c,e,n,g)=>`من ${f}: ${c} · ${e} — ${n} طالب، ${g} لهم درجة.`,impDiff:n=>`${n} تختلف عن الدرجات الموجودة في العمود`,
- delCourseT:'حذف هذا المساق',impStu:'استيراد طلاب',ioT:'التصدير',tStuL:'الطلاب',
+ delCourseT:'حذف هذا المساق',impStu:'كشف طلاب',expMk:'كشف الدرجات',tStuL:'الطلاب',
  cats:['المشاركة','التمارين','الامتحان النصفي','النهائي'],
- K:[['الأسهم','التنقل بين الخلايا'],['⇧ الأسهم','توسيع التحديد'],['⌘ الأسهم','القفز إلى الطرف'],['Return · ⇧ Return','الطالب التالي / السابق'],['Tab · ⇧ Tab','العمود التالي / السابق'],['الكتابة','استبدال قيمة الخلية'],['F2 · ⌃U · نقرتان','تعديل الخلية'],['Delete','مسح الدرجات المحددة'],['⌘C · ⌘X · ⌘V','نسخ وقص ولصق (مع الإكسل وNumbers)'],['⌘D','تعبئة للأسفل'],['⌘A','تحديد الكل'],['⌥↑ · ⌥↓','ترتيب حسب هذا العمود'],['⌘Z · ⇧⌘Z','تراجع، إعادة'],['⌘F','بحث'],['⌘1 – ⌘4','الدرجات · المشاركة · النتيجة · التحليل'],['⌘L','قفل الشيت أو فتحه'],['⌘I','استيراد من Grade'],['N','لوحة الأرقام'],['?','هذه القائمة'],['Esc','إغلاق، أو إلغاء التحديد']]}};
+ K:[['الأسهم','التنقل بين الخلايا'],['⇧ الأسهم','توسيع التحديد'],['⌘ الأسهم','القفز إلى الطرف'],['Return · ⇧ Return','الطالب التالي / السابق'],['Tab · ⇧ Tab','العمود التالي / السابق'],['الكتابة','استبدال قيمة الخلية'],['F2 · ⌃U · نقرتان','تعديل الخلية'],['Delete','مسح الدرجات المحددة'],['⌘C · ⌘X · ⌘V','نسخ وقص ولصق (مع الإكسل وNumbers)'],['⌘D','تعبئة للأسفل'],['⌘A','تحديد الكل'],['⌥↑ · ⌥↓','ترتيب حسب هذا العمود'],['⌘Z · ⇧⌘Z','تراجع، إعادة'],['⌘F','بحث'],['⌘1 – ⌘4','الدرجات · المشاركة · النتيجة · التحليل'],['⌘L','قفل الشيت أو فتحه'],['N','لوحة الأرقام'],['?','هذه القائمة'],['Esc','إغلاق، أو إلغاء التحديد']]}};
 const t=(k,...a)=>{const v=(L[UI.lang]||L.en)[k]??L.en[k];return typeof v==='function'?v(...a):v};
 const rtl=()=>UI.lang==='ar';
 
@@ -844,7 +844,6 @@ kb.addEventListener('keydown',e=>{
   if(m&&code==='KeyY'){e.preventDefault();return undo(true)}
   if(m&&code==='KeyD'){e.preventDefault();return fillDown()}
   if(m&&code==='KeyL'){e.preventDefault();return toggleLock()}
-  if(m&&code==='KeyI'){e.preventDefault();return pickImport()}
   if(m&&code==='Digit1'){e.preventDefault();return setSheet('g')}
   if(m&&code==='Digit2'){e.preventDefault();const L=partCats(C());if(SH()==='p'&&L.length>1){const i=L.indexOf(partCat(C()));return setSheet('p',L[(i+1)%L.length].id)}return setSheet('p')}
   if(m&&code==='KeyA'){e.preventDefault();sel.ar=0;sel.ac=0;sel.r=ROWS.length-1;sel.c=VC.length-1;return paintSel()}
@@ -1582,7 +1581,7 @@ function colProps(c,v,under){
     else body+=ed?`<div class="s-grid">${FLD(t('colName'),'data-pf="name" dir="auto"',col.name,'','c2')}<span></span>${FLD(t('outOfF'),'data-pf="max" inputmode="decimal"',fmt(+col.max),'')}<button class="s-sel" data-pa="group" style="grid-column:span 1"><span class="v">${esc((catOf(c,col.cat)||{}).name||'')}</span>${ST.ic('chevron-down')}</button><span></span></div>`:VAL(t('outOfF'),fmt(+col.max))+VAL(t('group'),esc(catName(catOf(c,col.cat)||{name:''})));
     body+=sortSeg;
     if(ed){acts=PB('trash-2','delCol','del','bad');
-      body+=`<div class="s-list">${ROWS.length>1?LI('pencil',t('bulkBtn'),'bulkCol'):''}${sh==='g'?LI('download',t('impBtn'),'imp'):''}${LI('circle-dashed',t('fill0'),'zero')}${LI('eraser',t('clearCol'),'clear')}</div>`}
+      body+=`<div class="s-list">${ROWS.length>1?LI('pencil',t('bulkBtn'),'bulkCol'):''}${LI('circle-dashed',t('fill0'),'zero')}${LI('eraser',t('clearCol'),'clear')}</div>`}
   }else if(v.k==='sub'){
     body+=VAL(v.cat.bonus?t('xtra'):t('wPct'),(v.cat.bonus?'+':'')+fmt(+v.cat.weight||0)+'%')+VAL(t('kindL'),esc(t(v.cat.kind==='fin'?'kFin':'kCw')))+sortSeg;
     body+=`<div class="s-list">${v.part?LI('hand',t('openPart',catName(v.cat)),'part'):''}${LI('scale',t('editW'),'cats')}</div>`;
@@ -1618,7 +1617,7 @@ function courseProps(c,full){
   const gc=VC.length&&SH()==='g'?VC.filter(v=>v.k==='c'&&!v.cat.bonus):c.cols.filter(x=>!catOf(c,x.cat)?.part&&!catOf(c,x.cat)?.bonus).map(col=>({col}));let mk=0;const all=c.students.length*gc.length;
   c.students.forEach(s=>gc.forEach(v=>{if(mark(c,s,v.col.id)!=null)mk++}));
   let h=SEC(t('pCourse'),own?PB('trash-2','delCourseT','delCourse','bad'):'',
-    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—')):`<div class="cs2 n">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name)}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'')}</div><div class="cs2">${(()=>{const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'',I=instData().I,inm=(I.find(x=>x.id===iid)||{}).name||'';return `<button class="s-sel" data-pa="inst"><span class="k">${esc(t('instL'))}</span><span class="v">${esc(inm||'—')}</span>${ST.ic('chevron-down')}</button><button class="s-sel" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(c.term&&c.term.instId===iid?c.term.name:t('noTerm'))}</span>${ST.ic('chevron-down')}</button>`})()}</div>${ST.setRow({label:t('tStuL'),value:c.students.length,end:`<button class="s-btn w" data-pa="stu">${ST.ic('users')}<span>${esc(t('impStu'))}</span></button>`})}`),'m-course',1);
+    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+ST.setRow({label:t('tStuL'),value:c.students.length,end:`<button class="s-btn w" data-pa="exp">${ST.ic('upload')}<span>${esc(t('expMk'))}</span></button>`}):`<div class="cs2 n">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name)}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'')}</div><div class="cs2">${(()=>{const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'',I=instData().I,inm=(I.find(x=>x.id===iid)||{}).name||'';return `<button class="s-sel" data-pa="inst"><span class="k">${esc(t('instL'))}</span><span class="v">${esc(inm||'—')}</span>${ST.ic('chevron-down')}</button><button class="s-sel" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(c.term&&c.term.instId===iid?c.term.name:t('noTerm'))}</span>${ST.ic('chevron-down')}</button>`})()}</div>${ST.setRow({label:t('tStuL'),value:c.students.length,end:`<button class="s-btn w" data-pa="stu">${ST.ic('download')}<span>${esc(t('impStu'))}</span></button><button class="s-btn w" data-pa="exp">${ST.ic('upload')}<span>${esc(t('expMk'))}</span></button>`})}`),'m-course',1);
   // groups and weights: a folding section of the course window (user 2026-12-10), saved as you edit
   if(full&&role(c)!=='viewer')h+=SEC(t('groupsT'),ST.inf(t('groupsNote')),`<div class="catsec"></div>`,'m-cats');
   // sharing with colleagues
@@ -1641,7 +1640,8 @@ function courseProps(c,full){
     `<div class="s-list">${LI(k.noDrop?'check':'square',t('noDrop'),'noDrop',dis?'off':'')}${LI(k.round?'check':'square',t('roundI'),'round',dis?'off':'')}</div>`+
     (cs?'':`<div class="s-hint">${esc(t('noData'))}</div>`)+(own?'':`<div class="s-hint">${esc(t('onlyOwner'))}</div>`),'m-sd',!!k.on,c.lock.r||!own);
   // import and export: their own section at the bottom (user 2026-12-10)
-  h+=SEC(t('ioT'),'',`<div class="s-list">${LI('upload',t('tExp'),'exp')}</div>`,'m-io');  // marks from Grade arrive by themselves (bus); no file import here
+  // marks from Grade arrive by themselves (marks-bus); export is the «كشف الدرجات» button beside «كشف طلاب» (user 2026-12-10)
+
   return h;
 }
 let NEWROLE='ed';
