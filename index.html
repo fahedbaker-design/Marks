@@ -211,7 +211,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .tbody>#gw{flex:1;min-width:0}
 .pane{width:var(--cw);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--card)}
 .pane[hidden]{display:none}
-#navPane{border-inline-end:1px solid var(--line);width:calc(var(--cw) + 40px)}
+#navPane{border-inline-end:1px solid var(--line)}
+#navTree{margin:0;padding:6px}   /* 2.4: the tree keeps the side-card width; only a small inner margin so the counts stay inside */
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
@@ -1620,7 +1621,7 @@ function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
   const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
   const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id];
-  let h=`<div class="s-sec"><div id="navTree"></div></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
+  let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
   nb.innerHTML=h;
   ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?(cs&&secsOf(c).includes(cs)?'s:'+c.id+':'+cs:'c:'+c.id):null,onRename:nodeRename,menu:nodeMenu,onMove:nodeMove,canDrop:nodeCanDrop,
     onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;UI.sec=UI.sec||{};const was=UI.sec[x.id]||'',now=nd.sec||'';
