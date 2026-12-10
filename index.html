@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.16.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.17.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -17,6 +17,9 @@ button,th,td,.ul{-webkit-touch-callout:none;-webkit-user-select:none;user-select
 .warnt{color:var(--bad)}
 .sp{flex:1}
 .wrapc{display:flex;flex-direction:column}
+/* course settings window: sections run edge to edge like core's .s-sheet>.b>.s-sec (no double margin), no line under the title (user 2026-12-10) */
+.s-sheet>.b>.wrapc{margin:calc(-1 * var(--p)) calc(-1 * var(--p)) 0}
+.s-sheet>.b>.wrapc>.s-sec:first-child{border-top:0}
 svg.i{width:var(--ic);height:var(--ic)}
 [dir=rtl] svg.flip{transform:scaleX(-1)}
 
@@ -29,13 +32,13 @@ svg.i{width:var(--ic);height:var(--ic)}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
 #tabs{flex:1;justify-content:center}  /* user 2026-12-10: the tabs in the middle of the top bar */
 .g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
-.g tr.band .bq svg.i{width:14px;height:14px;flex:none;stroke-width:var(--sw)}
+.g tr.band .bq svg.i{width:14px;height:14px;flex:none}
 .g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
 .g tr.band .bq input::-webkit-search-cancel-button{display:none}
 #tabs .tlk{display:inline-flex;align-items:center;margin-inline-start:2px;padding:2px;border-radius:4px;color:var(--ink3)}
 #tabs .tlk:hover{background:var(--btn)}
 #tabs .tlk.lk{color:var(--bad)}
-#tabs>button .tlk svg.i{width:12px;height:12px;stroke-width:var(--sw)}
+#tabs>button .tlk svg.i{width:12px;height:12px}
 #nocourse{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink2);padding:24px}
 #nocourse .t24{color:var(--ink)}
 
@@ -227,7 +230,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
 #bNav{width:var(--cw);max-width:none;flex:none;background:none;justify-content:flex-start}
-#bNav svg.i,#tabs>button svg.i{stroke-width:var(--sw)}  /* user 2026-12-10: same weight as the other icons */
 #bNav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
 .s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
 .pk+.pk{margin-top:var(--g)}
@@ -243,7 +245,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .s-pop{z-index:76}
 /* the new-column button at the end of the header row */
 .g tr.band .bico{display:inline-flex;position:absolute;top:2px;inset-inline-end:4px;width:22px;height:22px;align-items:center;justify-content:center;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:6px;padding:0}
-.g tr.band .bico svg.i{width:14px;height:14px;stroke-width:var(--sw)}
+.g tr.band .bico svg.i{width:14px;height:14px}
 .g tr.band .bico:hover{background:var(--btn)}
 .g th.addc{text-align:center;padding:0;cursor:pointer;color:var(--ink2)}
 .g th.addc svg.i{width:18px;height:18px}
@@ -311,8 +313,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.16.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.16.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.17.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.17.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -320,7 +322,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.5';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.7.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -330,7 +332,7 @@ const L={
 en:{tMenu:'Menu',tMenuD:'Settings, notes for changes, appearance, language, shortcuts',tLock:'Lock this sheet',tLockD:'Nobody can change marks on it · ⌘L',tUnlock:'Unlock this sheet',tUnlockD:'Marks can be changed again · ⌘L',tSd:'Standard-deviation scaling',tSdD:'Target average and deviation, in the course properties',
 on:'On',off:'Off',yes:'Yes',no:'No',pCells:n=>`${n} cells`,pValue:'Value',pAll:'Value for all',pAllH:n=>`Enters one value in ${n} cells; Return or the tick.`,pApply:'Enter',pCol:'Column',pStats:'Statistics',pMarked:'Marked',
 sAsc:'Low → high',sDesc:'High → low',sAZ:'A → Z',sZA:'Z → A',sOrig:'Original',pStuN:n=>`${n} students`,delSel0:'Delete the selected students',pCourse:'Course',pCols:'Columns',pSess:'Sessions',secsT:'Sections',
-pickHintP:'Tap a cell, a column title or a student number to see its properties here.',fileMenu:'File',shareT:'Sharing with colleagues',
+pickHintP:'Tap a cell, a column title or a student number to see its properties here.',fileMenu:'File',shareT:'Sharing with colleagues',shareOffFirst:'Remove the colleagues first',
  courses:'Courses',newCourse:'New course',students:'Students',studentsL:'students',weights:'Weights',export:'Export',numpad:'Number pad',addCol:'Column',addWeek:'Session',
  tCourses:'Courses',tUndo:'Undo (⌘Z)',tRedo:'Redo (⇧⌘Z)',tLang:'العربية',tKp:'Number pad for the pencil (N)',tTheme:'Theme',tSettings:'Course settings',tKeys:'Keyboard shortcuts (?)',tUndoD:'Reverts your last change',tRedoD:'Brings back what you undid',tLangD:'Switch the interface language',tKpD:'Big number keys for entering marks with the pencil',tThemeD:'Switch between light and dark',tSettingsD:'Name, sharing, account, backup and deleting the course',tKeysD:'',tStu:'Students',tStuD:'Add, import from Excel or Moodle, or delete students',tAddC:'New column',tAddCD:'An exercise or exam column in a group',tAddW:'New session',tAddWD:'A participation session by its date, or a whole schedule',tWts:'Groups and weights',tWtsD:'Weights, coursework or final, extra groups and participation items',tImp:'Import from Grade',tImpD:'Reads marks from a Grade CSV into a column',tExp:'Export',tExpD:'Submission file, full workbook or CSV',tNotes:'Notes for changes',tNotesD:'Write what you want changed in the app, then copy it to Claude',syncD:'Changes are saved to Firebase as you type',offlineS:'Offline',sharedN:n=>`shared · ${n}`,nTitle:'Notes for changes',nWhat:'What you want changed in the app',nAdd:'Add',nCopy:'Copy all',nFile:'Save as file',nCopied:'Copied',nNoCopy:'Could not copy',nNone:'No notes yet.',nDel:'Delete note',nHint:'Kept on this iPad. Copy them and send them to Claude for the next update.',
  search:'Search name or ID',grades:'Grades',part:'Participation',lock:'Lock this sheet',unlock:'Unlock this sheet',lockedNote:'Locked — marks can’t be changed',locked:'This sheet is locked',lockedOn:'Sheet locked',lockedOff:'Sheet unlocked',
@@ -392,7 +394,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
 ar:{tMenu:'القائمة',tMenuD:'الإعدادات، وملاحظات التعديل، والمظهر، واللغة، والاختصارات',tLock:'قفل هذه الورقة',tLockD:'لا يستطيع أحد تغيير الدرجات فيها · ⌘L',tUnlock:'فتح القفل',tUnlockD:'يمكن تغيير الدرجات مرة أخرى · ⌘L',tSd:'التعديل بالانحراف المعياري',tSdD:'المتوسط والانحراف المستهدفان، في خصائص المساق',
 on:'مفعّل',off:'متوقف',yes:'نعم',no:'لا',pCells:n=>`${n} خانة`,pValue:'القيمة',pAll:'قيمة للكل',pAllH:n=>`تُدخل قيمة واحدة في ${n} خانة؛ بزر الإدخال أو بعلامة الصح.`,pApply:'إدخال',pCol:'العمود',pStats:'إحصاءات',pMarked:'المرصود',
 sAsc:'تصاعدي',sDesc:'تنازلي',sAZ:'أ ← ي',sZA:'ي ← أ',sOrig:'الأصلي',pStuN:n=>`${n} طلاب`,delSel0:'حذف الطلاب المحددين',pCourse:'المساق',pCols:'الأعمدة',pSess:'الجلسات',secsT:'الشعب',
-pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طالب لتظهر خصائصه هنا.',fileMenu:'ملف',shareT:'المشاركة مع الزملاء',
+pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طالب لتظهر خصائصه هنا.',fileMenu:'ملف',shareT:'المشاركة مع الزملاء',shareOffFirst:'احذف الزملاء أولاً',
  courses:'المساقات',newCourse:'مساق جديد',students:'الطلاب',studentsL:'طالب',weights:'الأوزان',export:'تصدير',numpad:'لوحة الأرقام',addCol:'عمود',addWeek:'جلسة',
  tCourses:'المساقات',tUndo:'تراجع (⌘Z)',tRedo:'إعادة (⇧⌘Z)',tLang:'English',tKp:'لوحة أرقام للقلم (N)',tTheme:'المظهر',tSettings:'إعدادات المساق',tKeys:'اختصارات لوحة المفاتيح (?)',tUndoD:'يرجع آخر تعديل',tRedoD:'يعيد ما تراجعت عنه',tLangD:'تبديل لغة الواجهة',tKpD:'أزرار أرقام كبيرة لرصد الدرجات بالقلم',tThemeD:'بين الفاتح والداكن',tSettingsD:'الاسم، والمشاركة، والحساب، والنسخة الاحتياطية، وحذف المساق',tKeysD:'',tStu:'الطلاب',tStuD:'إضافة، أو استيراد من Excel أو Moodle، أو حذف طلاب',tAddC:'عمود جديد',tAddCD:'تمرين أو امتحان داخل مجموعة',tAddW:'جلسة جديدة',tAddWD:'جلسة مشاركة بتاريخها، أو جدول كامل',tWts:'المجموعات والأوزان',tWtsD:'الأوزان، وفصلي أو نهائي، والمجموعات الإضافية، وبنود المشاركة',tImp:'استيراد من Grade',tImpD:'يقرأ الدرجات من ملف CSV من Grade إلى عمود',tExp:'تصدير',tExpD:'ملف الرصد، أو الملف الكامل، أو CSV',tNotes:'ملاحظات التعديل',tNotesD:'اكتب ما تريد تغييره في التطبيق، ثم انسخه وأرسله إلى Claude',syncD:'التعديلات تُحفظ في Firebase أثناء الكتابة',offlineS:'بدون إنترنت',sharedN:n=>`مشترك · ${n}`,nTitle:'ملاحظات التعديل',nWhat:'ما تريد تغييره في التطبيق',nAdd:'إضافة',nCopy:'نسخ الكل',nFile:'حفظ كملف',nCopied:'نُسخت',nNoCopy:'تعذّر النسخ',nNone:'لا ملاحظات بعد.',nDel:'حذف الملاحظة',nHint:'محفوظة على هذا الآيباد. انسخها وأرسلها إلى Claude للتحديث القادم.',
  search:'بحث بالاسم أو الرقم',grades:'الدرجات',part:'المشاركة',lock:'قفل هذا الشيت',unlock:'فتح هذا الشيت',lockedNote:'مقفل — لا يمكن تعديل الدرجات',locked:'هذا الشيت مقفل',lockedOn:'تم قفل الشيت',lockedOff:'تم فتح الشيت',
@@ -1502,6 +1504,8 @@ function closeSide(){$('#propPane').hidden=true;focusKb()}
 const DEFOLD={'m-share':1,'m-pass':1,'m-sd':1};
 const secF=k=>{if(!k)return false;try{const o=JSON.parse(localStorage.getItem('studio-secs')||'{}');if(k in o)return !!o[k]}catch(e){}return !!DEFOLD[k]};
 const SEC=(title,actions,body,key,big)=>{const f=secF(key);return `<div class="s-sec${f?' min':''}"${key?` data-sec="${key}"`:''}><div class="s-st"><span class="n${big?' big':''}" dir="auto">${esc(title)}</span>${actions||''}${key?`<button class="s-btn" data-s="secfold" data-ic="chevron-up" data-tk="${f?'expand':'collapse'}"></button>`:''}</div>${body}</div>`};
+/* core 1.17.0 rule 16: a section that turns something on/off has the switch instead of the fold arrow; on = open */
+const OSEC=(title,info,body,key,on,dis)=>`<div class="s-sec${on?'':' opt'}" data-sec="${key}"><div class="s-st"><span class="n" dir="auto">${esc(title)}</span>${info?ST.inf(info):''}<button data-s="secopt"${dis?' disabled':''}></button></div>${body}</div>`;
 const PB=(icn,tk,act,cls)=>`<button class="s-btn${cls?' '+cls:''}" data-ic="${icn}" data-tk="${tk}" data-pa="${act}"></button>`;
 const VAL=(l,v,cls)=>`<div class="s-val"><span class="l">${esc(l)}</span><span class="v${cls?' '+cls:''}" dir="auto">${v}</span></div>`;
 const FLD=(k,attrs,v,u,cls)=>`<label class="s-field${cls?' '+cls:''}"><span class="k">${esc(k)}</span><input ${attrs} value="${esc(v??'')}">${u?`<span class="u">${esc(u)}</span>`:''}</label>`;
@@ -1600,18 +1604,18 @@ function courseProps(c){
     sb=`<div class="mem own"><span class="s-hint">${esc(t('owner'))}</span><span class="em">${esc(c.ownerEmail||'')}</span></div>`+
       mem.map(e=>`<div class="mem" data-em="${esc(e)}"><span class="em">${esc(e)}</span><div class="s-seg" data-pk="role"><button data-v="ed" class="${(c.editorEmails||[]).includes(e)?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${(c.editorEmails||[]).includes(e)?'':'on'}">${esc(t('roleVi'))}</button></div><button class="s-btn" data-pa="unshare" data-ic="trash-2" data-tk="nDel"></button></div>`).join('')+
       `<div class="mem add"><label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-seg" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
-  h+=SEC(t('shareT'),own?INF(t('shareNote')):'',sb,'m-share');
+  h+=own?OSEC(t('shareT'),t('shareNote'),sb,'m-share',!!(c.memberEmails||[]).filter(e=>e!==c.ownerEmail).length||!!UI.shareOpen?.[c.id]):SEC(t('shareT'),'',sb,'m-share');
   // 2.5 (user 2026-12-10): open this course to assistants through marks-bus (owner only)
-  if(own)h+=SEC(t('openT'),INF(t('openNote')),SEG('busOn',[['1',t('on')],['0',t('off')]],c.bus?'1':'0'),'m-bus');
+  if(own)h+=OSEC(t('openT'),t('openNote'),'','m-bus',!!c.bus);
   // pass marks
   const pd0=dis||role(c)==='viewer'?' disabled':'';
   h+=SEC(t('passT'),'',`<div class="s-grid">${FLD(t('passAll'),`data-pass="" inputmode="decimal"${pd0}`,c.pass.all,'','c2')}<span></span>${secs.map(x=>FLD(t('passSec',x),`data-pass="${esc(x)}" inputmode="decimal"${pd0}`,c.pass.sec[x]??'','','c2')+'<span></span>').join('')}</div>`,'m-pass');
   // standard-deviation scaling
   const cd=dis?' disabled':'';
-  h+=SEC(t('curveT'),cs?INF(t('curveNote',cs.n,fmt(cs.mean),fmt(cs.sd))):'',SEG('curveOn',[['1',t('on')],['0',t('off')]],k.on?'1':'0')+
+  h+=OSEC(t('curveT'),cs?t('curveNote',cs.n,fmt(cs.mean),fmt(cs.sd)):'',
     `<div class="s-grid">${FLD(t('tMean'),`data-cv="mean" inputmode="decimal"${cd}`,k.mean)}${FLD(t('tSd'),`data-cv="sd" inputmode="decimal"${cd}`,k.sd)}<span></span>${FLD(t('tMin'),`data-cv="min" inputmode="decimal"${cd}`,k.min)}${FLD(t('tMax'),`data-cv="max" inputmode="decimal"${cd}`,k.max)}<span></span></div>`+
     `<div class="s-list">${LI(k.noDrop?'check':'square',t('noDrop'),'noDrop',dis?'off':'')}${LI(k.round?'check':'square',t('roundI'),'round',dis?'off':'')}</div>`+
-    (cs?'':`<div class="s-hint">${esc(t('noData'))}</div>`)+(own?'':`<div class="s-hint">${esc(t('onlyOwner'))}</div>`),'m-sd');
+    (cs?'':`<div class="s-hint">${esc(t('noData'))}</div>`)+(own?'':`<div class="s-hint">${esc(t('onlyOwner'))}</div>`),'m-sd',!!k.on,c.lock.r||!own);
   return h;
 }
 let NEWROLE='ed';
@@ -1768,10 +1772,9 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   // a backup comes back as new courses owned by you (new ids), so it never overwrites anyone's live course
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();
-  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
-    <div class="s-row"><label class="s-field s-fill"><input readonly dir="ltr" value="${esc(ME?ME.email:'')}"></label><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
-    <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
-    <div class="s-row"><span class="s-fill"></span><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
+  /* core 1.17.0 rule 16: label (+ ⓘ) at the start, value after it, buttons at the far end */
+  ST.settings({title:t('appSet'),body:ST.setRow({label:t('account'),value:ME?ME.email:'',end:`<button class="s-btn w" id="aOut">${esc(t('signOut'))}</button>`})+
+    ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
   onOpen:d=>{
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     /* core rule 12: the key is the core «مفتاح GitHub» row at the bottom; Marks only adds its hint and what to do after saving */
@@ -1779,6 +1782,10 @@ function appSettings(){renderInfo();
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
 function bindProps(P,redraw){
 P.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b){e.preventDefault();propAct(b.dataset.pa,b)}});
+P.addEventListener('studio:secopt',e=>{const sec=e.target.closest('[data-sec]'),key=sec&&sec.dataset.sec,on=e.detail.on,c=C();if(!c)return;
+  if(key==='m-bus')return propSeg('busOn',on?'1':'0');
+  if(key==='m-sd')return propSeg('curveOn',on?'1':'0');
+  if(key==='m-share'){const mem=(c.memberEmails||[]).filter(x=>x!==c.ownerEmail);if(!on&&mem.length){toast(t('shareOffFirst'));ST.secOpt(sec,true);return}UI.shareOpen=UI.shareOpen||{};UI.shareOpen[c.id]=on;saveUI()}});
 P.addEventListener('change',e=>{const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
   const x=e.target;if(x.dataset.pf)propField(x);
   if(x.dataset.cv!=null||x.dataset.pass!=null){if(SH()==='r')redrawCells();renderInfo()}});
