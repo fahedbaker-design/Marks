@@ -27,8 +27,11 @@ svg.i{width:var(--ic);height:var(--ic)}
 #tabs>button{display:inline-flex;align-items:center;gap:6px}
 #tabs>button svg.i{width:14px;height:14px}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
-.qf{width:190px;flex:none;height:var(--c)}
-.qf input::-webkit-search-cancel-button{display:none}
+#tabs{flex:1;justify-content:center}  /* user 2026-12-10: the tabs in the middle of the top bar */
+.g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
+.g tr.band .bq svg.i{width:14px;height:14px;flex:none;stroke-width:var(--sw)}
+.g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
+.g tr.band .bq input::-webkit-search-cancel-button{display:none}
 #bLock.lk{background:var(--bad);color:#fff}
 #nocourse{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink2);padding:24px}
 #nocourse .t24{color:var(--ink)}
@@ -39,9 +42,9 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .g th,.g td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-color:var(--cell)}
 .g thead th{position:sticky;z-index:3;background-color:var(--head);text-align:start;cursor:pointer}
 .g tr.band th{top:0;height:26px;font-size:var(--fx);font-weight:600;color:var(--ink)}
-.g tr.hd th{top:26px;height:44px;vertical-align:middle;line-height:16px}
-.g tr.hd th .n{display:block;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis}
-.g tr.hd th .m{display:flex;align-items:center;gap:4px;font-size:var(--fx);color:var(--ink3);font-weight:400}
+.g tr.hd th{top:26px;height:26px;vertical-align:middle;line-height:16px;white-space:nowrap}
+.g tr.hd th .n{display:inline;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis}
+.g tr.hd th .m{display:inline-flex;vertical-align:middle;margin-inline-start:4px;align-items:center;gap:4px;font-size:var(--fx);color:var(--ink3);font-weight:400}
 .g tr.hd th .m svg{width:12px;height:12px;stroke:var(--acc);stroke-width:2}
 .g th.inact .n,.g th.inact .m{opacity:.45}
 .g th.ses,.g td.ses{padding:0 6px;text-align:center}.g th.ses .m{justify-content:center}
@@ -193,7 +196,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #login .gbtn svg{width:20px;height:20px}
 #login .err{color:var(--bad);font-size:var(--fs);font-weight:600;min-height:18px}
 #login .lnk{background:none;border:0;color:var(--ink2);font-size:var(--fs);font-weight:600;text-decoration:underline}
-@media (max-width:900px){.qf{width:140px}}
 /* ---- 2.1: Navigator picker row [▾][+], offline status, guidance bubbles, sort mark ---- */
 .pk{display:flex;gap:var(--g);align-items:center}
 .pk>.s-sel{flex:1}
@@ -245,7 +247,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #selbar .s-field input{color:inherit}
 #selbar .s-btn{color:inherit}
 .s-pop{max-height:70vh;overflow:auto}
-@media (max-width:900px){.qf{width:140px}}
 .s-pop.fit>button>.l{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .st2{display:flex;align-items:center;gap:4px;font-size:var(--fs);font-weight:600;color:var(--ink2)}
 .st2>.n{flex:1}
@@ -269,8 +270,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <button class="s-btn w" id="bNav" data-tk="tNav"><span id="cTitle"></span></button>
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
-        <span class="sp"></span>
-        <label class="s-field qf" id="qf" hidden><span class="k" data-ic="search"></span><input type="search" id="q" autocomplete="off" data-ph="search"></label>
+        
         <span class="netc" id="netc" hidden></span>
         <button class="s-btn" id="bCols" data-ic="eye" data-tk="tCols"></button>
         <span class="s-vsep"></span>
@@ -314,7 +314,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.2';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.6.3';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -616,7 +616,7 @@ function render(){
   const bplus=k=>canAdd?`<button class="bico" data-act="addC" data-cat="${k.id}" data-tk="${sh==='p'?'tAddW':'tAddC'}">${ST.ic('plus')}</button>`:'';  // + at the end of the header row: a new column (or session)
   const cg=`<colgroup><col style="width:44px">${VC.map(v=>`<col style="width:${v.w}px">`).join('')}${addc?'<col style="width:44px">':''}</colgroup>`;
   const nfx=VC.filter(v=>v.k==='sid'||v.k==='name'||v.k==='sec').length;
-  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${t('student')}<button class="bico" data-act="find" data-tk="search">${ST.ic('search')}</button></th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
+  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${FIND||UI.q?`<span class="bq">${ST.ic('search')}<input type="search" id="q" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(UI.q||'')}"></span>`:`${t('student')}<button class="bico" data-act="find" data-tk="search">${ST.ic('search')}</button>`}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
   if(sh==='r')band+=`<th colspan="4" data-band="o">${t('origL')}</th><th colspan="3" data-band="f" style="background-color:var(--k0)">${t('final')}${c.curve.on?' · '+t('curved'):''}</th><th data-band="x"></th>`;
   else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}${bplus(pc)}</th>`}
   else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}${bplus(k)}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
@@ -718,7 +718,7 @@ function selBar(){const b=$('#selbar'),c=C(),on=!!c&&SH()!=='a'&&FOC==='cell'&&!
 function go(r,c,extend){FOC='cell';sel.r=r;sel.c=c;if(!extend){sel.ar=r;sel.ac=c}clampSel();paintSel();reveal();kpShow()}
 function reveal(){
   const g=$('#g'),gw=$('#gw');if(!g)return;const td=g.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;
-  const W=gw.getBoundingClientRect(),b=td.getBoundingClientRect(),top=W.top+72,bottom=W.bottom-36,sw=STW;
+  const W=gw.getBoundingClientRect(),b=td.getBoundingClientRect(),top=W.top+54,bottom=W.bottom-36,sw=STW;
   if(b.top<top)gw.scrollTop-=top-b.top;else if(b.bottom>bottom)gw.scrollTop+=b.bottom-bottom;
   if(sel.c>=2){const lo=W.left+(rtl()?0:sw),hi=W.right-(rtl()?sw:0);if(b.left<lo)gw.scrollLeft-=lo-b.left;else if(b.right>hi)gw.scrollLeft+=b.right-hi}
 }
@@ -848,7 +848,7 @@ gw.addEventListener('pointerdown',e=>{
   if(td){const r=+td.dataset.r,c=+td.dataset.c;wasAct=r===sel.r&&c===sel.c&&sel.ar===r&&sel.ac===c;go(r,c,e.shiftKey);if(e.pointerType==='mouse'){drag=true;gw.setPointerCapture(e.pointerId)}focusKb()}
   else if(rh&&!PICK){const r=+rh.dataset.rh;if(!e.shiftKey)sel.ar=r;sel.r=r;sel.ac=0;sel.c=VC.length-1;FOC='row';paintSel();focusKb()}
 });
-gw.addEventListener('mousedown',e=>{if(e.target.closest('td,th'))e.preventDefault()});
+gw.addEventListener('mousedown',e=>{if(e.target.closest('td,th')&&e.target.id!=='q')e.preventDefault()});
 gw.addEventListener('pointermove',e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('td[data-r]');if(el){sel.r=+el.dataset.r;sel.c=+el.dataset.c;paintSel()}});
 gw.addEventListener('pointerup',()=>{drag=false});
 gw.addEventListener('click',e=>{
@@ -1777,10 +1777,12 @@ P.addEventListener('input',e=>{const x=e.target,c=C();if(!c)return;
   if(x.dataset.cv!=null){if(!isOwner(c)||c.lock.r)return;const v=normNum(x.value);if(v===''||isNaN(+v))return;c.curve[x.dataset.cv]=+v;save();if(SH()==='a')fillAnalysis(c)}
   if(x.dataset.pass!=null){if(role(c)==='viewer')return;const v=normNum(x.value),key=x.dataset.pass;if(key===''){if(v===''||isNaN(+v))return;c.pass.all=+v}else{if(v==='')delete c.pass.sec[key];else if(!isNaN(+v))c.pass.sec[key]=+v;else return}save();if(SH()==='a')fillAnalysis(c)}})}
 bindProps($('#propBody'),()=>renderProps());
-$('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
-function findOpen(){$('#qf').hidden=false;$('#q').focus()}
-$('#q').addEventListener('blur',()=>{if(!$('#q').value)$('#qf').hidden=true});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
+/* search lives in the «الطالب» band (user 2026-12-10): the field is drawn with the table, so it keeps focus and caret across renders */
+let FIND=false;
+function findOpen(){FIND=true;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+gw.addEventListener('input',e=>{if(e.target.id!=='q')return;const p=e.target.selectionStart;UI.q=e.target.value;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(p,p)}});
+gw.addEventListener('focusout',e=>{if(e.target.id==='q'&&!e.target.value){FIND=false;setTimeout(render,0)}});
+gw.addEventListener('keydown',e=>{if(e.target.id!=='q')return;if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
 document.addEventListener('keydown',e=>{
   if(!C()&&!ov)return;
   if(e.key==='Escape'){if(pop){closePop();focusKb();return}if(ov){closeDlg();return}}
@@ -2023,7 +2025,7 @@ if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
 UI.lang=ST.lang();UI.theme=ST.theme();
 if(UI.navOn)navOpen(true);$('#bNav').prepend(document.createRange().createContextualFragment(ST.ic('panel-left','flip')));
 
-$('#q').value=UI.q||'';$('#qf').hidden=!UI.q;
+
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
 
 focusKb();
