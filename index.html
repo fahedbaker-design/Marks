@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.13.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.14.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -275,7 +275,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
       </div>
       <div class="tbody">
         <aside class="pane" id="navPane" hidden>
-          <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title" data-l="tNav"></span><button class="s-btn" id="bNavX" data-ic="x" data-tk="close"></button></div>
+          <div class="s-top"><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button><span class="s-title" data-l="tNav"></span><button class="s-btn" id="bAdd"></button><button class="s-btn" id="bNavX" data-ic="x" data-tk="close"></button></div>
           <div class="pb wrapc" id="navBody"></div>
         </aside>
         <div class="s-wbody gwrap" id="gw"></div>
@@ -301,8 +301,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
   <div class="kpd"><small id="kpc"></small><span id="kpv"></span></div>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.13.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.13.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.14.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.14.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -310,7 +310,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.3.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.4.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -370,7 +370,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
- tNav:'Navigator',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
+ tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',instSetT:'Institution settings',termSetT:'Term settings',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -432,7 +432,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
- tNav:'التنقل',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
+ tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',instSetT:'إعدادات المؤسسة',termSetT:'إعدادات الفصل',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -1044,7 +1044,7 @@ function instData(){const I=LSget('marks-insts',[]),T=LSget('marks-terms',[]);
     if(!m.instId&&m.inst&&role(c)!=='viewer')m.instId=instOf(m.inst);else if(m.instId&&!I.some(y=>y.id===m.instId))I.push({id:m.instId,name:m.inst||''});
     if(!T.some(x=>x.id===m.id))T.push({id:m.id,name:m.name||'',instId:m.instId||''})});
   T.forEach(x=>{x.inst=(I.find(i=>i.id===x.instId)||{}).name||''});return{I,T}}
-function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})))}
+function instSave(I,T){LSset('marks-insts',I);LSset('marks-terms',T.map(x=>({id:x.id,name:x.name,instId:x.instId||''})));if(READY)busLater()}
 function termsAll(){return instData().T}
 function termsSave(L){const {I}=instData();L.forEach(x=>{if(!x.instId&&x.inst){let i=I.find(y=>y.name===x.inst);if(!i){i={id:uid(),name:x.inst};I.push(i)}x.instId=i.id}});instSave(I,L)}
 // renaming an institution or a term changes it on every course that carries it
@@ -1604,24 +1604,49 @@ function courseSet(id){if(id&&(!C()||C().id!==id))pickCourse(id);const c=C();if(
   ST.sheet({title:c.name,body:'<div class="wrapc" id="csBody"></div>',onOpen:d=>{csDraw();bindProps(d.querySelector('#csBody'),csDraw)}})}
 function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c);ST.icons(b);ST.apply(b)}
 // the start card: courses and sections
-function navState(){const c=C(),{I,T}=instData();
-  const ci=I.find(x=>x.id===UI.nInst)||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[0]||null;
-  const TT=ci?T.filter(x=>x.instId===ci.id):T.filter(x=>!x.instId),none=S.courses.filter(x=>!x.term||!x.term.id).length;
-  const ct=UI.nTerm==='none'?null:(TT.find(x=>x.id===UI.nTerm)||(c&&c.term&&TT.find(x=>x.id===c.term.id))||TT[TT.length-1]||null);
-  const list=!I.length&&!T.length?S.courses:ct?S.courses.filter(x=>x.term&&x.term.id===ct.id):S.courses.filter(x=>!x.term||!x.term.id);
-  return{I,T,ci,TT,ct,none,list}}
+/* 2.4 (core 1.14.0 rule 9, user decision 2026-12-10): the Navigator is one tree, institution › term › course.
+   A tap on an institution or a term folds it; its settings open from the button on its row. A tap on a course chooses it;
+   a tap on the chosen course opens its settings. The sections of the chosen course follow the tree. */
+function navTree(){const {I,T}=instData();
+  const crs=L=>[...L].sort((a,b)=>coll.compare(a.name,b.name)).map(x=>({id:'c:'+x.id,t:x.name,ic:'file',n:x.students.length,cid:x.id}));
+  const tn=x=>({id:'t:'+x.id,t:x.name,kind:'term',ref:x.id,kids:crs(S.courses.filter(c=>c.term&&c.term.id===x.id))});
+  const N=I.map(i=>({id:'i:'+i.id,t:i.name,kind:'inst',ref:i.id,kids:T.filter(x=>x.instId===i.id).map(tn)}));
+  const loose=T.filter(x=>!x.instId||!I.some(i=>i.id===x.instId));
+  if(loose.length)N.push({id:'i:',t:t('instNone'),kind:'inst',ref:'',kids:loose.map(tn)});
+  const none=S.courses.filter(c=>!c.term||!c.term.id||!T.some(x=>x.id===c.term.id));
+  if(none.length)N.push(I.length||T.length?{id:'t:',t:t('noTerm'),kind:'term',ref:'',ic:'folder',kids:crs(none)}:crs(none));
+  return N.flat()}
 function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
   const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
-  const {I,ci,TT,ct,none,list}=navState(),cur=c&&UI.sec&&UI.sec[c.id];UI.cOpen=UI.cOpen||{};
-  let h=`<div class="s-sec"><div class="pk"><button class="s-sel" id="nInst"${I.length?'':' disabled'}><span class="k">${esc(t('instL'))}</span><span class="v">${esc(ci?ci.name:'—')}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newInst" data-ic="plus" data-tk="addInst"></button></div>
-    <div class="pk"><button class="s-sel" id="nTerm"${TT.length||none?'':' disabled'}><span class="k">${esc(t('termL'))}</span><span class="v">${esc(ct?ct.name:(TT.length||none?t('noTerm'):'—'))}</span>${ST.ic('chevron-down')}</button><button class="s-btn f" data-na="newTerm" data-ic="plus" data-tk="addTerm"></button></div></div>`;
-  const L=[...list].sort((a,b)=>coll.compare(a.name,b.name));
-  h+=SEC(t('courses'),`<button class="s-btn" data-na="new" data-ic="plus" data-tk="newCourse"></button>`,`<div class="crs">${L.map(x=>{const on=c&&x.id===c.id,op=UI.cOpen[x.id]??on,secs=[...new Set(x.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),cs=UI.sec&&UI.sec[x.id];
-      return `<div class="s-li${on?' on':''}"><button class="s-btn" data-cfold="${x.id}" data-ic="${op?'chevron-up':'chevron-down'}" data-tk="${op?'collapse':'expand'}"${secs.length>1?'':' style="visibility:hidden"'}></button><span class="l" dir="auto" data-course="${x.id}">${esc(x.name)}</span><span class="n">${x.students.length}</span><button class="s-btn" data-cset="${x.id}" data-ic="sliders-horizontal" data-tk="tCourseSet"></button></div>`+
-        (op&&secs.length>1?[['',t('all'),x.students.length],...secs.map(s=>[s,s,x.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const sel2=on&&(cs||'')===v;return `<button class="s-li sub${sel2?' on':''}" data-fsec="${esc(v)}" data-fc="${x.id}">${ST.ic(v?(sel2?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join(''):'')}).join('')||`<div class="s-hint">${esc(t('noCourses'))}</div>`}</div>`,'n-course');
-  nb.innerHTML=h;ST.icons(nb);ST.apply(nb);
+  const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id],secs=c?[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare):[];
+  let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
+  if(secs.length>1)h+=SEC(t('secsT'),'',`<div class="crs">${[['',t('all'),c.students.length],...secs.map(s=>[s,s,c.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const on=(cs||'')===v;return `<button class="s-li sub${on?' on':''}" data-fsec="${esc(v)}" data-fc="${c.id}">${ST.ic(v?(on?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join('')}</div>`,'n-secs');
+  nb.innerHTML=h;
+  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?'c:'+c.id:null,onSet:nodeSet,
+    onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;if(C()&&C().id===x.id)return courseSet(x.id);if(x.term&&x.term.id){UI.nTerm=x.term.id;saveUI()}pickCourse(x.id)}});
+  ST.icons(nb);ST.apply(nb);
 }
+// settings of an institution or a term (the button on its row): its name; delete when it is empty
+function nodeSet(nd){if(!nd.ref)return;const inst=nd.kind==='inst',{I,T}=instData(),x=(inst?I:T).find(y=>y.id===nd.ref);if(!x)return;
+  dlg(t(inst?'instSetT':'termSetT'),`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" value="${esc(x.name)}" autofocus></label>`,
+    `<button class="btn danger" id="del">${t('delW')}</button><span class="sp"></span><button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
+    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;closeDlg();(inst?renameInst:renameTerm)(x.id,v)};
+    d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});
+    d.querySelector('#del').onclick=()=>{const {I,T}=instData();
+      if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
+      closeDlg();confirmDlg(t(inst?'delInstQ':'delTermQ',x.name),t('delEmptyMsg'),t('delW'),()=>{
+        if(inst){instSave(I.filter(y=>y.id!==x.id),T);if(UI.nInst===x.id)UI.nInst=null}else{instSave(I,T.filter(y=>y.id!==x.id));if(UI.nTerm===x.id)UI.nTerm=null}saveUI();renderSide()})}})}
+// the one «إضافة» menu (core 1.14.0 rule 8): institution · term · course
+function addTerm(){const {I}=instData();if(!I.length){toast(t('addInstFirst'));return}
+  const c=C(),def=(UI.nInst&&I.find(x=>x.id===UI.nInst))||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[I.length-1];
+  dlg(t('addTerm'),`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" autofocus></label>`+
+    (I.length>1?`<label class="fld"><span class="lab">${t('instL')}</span><select id="anInst">${I.map(x=>`<option value="${esc(x.id)}"${x===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''),
+    `<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
+    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;const si=d.querySelector('#anInst'),iid=si?si.value:def.id;closeDlg();
+      const {I,T}=instData(),x={id:uid(),name:v,instId:iid};T.push(x);instSave(I,T);UI.nInst=iid;UI.nTerm=UI.term=x.id;saveUI();renderSide()};
+    d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
+const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;saveUI();renderSide()});
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
   const net=navigator.onLine,n=$('#netc');if(n){n.hidden=net;if(!net)n.innerHTML=ST.ic('cloud-off')+`<span>${esc(t('offlineS'))}</span>`}
@@ -1690,17 +1715,9 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
 $('#bNav').onclick=()=>navOpen($('#navPane').hidden);$('#bNavX').onclick=()=>navOpen(false);
-$('#navBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let n;
-  if(n=g('#nInst')){const {I,ci}=navState();return SEL(n,I.map(x=>({t:x.name,v:x.id})),ci&&ci.id,id=>{UI.nInst=id;UI.nTerm=null;saveUI();renderSide()})}
-  if(n=g('#nTerm')){const {TT,ct,none}=navState();return SEL(n,[...TT.map(x=>({t:x.name,v:x.id})),...(none?[{t:t('noTerm'),v:'none'}]:[])],ct?ct.id:'none',id=>{UI.nTerm=id;saveUI();renderSide()})}
-  if(n=g('[data-cfold]')){const id=n.dataset.cfold,c=C();UI.cOpen=UI.cOpen||{};UI.cOpen[id]=!(UI.cOpen[id]??(c&&c.id===id));saveUI();renderSide();return}
-  if(n=g('[data-cset]'))return courseSet(n.dataset.cset);
-  if(n=g('[data-fsec]')){const id=n.dataset.fc;if(!C()||C().id!==id)pickCourse(id);UI.sec=UI.sec||{};UI.sec[id]=n.dataset.fsec||'';saveUI();render();focusKb();return}
-  if(n=g('[data-course]')){if(!C()||C().id!==n.dataset.course)pickCourse(n.dataset.course);return}
-  if(!(n=g('[data-na]')))return;const a=n.dataset.na;
-  if(a==='new')return dlgCourse();
-  if(a==='newInst')return askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v};I.push(x);instSave(I,T);UI.nInst=x.id;UI.nTerm=null;saveUI();renderSide()});
-  if(a==='newTerm'){const {ci}=navState();if(!ci){toast(t('addInstFirst'));return}return askName(t('addTerm'),'',v=>{const {I,T}=instData(),x={id:uid(),name:v,instId:ci.id};T.push(x);instSave(I,T);UI.nTerm=x.id;UI.term=x.id;saveUI();renderSide()})}});
+$('#navBody').addEventListener('click',e=>{const n=e.target.closest('[data-fsec]');if(!n)return;
+  const id=n.dataset.fc;if(!C()||C().id!==id)pickCourse(id);UI.sec=UI.sec||{};UI.sec[id]=n.dataset.fsec||'';saveUI();render();focusKb()});
+ST.addMenu($('#bAdd'),()=>[{ic:'university',t:t('wInst'),act:addInst},{ic:'folder',t:t('wTerm'),act:addTerm},{ic:'file',t:t('wCourse'),act:()=>dlgCourse()}]);
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
@@ -1714,23 +1731,13 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   // a backup comes back as new courses owned by you (new ids), so it never overwrites anyone's live course
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();const g=ST.gh();
-  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('instsT'))}</span>${INF(t('instsH'))}</div>
-    <div class="wrapc" id="aInsts" style="gap:var(--g)"></div>
-    <div class="st2"><span class="n">${esc(t('account'))}</span></div>
+  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
     <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
     <div class="st2"><span class="n">${esc(t('ghKey'))}</span>${INF(t('ghKeyH'))}</div>
     <div class="s-row"><label class="s-field s-fill"><input id="aKey" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" value="${esc(g.token||'')}"></label><button class="s-btn w f" id="aKeyOk">${esc(t('save'))}</button></div>
     <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
     <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
   onOpen:d=>{
-    const tl=()=>{const {I,T}=instData(),b=d.querySelector('#aInsts'),G=[...I];if(T.some(x=>!x.instId))G.push({id:'',name:''});
-      const row=(k,id,v,cls,n,del)=>`<div class="irow${cls}"><label class="s-field s-fill"><span class="k">${esc(k)}</span><input ${id} dir="auto" autocomplete="off" value="${esc(v)}"${id?'':' disabled'}></label>${n!=null?`<span class="n">${n}</span>`:''}${del}</div>`;
-      b.innerHTML=G.map(i=>row(t('instL'),i.id?`data-iname="${esc(i.id)}"`:'',i.id?i.name:t('instNone'),'',null,i.id?`<button class="s-btn" data-idel="${esc(i.id)}" data-ic="trash-2" data-tk="nDel"></button>`:'')+
-        T.filter(x=>(x.instId||'')===i.id).map(x=>row(t('termL'),`data-tname="${esc(x.id)}"`,x.name,' sub',S.courses.filter(c=>c.term&&c.term.id===x.id).length,`<button class="s-btn" data-tdel="${esc(x.id)}" data-ic="trash-2" data-tk="nDel"></button>`)).join('')).join('')||`<div class="s-hint">${esc(t('noInst'))}</div>`;ST.icons(b);ST.apply(b)};tl();
-    d.querySelector('#aInsts').addEventListener('change',e=>{const x=e.target;if(x.dataset.iname)renameInst(x.dataset.iname,x.value);else if(x.dataset.tname)renameTerm(x.dataset.tname,x.value)});
-    d.querySelector('#aInsts').addEventListener('click',e=>{const a=e.target.closest('[data-idel]'),b=e.target.closest('[data-tdel]');const {I,T}=instData();
-      if(a){const id=a.dataset.idel;if(T.some(x=>x.instId===id)){toast(t('instUsed'));return}instSave(I.filter(x=>x.id!==id),T);if(UI.nInst===id)UI.nInst=null;tl();renderSide();return}
-      if(b){const id=b.dataset.tdel;if(S.courses.some(c=>c.term&&c.term.id===id)){toast(t('termUsed'));return}instSave(I,T.filter(x=>x.id!==id));if(UI.nTerm===id)UI.nTerm=null;tl();renderSide()}});
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     d.querySelector('#aKeyOk').onclick=()=>{const v=d.querySelector('#aKey').value.trim();ST.setGh(v);toast(t(v?'ghSaved':'ghCleared'));if(v){ST.sendNotes(true);busLater();busCheck();orgLater()}};
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
@@ -1771,9 +1778,10 @@ function busLater(){clearTimeout(busT);busT=setTimeout(busIndex,4000)}
 async function ghPutRetry(path,make,msg){for(let i=0;i<3;i++){const f=await ST.ghFile(path);const txt=make(f.text);if(txt==null)return false;
   try{await ST.ghPut(path,txt,f.sha,msg);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
 async function busIndex(){if(!ghOn())return;
-  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
-  const key=JSON.stringify(courses);if(key===busIdx)return;
-  try{await ghPutRetry('marks-index.json',txt=>{try{if(txt&&JSON.stringify(JSON.parse(txt).courses)===key)return null}catch(e){}return JSON.stringify({at:new Date().toISOString(),courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
+  const {I,T}=instData(),insts=I.map(x=>({id:x.id,name:x.name})),terms=T.map(x=>({id:x.id,name:x.name,inst:x.instId||''}));
+  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
+  const key=JSON.stringify({insts,terms,courses});if(key===busIdx)return;
+  try{await ghPutRetry('marks-index.json',txt=>{try{if(txt){const o=JSON.parse(txt);if(JSON.stringify({insts:o.insts,terms:o.terms,courses:o.courses})===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),insts,terms,courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
 // a batch that was applied while offline is marked done when the connection is back
 const busQ=()=>{try{return JSON.parse(localStorage.getItem('marks-bus-done')||'[]')}catch(e){return[]}},busQset=q=>{try{localStorage.setItem('marks-bus-done',JSON.stringify(q))}catch(e){}};
 async function busMarkDone(){const q=busQ();if(!q.length||!ghOn())return;
