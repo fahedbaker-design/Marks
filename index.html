@@ -35,7 +35,7 @@ svg.i{width:var(--ic);height:var(--ic)}
 
 /* ---- the grade table ---- */
 .gwrap{-webkit-overflow-scrolling:touch;background:var(--card)}
-table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;min-width:100%;font-variant-numeric:tabular-nums;margin-bottom:24px}
+table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-variant-numeric:tabular-nums;margin-bottom:24px}
 .g th,.g td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-color:var(--cell)}
 .g thead th{position:sticky;z-index:3;background-color:var(--head);text-align:start;cursor:pointer}
 .g tr.band th{top:0;height:26px;font-size:var(--fx);font-weight:600;color:var(--ink)}
@@ -211,7 +211,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .tbody>#gw{flex:1;min-width:0}
 .pane{width:var(--cw);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--card)}
 .pane[hidden]{display:none}
-#navPane{border-inline-end:1px solid var(--line)}
+#navPane{border-inline-end:1px solid var(--line);width:calc(var(--cw) + 40px)}
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
@@ -261,7 +261,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
     <div class="s-wcard" id="tcard">
       <div class="s-top">
         <button class="s-btn w" id="bNav" data-tk="tNav"><span id="cTitle"></span></button>
-        <button class="s-btn" id="bAdd"></button>
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
         <span class="sp"></span>
@@ -272,7 +271,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
         <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
         <button class="s-btn" id="bLock"></button>
-        <button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
+        <button class="s-btn" id="bAdd"></button><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
       </div>
       <div class="tbody">
         <aside class="pane" id="navPane" hidden>
@@ -1621,7 +1620,7 @@ function renderSide(){
   const c=C();$('#cTitle').textContent=c?c.name:t('courses');
   const nb=$('#navBody');if(!nb||$('#navPane').hidden)return;
   const N=navTree(),cs=c&&UI.sec&&UI.sec[c.id];
-  let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
+  let h=`<div class="s-sec"><div id="navTree"></div></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
   nb.innerHTML=h;
   ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?(cs&&secsOf(c).includes(cs)?'s:'+c.id+':'+cs:'c:'+c.id):null,onRename:nodeRename,menu:nodeMenu,onMove:nodeMove,canDrop:nodeCanDrop,
     onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;UI.sec=UI.sec||{};const was=UI.sec[x.id]||'',now=nd.sec||'';
