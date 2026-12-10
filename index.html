@@ -105,12 +105,11 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
    a small keyboard button stands beside the chosen mark cell, outside it; a tap opens the pad as a bubble next to the cell ---- */
 td.kpt{color:var(--on)}
 /* the button is Studio.anchorBtn and the bubble is placed with Studio.beside (core 1.14.0) */
-.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:236px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
-.kph{height:32px;display:flex;align-items:center;padding:0 4px;font-size:var(--fs);font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
-.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;direction:ltr}
-.kpg button{height:42px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:176px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
+.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;direction:ltr}
+.kpg button{height:36px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .kpg button:active{background:var(--btnh)}.kpg button.q{font-size:var(--fs);font-weight:600}
-.kpg button.w2{grid-column:span 2}.kpg button.go{background:var(--on);color:var(--onink)}
+.kpg button.go{background:var(--on);color:var(--onink)}
 .kpg svg.i{width:18px;height:18px}
 
 /* ---- dialogs (same look as Studio sheets) ---- */
@@ -297,7 +296,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <input type="file" id="stuFile" accept=".xlsx,.csv,.txt,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 <input id="ed" hidden autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <div class="kp ul" id="kp" hidden>
-  <div class="kph" id="kph"><span class="sp"></span><button class="s-btn" id="kpX" data-ic="x" data-tk="close"></button></div>
   <div class="kpg" id="kpg"></div>
 </div>
 <script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.14.0"></script>
@@ -1441,9 +1439,9 @@ async function saveFile(name,blob){
 /* ---------- number pad (pencil) ---------- */
 const kp=$('#kp');let kbuf='';
 const kpOn=()=>!kp.hidden;
-// 2.4 (user 2026-12-10): digits only, no quick values; one ⌫ removes the last digit, or clears the mark when nothing is typed
+// 2.4 (user 2026-12-10): a small pad, digits only, no title row (× is one of the keys), no quick values; one ⌫ removes the last digit, or clears the mark when nothing is typed
 function kpBuild(){const nx=rtl()?'left':'right';
-  $('#kpg').innerHTML=['7','8','9','bk','4','5','6','up','1','2','3','nx','0','.','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='0'?`<button class="w2" data-k="0">0</button>`:`<button data-k="${k}">${k}</button>`).join('');
+  $('#kpg').innerHTML=['7','8','9','bk','4','5','6','up','1','2','3','nx','0','.','x','go'].map(k=>k==='bk'?`<button data-k="bk">${ic('erase')}</button>`:k==='up'?`<button data-k="up">${ic('up')}</button>`:k==='nx'?`<button data-k="nx">${ic(nx)}</button>`:k==='go'?`<button class="go" data-k="go">${ic('down')}</button>`:k==='x'?`<button data-k="x">${ST.ic('x')}</button>`:`<button data-k="${k}">${k}</button>`).join('');
 }
 // 2.4 (user 2026-12-10): no title, no display row and no student name on the pad: the digits being typed show in the chosen cell itself
 function kpEcho(){const td=$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;if(kbuf===''){td.classList.remove('kpt');refreshRow(sel.r);paintSel();return}td.textContent=kbuf;td.classList.add('kpt')}
@@ -1456,9 +1454,9 @@ function kpCell(){const c=C(),v=VC[sel.c],g=$('#g');if(!c||!g||SH()==='a'||FOC!=
 const KB=ST.anchorBtn({ic:'keyboard',tk:'tKp',onClick:()=>{if(!kpOn())kpToggle()}});
 function kpBtnPlace(){KB.at(kpOn()?null:kpCell(),$('#gw'))}
 function kpNear(){const td=kpCell()||$('#g')?.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(td)ST.beside(kp,td)}
-$('#kpX').onclick=()=>{if(kpOn())kpToggle()};
+
 addEventListener('resize',()=>kpBtnPlace());
-kp.addEventListener('pointerdown',e=>{if(!e.target.closest('.kph'))e.preventDefault()});
+kp.addEventListener('pointerdown',e=>e.preventDefault());
 $('#kpg').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=ROWS[sel.r],v=VC[sel.c];if(!s||!v)return;
   const T=bulkTargets();
@@ -1466,15 +1464,13 @@ $('#kpg').addEventListener('click',e=>{
   const put=x=>{if(v.k!=='c'&&v.k!=='totF'){toast(t('pickMark'));return false}if(!guard())return false;if(!applyOne(s,v,x))return false;if(SH()==='r')redrawCells();else{refreshRow(sel.r);refreshFoot();renderProg()}return true};
   const k=b.dataset.k;
   if(k==='go'){if(kbuf===''||put(kbuf))go(sel.r+1,sel.c);return}
+  if(k==='x'){kpToggle();return}
   if(k==='up'){go(sel.r-1,sel.c);return}if(k==='nx'){go(sel.r,sel.c+1);return}
   if(k==='bk'&&kbuf===''){put('');kpShow();return}
   if(k==='bk')kbuf=kbuf.slice(0,-1);else if(k==='.'){if(!kbuf.includes('.'))kbuf+=(kbuf?'':'0')+'.'}else kbuf+=k;
   kpEcho();
 });
-{let d=null;$('#kph').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const b=kp.getBoundingClientRect();d={x:e.clientX-b.left,y:e.clientY-b.top};e.target.setPointerCapture(e.pointerId)});
-const kpAt=(x,y)=>{x=Math.max(0,Math.min(innerWidth-kp.offsetWidth,x));y=Math.max(0,Math.min(innerHeight-kp.offsetHeight,y));Object.assign(kp.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'});return[x,y]};
-$('#kph').addEventListener('pointermove',e=>{if(!d)return;d.p=kpAt(e.clientX-d.x,e.clientY-d.y)});
-$('#kph').addEventListener('pointerup',()=>{d=null});}
+
 
 /* ---------- toast ---------- */
 function toast(m){ST.toast(m)}
