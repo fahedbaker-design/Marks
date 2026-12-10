@@ -17,6 +17,7 @@ button,th,td,.ul{-webkit-touch-callout:none;-webkit-user-select:none;user-select
 .warnt{color:var(--bad)}
 .sp{flex:1}
 .wrapc{display:flex;flex-direction:column}
+.cs2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.cs2.n{grid-template-columns:2fr 1fr}.cs2>*{min-width:0}
 /* course settings window: sections run edge to edge like core's .s-sheet>.b>.s-sec (no double margin), no line under the title (user 2026-12-10) */
 .s-sheet>.b>.wrapc{margin:calc(-1 * var(--p)) calc(-1 * var(--p)) 0}
 .s-sheet>.b>.wrapc>.s-sec:first-child{border-top:0}
@@ -384,7 +385,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
  tNav:'Navigator',openT:'Open to assistants',openNote:'An assistant can see this course (its students and columns) and send marks for it from Grade, through the private repository marks-bus. You still review every batch before it is applied. Closed or locked courses refuse their marks.',busRej:(f,x,r)=>`${f} sent «${x}» for a course that is ${r==='locked'?'locked':'not open to assistants'}: refused`,wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Total',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
- termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
+ termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks receives marks from Grade and Check, opens courses to assistants (marks-bus), and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
  dueT:'Organize',due:'Due date',dueH:'With a due date this exercise goes to Organize as a task with its stages: prepare, create on Moodle, explanation on YouTube, receive, grade, post marks. When every student has a mark in this column, the grading stage is ticked there.',orgSent:'In Organize',orgWait:'Waiting to send to Organize',orgNoKey:'Add the GitHub key in Settings to send it to Organize',orgGraded:'In Organize · graded',orgOwner:'Only the course owner sends exercises to Organize',orgNote:n=>`Marks: ${n} change(s) to exercises`,
  busNew:(f,e,n)=>`New marks from ${f}: ${e} (${n})`,busOpen:'Review',busLater:'Later',busT:f=>`Marks from ${f}`,busFile:(f,c,e,n,g)=>`From ${f}: ${c} · ${e} — ${n} students, ${g} with a mark.`,impDiff:n=>`${n} differ from the marks in this column`,
@@ -551,6 +552,7 @@ function finalRes(c,s){
   else{const a=kindW(c,'cw'),b=kindW(c,'fin');cw=a+b?y*a/(a+b):0;if(rd)cw=Math.round(cw);fin=y-cw}
   return{cw,fin,tot:y,src,orig:p};
 }
+const passOn=c=>!!c.pass&&c.pass.on!==false;  // 2.7 (user 2026-12-10): pass marks have an on/off switch
 const passOf=(c,s)=>{const v=c.pass.sec[s.sec];return v!=null&&v!==''?+v:+c.pass.all};
 const wsum=c=>c.cats.filter(k=>!k.bonus).reduce((a,k)=>a+(+k.weight||0),0);
 const catName=k=>{if(!k.part)return k.name;const c=C(),f=c&&c.cats.find(x=>x.part);return(!k.name||k===f&&/^(participation|المشاركة)$/i.test(k.name.trim()))?t('part'):k.name};
@@ -579,7 +581,7 @@ function vcFor(c,sh){
 function val(c,s,v){switch(v.k){case'sid':return s.sid;case'name':return s.name;case'sec':return s.sec;case'c':return mark(c,s,v.col.id);case'raw':{const r=catRaw(c,s,v.cat);return r.any?r.raw:null}case'sub':return catSub(c,s,v.cat);case'tot':return total(c,s);
   case'f100':return s.f100?1:null;case'cw0':return parts(c,s).cw;case'fin0':return parts(c,s).fin;case'tot0':return graded(c,s)?total(c,s):null;
   case'cwF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).cw:null;case'finF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).fin:null;case'totF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).tot:null;
-  case'res':{if(!graded(c,s)&&c.ov[s.id]==null)return null;return finalRes(c,s).tot>=passOf(c,s)?t('passW'):t('failW')}}}
+  case'res':{if(!passOn(c)||!graded(c,s)&&c.ov[s.id]==null)return null;return finalRes(c,s).tot>=passOf(c,s)?t('passW'):t('failW')}}}
 function isNum(x){return typeof x==='number'||(typeof x==='string'&&x.trim()!==''&&!isNaN(+normNum(x)))}
 function cmp(a,b){if(isNum(a)&&isNum(b))return +normNum(a)-+normNum(b);return coll.compare(String(a),String(b))}
 function rowsFor(c,sh,V){
@@ -1035,6 +1037,7 @@ function dlgCats(){
     d.querySelector('#ok').onclick=()=>{snap();c.cats=catsOut(W);save();closeDlg();render()}});
 }
 /* terms: an institution and a term, kept on this device and on every course that uses them (only to organise the courses) */
+let CSINST=null;  // the institution picked in course settings before its term
 const termLabel=x=>x&&x.name?x.name+(x.inst?' · '+x.inst:''):'';
 /* institutions and terms (2.3): two lists on this device; every course carries its term {id,name,inst,instId} */
 const LSget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1156,7 +1159,7 @@ function drawHist(c,D){
   const curve=(st,col)=>{if(!st||!(st.sd>0))return'';let d='';for(let x=0;x<=100;x+=1)d+=(x?'L':'M')+X(x).toFixed(1)+','+Y(st.n*10*pdf(x,st.mean,st.sd)).toFixed(1);return `<path d="${d}" fill="none" style="stroke:${col}" stroke-width="2" stroke-linejoin="round"/>`};
   g+=curve(D.s0,'var(--s1)')+curve(D.s1,'var(--s2)');
   const sec=UI.sec&&UI.sec[c.id],pm=sec&&c.pass.sec[sec]!=null?+c.pass.sec[sec]:+c.pass.all;
-  g+=`<line x1="${X(pm)}" x2="${X(pm)}" y1="${P.t-6}" y2="${P.t+ih}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(pm)+(pm>85?-4:4)}" y="${P.t-8}" text-anchor="${pm>85?'end':'start'}" style="fill:var(--ink);font-weight:600">${t('lgPass')} ${fmt(pm)}</text>`;
+  if(passOn(c))g+=`<line x1="${X(pm)}" x2="${X(pm)}" y1="${P.t-6}" y2="${P.t+ih}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(pm)+(pm>85?-4:4)}" y="${P.t-8}" text-anchor="${pm>85?'end':'start'}" style="fill:var(--ink);font-weight:600">${t('lgPass')} ${fmt(pm)}</text>`;
   g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih}" y2="${P.t+ih}" stroke="var(--mute)" stroke-width="1"/>`;
   for(let i=0;i<10;i++)g+=`<rect data-b="${i}" x="${X(i*10)}" y="${P.t}" width="${gwid}" height="${ih}" fill="transparent"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
@@ -1584,7 +1587,7 @@ function rowProps(c){
   const ed=!viewer&&!isLocked(),f=graded(c,s)||c.ov[s.id]!=null?finalRes(c,s):null;
   let b=ed?`<div class="s-grid">${FLD(t('uid'),'data-pf="sid" inputmode="numeric"',s.sid,'','c2')}<span></span>${FLD(t('name'),'data-pf="sname" dir="auto"',s.name,'','c3')}${FLD(t('sec'),'data-pf="ssec" dir="auto"',s.sec,'','c2')}<span></span></div>`:VAL(t('uid'),esc(s.sid))+VAL(t('sec'),esc(s.sec||'—'));
   b+=`<div class="s-st" style="margin:0"><span class="n">${esc(t('f100'))}</span></div>`+SEG('f100',[['1',t('yes')],['0',t('no')]],s.f100?'1':'0');
-  b+=VAL(t('cwS'),f?fmt(f.cw):'—')+VAL(t('finS'),f?fmt(f.fin):'—')+VAL(t('total'),f?fmt(f.tot):'—',f?(f.tot>=passOf(c,s)?'ok':'no'):'');
+  b+=VAL(t('cwS'),f?fmt(f.cw):'—')+VAL(t('finS'),f?fmt(f.fin):'—')+VAL(t('total'),f?fmt(f.tot):'—',f&&passOn(c)?(f.tot>=passOf(c,s)?'ok':'no'):'');
   if(!viewer)b+=`<div class="s-list">${LI('list-checks',t('pickMany'),'pick')}</div>`;
   return SEC(s.name||s.sid||t('student'),viewer?'':PB('trash-2','delOne','delRow','bad'),b,'',1);
 }
@@ -1595,7 +1598,7 @@ function courseProps(c){
   const gc=VC.length&&SH()==='g'?VC.filter(v=>v.k==='c'&&!v.cat.bonus):c.cols.filter(x=>!catOf(c,x.cat)?.part&&!catOf(c,x.cat)?.bonus).map(col=>({col}));let mk=0;const all=c.students.length*gc.length;
   c.students.forEach(s=>gc.forEach(v=>{if(mark(c,s,v.col.id)!=null)mk++}));
   let h=SEC(t('pCourse'),own?PB('trash-2','delCourseT','delCourse','bad'):'',
-    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+`<div class="s-list">${LI('upload',t('tExp'),'exp')}</div>`:`<div class="s-grid">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name,'','c3')}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'','','c3')}<button class="s-sel c3" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(termLabel(c.term)||t('noTerm'))}</span>${ST.ic('chevron-down')}</button></div><div class="s-list">${LI('users',t('tStuL'),'stu','',c.students.length)}${LI('download',t('tImp'),'impc')}${LI('upload',t('tExp'),'exp')}${LI('scale',t('tWts'),'cats')}</div>`)+
+    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+`<div class="s-list">${LI('upload',t('tExp'),'exp')}</div>`:`<div class="cs2 n">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name)}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'')}</div><div class="cs2">${(()=>{const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'',I=instData().I,inm=(I.find(x=>x.id===iid)||{}).name||'';return `<button class="s-sel" data-pa="inst"><span class="k">${esc(t('instL'))}</span><span class="v">${esc(inm||'—')}</span>${ST.ic('chevron-down')}</button><button class="s-sel" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(c.term&&c.term.instId===iid?c.term.name:t('noTerm'))}</span>${ST.ic('chevron-down')}</button>`})()}</div><div class="s-list">${LI('users',t('tStuL'),'stu','',c.students.length)}${LI('download',t('tImp'),'impc')}${LI('upload',t('tExp'),'exp')}${LI('scale',t('tWts'),'cats')}</div>`)+
     VAL(t('secsT'),secs.length)+VAL(t('pCols'),c.cols.length-nw)+VAL(t('pSess'),nw)+(all?VAL(t('pMarked'),`${mk} / ${all} · ${Math.round(mk/all*100)}%`):''),'m-course',1);
   // sharing with colleagues
   let sb='';
@@ -1609,7 +1612,7 @@ function courseProps(c){
   if(own)h+=OSEC(t('openT'),t('openNote'),'','m-bus',!!c.bus);
   // pass marks
   const pd0=dis||role(c)==='viewer'?' disabled':'';
-  h+=SEC(t('passT'),'',`<div class="s-grid">${FLD(t('passAll'),`data-pass="" inputmode="decimal"${pd0}`,c.pass.all,'','c2')}<span></span>${secs.map(x=>FLD(t('passSec',x),`data-pass="${esc(x)}" inputmode="decimal"${pd0}`,c.pass.sec[x]??'','','c2')+'<span></span>').join('')}</div>`,'m-pass');
+  h+=OSEC(t('passT'),'',`<div class="s-grid">${FLD(t('passAll'),`data-pass="" inputmode="decimal"${pd0}`,c.pass.all,'','c2')}<span></span>${secs.map(x=>FLD(t('passSec',x),`data-pass="${esc(x)}" inputmode="decimal"${pd0}`,c.pass.sec[x]??'','','c2')+'<span></span>').join('')}</div>`,'m-pass',passOn(c),role(c)==='viewer'||!!dis);
   // standard-deviation scaling
   const cd=dis?' disabled':'';
   h+=OSEC(t('curveT'),cs?t('curveNote',cs.n,fmt(cs.mean),fmt(cs.sd)):'',
@@ -1698,7 +1701,9 @@ function propAct(a,el){
   const c=C();if(!c)return;const v=VC[sel.c],s=ROWS[sel.r],sh=SH();
   const colOp=fn=>{if(!guard())return;snap();fn();save();redrawCells();renderProps()};
   switch(a){
-    case'term':{if(role(c)==='viewer')return;const T=termsAll();if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name,instId:x.instId||''};UI.term=UI.nTerm=x.id;if(x.instId)UI.nInst=x.instId;saveUI();save();renderProps();renderSide()})}
+    case'inst':{if(role(c)==='viewer')return;const I=instData().I;if(!I.length){toast(t('addTermFirst'));return}const cur=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'';
+      return SEL(el,I.map(x=>({t:x.name,v:x.id})),cur,id=>{CSINST={c:c.id,i:id};renderProps();if(typeof csDraw==='function')csDraw()})}
+    case'term':{if(role(c)==='viewer')return;const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'';const T=termsAll().filter(x=>!iid||x.instId===iid);if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:iid?x.name:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name,instId:x.instId||''};UI.term=UI.nTerm=x.id;if(x.instId)UI.nInst=x.instId;saveUI();save();renderProps();renderSide()})}
     case'delCourse':if(!isOwner(c))return;return confirmDlg(t('delCourseQ',c.name),t('delCourseCloud'),t('delCourse'),()=>{ST.closeSheet();S.courses=S.courses.filter(x=>x!==c);S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()});
     case'bulkGo':{const inp=document.querySelector('#propBody [data-pf=bulk]');if(!inp)return;const T=bulkTargets();if(T.length>1&&guard())bulkApply(T,inp.value,()=>{});return}
     case'bulkCol':{if(!guard())return;sel.ac=sel.c;sel.r=0;sel.ar=ROWS.length-1;FOC='cell';paintSel();return startEdit(null,false)}
@@ -1785,6 +1790,7 @@ P.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b){e.pre
 P.addEventListener('studio:secopt',e=>{const sec=e.target.closest('[data-sec]'),key=sec&&sec.dataset.sec,on=e.detail.on,c=C();if(!c)return;
   if(key==='m-bus')return propSeg('busOn',on?'1':'0');
   if(key==='m-sd')return propSeg('curveOn',on?'1':'0');
+  if(key==='m-pass'){if(role(c)==='viewer'){csDraw();renderProps();return}snap();c.pass.on=on;save();render();return}
   if(key==='m-share'){const mem=(c.memberEmails||[]).filter(x=>x!==c.ownerEmail);if(!on&&mem.length){toast(t('shareOffFirst'));ST.secOpt(sec,true);return}UI.shareOpen=UI.shareOpen||{};UI.shareOpen[c.id]=on;saveUI()}});
 P.addEventListener('change',e=>{const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
   const x=e.target;if(x.dataset.pf)propField(x);
