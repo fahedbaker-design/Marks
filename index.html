@@ -370,7 +370,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
- tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',instSetT:'Institution settings',termSetT:'Term settings',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
+ tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -432,7 +432,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
- tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',instSetT:'إعدادات المؤسسة',termSetT:'إعدادات الفصل',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
+ tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -1605,8 +1605,8 @@ function courseSet(id){if(id&&(!C()||C().id!==id))pickCourse(id);const c=C();if(
 function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c);ST.icons(b);ST.apply(b)}
 // the start card: courses and sections
 /* 2.4 (core 1.14.0 rule 9, user decision 2026-12-10): the Navigator is one tree, institution › term › course.
-   A tap on an institution or a term folds it; its settings open from the button on its row. A tap on a course chooses it;
-   a tap on the chosen course opens its settings. The sections of the chosen course follow the tree. */
+   A tap on an institution or a term folds it; press and hold any row for its menu «تسمية · حذف» (renamed in place; user 2026-12-10:
+   the name is the only setting of an institution or a term). A tap on a course chooses it; a tap on the chosen course opens its settings. The sections of the chosen course follow the tree. */
 function navTree(){const {I,T}=instData();
   const crs=L=>[...L].sort((a,b)=>coll.compare(a.name,b.name)).map(x=>({id:'c:'+x.id,t:x.name,ic:'file',n:x.students.length,cid:x.id}));
   const tn=x=>({id:'t:'+x.id,t:x.name,kind:'term',ref:x.id,kids:crs(S.courses.filter(c=>c.term&&c.term.id===x.id))});
@@ -1623,20 +1623,22 @@ function renderSide(){
   let h=`<div id="navTree"></div>`+(N.length?'':`<div class="s-hint">${esc(t('noCourses'))}</div>`);
   if(secs.length>1)h+=SEC(t('secsT'),'',`<div class="crs">${[['',t('all'),c.students.length],...secs.map(s=>[s,s,c.students.filter(y=>y.sec===s).length])].map(([v,l,n])=>{const on=(cs||'')===v;return `<button class="s-li sub${on?' on':''}" data-fsec="${esc(v)}" data-fc="${c.id}">${ST.ic(v?(on?'eye':'eye-off'):'users')}<span class="l" dir="auto">${esc(l)}</span><span class="n">${n}</span></button>`}).join('')}</div>`,'n-secs');
   nb.innerHTML=h;
-  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?'c:'+c.id:null,onSet:nodeSet,
+  ST.tree($('#navTree'),N,{key:'marks-nav',sel:c?'c:'+c.id:null,onRename:nodeRename,menu:nodeMenu,
     onPick:nd=>{const x=S.courses.find(y=>y.id===nd.cid);if(!x)return;if(C()&&C().id===x.id)return courseSet(x.id);if(x.term&&x.term.id){UI.nTerm=x.term.id;saveUI()}pickCourse(x.id)}});
   ST.icons(nb);ST.apply(nb);
 }
-// settings of an institution or a term (the button on its row): its name; delete when it is empty
-function nodeSet(nd){if(!nd.ref)return;const inst=nd.kind==='inst',{I,T}=instData(),x=(inst?I:T).find(y=>y.id===nd.ref);if(!x)return;
-  dlg(t(inst?'instSetT':'termSetT'),`<label class="fld"><span class="lab">${t('nameL')}</span><input type="text" id="anName" dir="auto" value="${esc(x.name)}" autofocus></label>`,
-    `<button class="btn danger" id="del">${t('delW')}</button><span class="sp"></span><button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
-    const ok=()=>{const v=d.querySelector('#anName').value.trim();if(!v)return;closeDlg();(inst?renameInst:renameTerm)(x.id,v)};
-    d.querySelector('#ok').onclick=ok;d.querySelector('#anName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});
-    d.querySelector('#del').onclick=()=>{const {I,T}=instData();
-      if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
-      closeDlg();confirmDlg(t(inst?'delInstQ':'delTermQ',x.name),t('delEmptyMsg'),t('delW'),()=>{
-        if(inst){instSave(I.filter(y=>y.id!==x.id),T);if(UI.nInst===x.id)UI.nInst=null}else{instSave(I,T.filter(y=>y.id!==x.id));if(UI.nTerm===x.id)UI.nTerm=null}saveUI();renderSide()})}})}
+// the press-and-hold menu of a row: «تسمية» (in place) and «حذف» (an institution or a term only when empty; a course by its owner)
+function nodeRename(nd,v){v=String(v||'').trim();if(!v)return;
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||role(x)==='viewer'||x.name===v){renderSide();return}if(C()===x)snap();x.name=v;save();render();return}
+  if(nd.ref)(nd.kind==='inst'?renameInst:renameTerm)(nd.ref,v)}
+function nodeMenu(nd){
+  if(nd.cid){const x=S.courses.find(y=>y.id===nd.cid);if(!x||!isOwner(x))return[];
+    return[{t:t('delW'),act:()=>confirmDlg(t('delCourseQ',x.name),t('delCourseCloud'),t('delCourse'),()=>{S.courses=S.courses.filter(y=>y!==x);if(S.cur===x.id)S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()})}]}
+  if(!nd.ref)return[];const inst=nd.kind==='inst';
+  return[{t:t('delW'),act:()=>{const {I,T}=instData(),x=(inst?I:T).find(y=>y.id===nd.ref);if(!x)return;
+    if(inst?T.some(y=>y.instId===x.id):S.courses.some(c=>c.term&&c.term.id===x.id)){toast(t(inst?'instUsed':'termUsed'));return}
+    confirmDlg(t(inst?'delInstQ':'delTermQ',x.name),t('delEmptyMsg'),t('delW'),()=>{const {I,T}=instData();
+      if(inst){instSave(I.filter(y=>y.id!==x.id),T);if(UI.nInst===x.id)UI.nInst=null}else{instSave(I,T.filter(y=>y.id!==x.id));if(UI.nTerm===x.id)UI.nTerm=null}saveUI();renderSide()})}}]}
 // the one «إضافة» menu (core 1.14.0 rule 8): institution · term · course
 function addTerm(){const {I}=instData();if(!I.length){toast(t('addInstFirst'));return}
   const c=C(),def=(UI.nInst&&I.find(x=>x.id===UI.nInst))||(c&&c.term&&I.find(x=>x.id===c.term.instId))||I[I.length-1];
