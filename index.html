@@ -217,7 +217,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
-#bNav{max-width:240px;flex:none}
+#bNav{max-width:240px;flex:none;background:none}
+#bNav svg.i,#tabs>button svg.i{stroke-width:var(--sw)}  /* user 2026-12-10: same weight as the other icons */
 #bNav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
 .s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
 .pk+.pk{margin-top:var(--g)}
@@ -310,7 +311,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.6.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -599,7 +600,7 @@ function render(){
   renderSide();
   
   const pc=partCat(c),nw=c.cols.filter(x=>x.cat===pc.id).length;
-  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${c.lock.g?ic('lock'):ic('table')}${t('grades')}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${c.lock[PKc(c,k)]?ic('lock'):ic('hand')}${esc(catName(k))} · ${c.cols.filter(x=>x.cat===k.id).length}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${c.lock.r?ic('lock'):ic('flag')}${t('results')}${c.curve.on?' · '+t('curved'):''}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
+  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${c.lock.g?ic('lock'):ic('table')}${t('grades')}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${c.lock[PKc(c,k)]?ic('lock'):ic('hand')}${esc(catName(k))}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${c.lock.r?ic('lock'):ic('flag')}${t('results')}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
   const lk=c.lock[LK()];{const bl=$('#bLock');bl.dataset.ic=lk?'lock':'lock-open';bl.dataset.tk=lk?'tUnlock':'tLock';bl.classList.toggle('lk',!!lk);ST.icons(bl.parentElement);ST.apply(bl.parentElement)}
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#tcard').classList.toggle('locked',!!lk);
@@ -614,7 +615,7 @@ function render(){
   let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${t('student')}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
   if(sh==='r')band+=`<th colspan="4" data-band="o">${t('origL')}</th><th colspan="3" data-band="f" style="background-color:var(--k0)">${t('final')}${c.curve.on?' · '+t('curved'):''}</th><th data-band="x"></th>`;
   else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}</th>`}
-  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(catName(k))}</th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
+  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
   const so=c.sort[SKs(sh)];
   let hd=`<th class="st" style="inset-inline-start:0;text-align:center" data-c="-1"><span class="m" style="justify-content:center">#</span></th>`;
   VC.forEach((v,i)=>{

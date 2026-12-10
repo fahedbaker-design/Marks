@@ -1,6 +1,6 @@
 // Marks service worker — caches the app shell, Studio Core and the Firebase SDK files, so the app opens without a connection.
 // Firestore and sign-in traffic is never touched (Firestore keeps its own offline copy).
-const V='marks-2.6.0';
+const V='marks-2.6.1';
 // versioned files (Firebase SDK 13.4.0, Studio Core ?v=…) live in their own cache, kept across Marks versions
 const LIB='marks-lib';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
