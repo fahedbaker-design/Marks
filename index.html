@@ -285,7 +285,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         </aside>
       </div>
     </div>
-    <section id="nocourse" hidden><span class="t24" data-l="noCourses"></span><span data-l="noCoursesMsg"></span><div class="row" style="align-items:center"><button class="btn dark" id="ncNew"><span data-l="newCourse"></span></button><button class="btn" id="ncSample"><span data-l="sampleCourse"></span></button></div></section>
+    <section id="nocourse" hidden><span class="t24" data-l="noCourses"></span><span data-l="noCoursesMsg"></span><div class="row" style="align-items:center"><button class="btn dark" id="ncNew"><span data-l="newCourse"></span></button></div></section>
   </div>
 
 
@@ -308,7 +308,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.5.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.5.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -357,7 +357,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  notCounted:'Not counted yet — no marks entered in this column',
  sesOne:'One session',sesMany:'Schedule',sesDate:'Date',sesNote:'Note (optional)',sesMax:'Each session out of',sesFrom:'From',sesTo:'To',sesDays:'Class days',sesCount:(n,k)=>`${n} sessions will be added${k?` · ${k} dates already exist (skipped)`:''}.`,sesNone:'Choose the dates and days',sesEach:m=>`each session out of ${m}`,sesEditT:'Edit session',sesExists:'A session on this date already exists',sesAdded:n=>`${n} sessions added`,
  signIn:'Sign in with Google',signInSub:'Your courses and marks, on every device and shared with your colleagues.',signInPop:'Trouble signing in? Try a pop-up window',signingIn:'Signing in…',loading:'Loading…',signErr:m=>`Sign-in failed: ${m}`,
- noCourses:'No courses yet',noCoursesMsg:'Create your first course, or try the app with a sample course.',sampleCourse:'Sample course',
+ noCourses:'No courses yet',noCoursesMsg:'Create your first course.',
  share:'Shared with',shareNote:'People you add sign in with their Google account and see this course. “Can enter marks” can add students, columns and marks; “View only” can only look and export. Only you can lock sheets, apply scaling, set pass marks and share.',
  shareAdd:'Add',shareEmail:'Google account email',roleEd:'Can enter marks',roleVi:'View only',owner:'Owner',you:'you',shareBad:'Type a valid email',shareDone:e=>`${e} can now open this course`,
  account:'Account',signOut:'Sign out',ownerIs:e=>`Owner: ${e}`,yourRole:r=>`Your access: ${r}`,onlyOwner:'Only the course owner can do this',viewOnly:'View only — you can’t change marks in this course',
@@ -419,7 +419,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  notCounted:'غير محسوب بعد — لا توجد درجات في هذا العمود',
  sesOne:'جلسة واحدة',sesMany:'جدول جلسات',sesDate:'التاريخ',sesNote:'ملاحظة (اختيارية)',sesMax:'درجة كل جلسة من',sesFrom:'من تاريخ',sesTo:'إلى تاريخ',sesDays:'أيام المحاضرة',sesCount:(n,k)=>`ستُضاف ${n} جلسة${k?` · ${k} تواريخ موجودة مسبقاً (لن تتكرر)`:''}.`,sesNone:'اختر التاريخين والأيام',sesEach:m=>`كل جلسة من ${m}`,sesEditT:'تعديل الجلسة',sesExists:'توجد جلسة بهذا التاريخ',sesAdded:n=>`أُضيفت ${n} جلسة`,
  signIn:'الدخول بحساب جوجل',signInSub:'مساقاتك ودرجاتك على كل أجهزتك، ومشاركة مع زملائك.',signInPop:'مشكلة في الدخول؟ جرّب نافذة منبثقة',signingIn:'جارٍ الدخول…',loading:'جارٍ التحميل…',signErr:m=>`تعذّر الدخول: ${m}`,
- noCourses:'لا توجد مساقات بعد',noCoursesMsg:'أنشئ مساقك الأول، أو جرّب التطبيق بمساق تجريبي.',sampleCourse:'مساق تجريبي',
+ noCourses:'لا توجد مساقات بعد',noCoursesMsg:'أنشئ مساقك الأول.',
  share:'المشاركة',shareNote:'من تضيفه يدخل بحساب جوجل ويرى هذا المساق. «رصد» يضيف طلاباً وأعمدة ودرجات، و«عرض فقط» يطّلع ويصدّر فقط. القفل والتعديل بالانحراف المعياري ودرجة النجاح والمشاركة لك وحدك.',
  shareAdd:'إضافة',shareEmail:'بريد حساب جوجل',roleEd:'رصد',roleVi:'عرض فقط',owner:'المالك',you:'أنت',shareBad:'اكتب بريداً صحيحاً',shareDone:e=>`صار بإمكان ${e} فتح هذا المساق`,
  account:'الحساب',signOut:'تسجيل الخروج',ownerIs:e=>`المالك: ${e}`,yourRole:r=>`صلاحيتك: ${r}`,onlyOwner:'هذا لمالك المساق فقط',viewOnly:'عرض فقط — لا يمكنك تعديل الدرجات في هذا المساق',
@@ -501,25 +501,6 @@ const isOwner=c=>role(c)==='owner';
 const isLocked=()=>!!C().lock[LK()]||role(C())==='viewer';
 function guard(){const c=C();if(!c)return false;if(role(c)==='viewer'){toast(t('viewOnly'));return false}if(c.lock[LK()]){toast(t('locked'));return false}return true}
 
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
-function sample(){
-  const R=rng(7),names=['أحمد خالد النجار','سارة محمود عودة','محمد يوسف الحلو','لينا سمير أبو شعبان','عمر فادي الشوا','ريم إبراهيم عاشور','يوسف حسن المصري','دانا وليد السقا','خالد ناصر الفرا','نور عماد حمدان','آدم رامي الريس','هبة جمال عياد','كريم سعيد شحادة','مريم طارق الأغا','إياد منير بركة','رهف زياد ثابت','بلال أنور الخطيب','جنى معتز السوسي','زيد ماهر صيام','تالا رائد مقداد','سليم بسام الكحلوت','ملك نضال أبو حصيرة','حمزة عادل العطار','شهد أيمن البنا'];
-  const ar=UI.lang==='ar';
-  const cats=[{id:'p',name:ar?'المشاركة':'Participation',weight:10,k:0,part:true},{id:'e',name:ar?'التمارين':'Exercises',weight:30,k:1},{id:'m',name:ar?'الامتحان النصفي':'Midterm',weight:20,k:2},{id:'f',name:ar?'المشروع النهائي':'Final project',weight:40,k:3,kind:'fin'},{id:'b',name:ar?'إضافي':'Extra',weight:5,k:4,bonus:true,xw:1}];
-  const cols=[];{let d=new Date(2026,8,6),k=0;while(k<16){if(d.getDay()===0||d.getDay()===2){k++;cols.push({id:'w'+k,name:'',cat:'p',max:2,date:ymd(d)})}d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}}
-  for(let i=1;i<=4;i++)cols.push({id:'x'+i,name:(ar?'تمرين ':'Exercise ')+i,cat:'e',max:10});
-  cols.push({id:'mid',name:ar?'النصفي':'Midterm',cat:'m',max:20},{id:'fin',name:ar?'المشروع النهائي':'Final project',cat:'f',max:40},{id:'bon',name:ar?'كراسة إضافية':'Extra sketchbook',cat:'b',max:5});
-  const st=names.map((n,i)=>({id:'s'+i,sid:String(12023041+i*7+Math.floor(R()*5)),name:n,sec:i%3===2?'102':'101'}));
-  const marks={};st.forEach((s,i)=>{const a=.45+R()*.55,m={};cols.forEach(c=>{if(/^w(1[3-6])$/.test(c.id))return;if(c.id==='x4'&&i>15)return;if(c.id==='bon'&&R()<.7)return;let v=c.max*Math.min(1,a+(R()-.5)*.35);v=c.max<=2?Math.round(v):Math.round(v*2)/2;m[c.id]=Math.max(0,v)});marks[s.id]=m});
-  st[21].f100=true;
-  return{id:uid(),name:'تصميم معماري 2',code:'ARCH 212 · Fall 2026',cats,cols,students:st,marks,sort:{g:null,p:null,r:null},lock:{g:false,p:false,r:false},pass:{all:60,sec:{'102':50}}};
-}
-function sample2(){
-  const cats=defCats();
-  const cols=[{id:uid(),name:t('exercise')+' 1',cat:cats[1].id,max:10},{id:uid(),name:t('exercise')+' 2',cat:cats[1].id,max:10}];
-  const st=['ليان أشرف قديح','مصطفى رأفت جودة','سما باسل الهندي','عبد الله نبيل شراب','جود خليل أبو سيدو'].map((n,i)=>({id:uid(),sid:String(12024110+i*3),name:n,sec:'201'}));
-  return{id:uid(),name:'الرسم الحر',code:'ART 104 · Fall 2026',cats,cols,students:st,marks:{},sort:{g:null,p:null},lock:{g:false,p:false}};
-}
 function defCats(){const n=t('cats');return[{id:uid(),name:n[0],weight:10,k:0,part:true},{id:uid(),name:n[1],weight:30,k:1},{id:uid(),name:n[2],weight:20,k:2},{id:uid(),name:n[3],weight:40,k:3,kind:'fin'}]}
 
 /* ---------- undo (per course snapshots; sort and locks are not undone) ---------- */
@@ -1746,7 +1727,7 @@ $('#bUndo').onclick=()=>undo(false);$('#bRedo').onclick=()=>undo(true);
 $('#bCols').onclick=e=>colsMenu(e.currentTarget);$('#bSideX').onclick=closeSide;
 {const go2=()=>{const T=bulkTargets(),v=$('#sbV').value;if(T.length>1&&v!==''&&guard())bulkApply(T,v,()=>{$('#sbV').value=''})};$('#sbGo').onclick=go2;
  $('#sbV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go2()}else if(e.key==='Escape'){e.preventDefault();$('#sbV').blur();focusKb()}e.stopPropagation()})}
-$('#ncNew').onclick=()=>dlgCourse(true);$('#ncSample').onclick=()=>{const c=sample();migrate(c);c.name=c.name+' ('+t('sampleCourse')+')';ownCourse(c);S.courses.push(c);S.cur=c.id;save();render()};
+$('#ncNew').onclick=()=>dlgCourse(true);
 $('#bLock').onclick=toggleLock;
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
@@ -1758,7 +1739,6 @@ $('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]'
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
-  {ic:'message-square-text',t:t('tNotes'),act:()=>ST.notes()},
   {ic:dark?'sun':'moon',t:dark?t('thLight'):t('thDark'),act:()=>ST.setTheme(dark?'light':'dark')},
   {ic:'languages',t:en?'العربية':'English',act:()=>ST.setLang(en?'ar':'en')},
   {ic:'keyboard',t:t('keysT'),kbd:'?',act:dlgKeys}])};
