@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.14.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.15.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -299,8 +299,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.14.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.14.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.15.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.15.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -308,7 +308,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.4.2';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.5.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -368,7 +368,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  impSRes:(n,u,k)=>`${n} new students · ${u} already in the course (name and section updated) · ${k} rows without ID or name (skipped)`,impSGo:'Import students',impSDone:(n,u)=>`${n} students added · ${u} updated`,impSBad:'This file could not be read. Save it as .xlsx or .csv and try again.',impSXls:'Old .xls files can’t be read — open it in Numbers or Excel and save it as .xlsx or .csv.',impSNoRows:'No rows found in this file',
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
- tNav:'Navigator',wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
+ tNav:'Navigator',openT:'Open to assistants',openNote:'An assistant can see this course (its students and columns) and send marks for it from Grade, through the private repository marks-bus. You still review every batch before it is applied. Closed or locked courses refuse their marks.',busRej:(f,x,r)=>`${f} sent «${x}» for a course that is ${r==='locked'?'locked':'not open to assistants'}: refused`,wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
  propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
  termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks sends your notes to Claude, receives marks from Grade and Check, and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
@@ -430,7 +430,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  impSRes:(n,u,k)=>`${n} طالب جديد · ${u} موجودون مسبقاً (سيُحدَّث الاسم والشعبة) · ${k} صفوف بلا رقم أو اسم (لن تُضاف)`,impSGo:'استيراد الطلاب',impSDone:(n,u)=>`أُضيف ${n} طالب · حُدِّث ${u}`,impSBad:'تعذّرت قراءة الملف. احفظه بصيغة .xlsx أو .csv وأعد المحاولة.',impSXls:'ملفات .xls القديمة لا تُقرأ — افتحه في Numbers أو Excel واحفظه بصيغة .xlsx أو .csv.',impSNoRows:'لا توجد صفوف في هذا الملف',
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
- tNav:'التنقل',wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
+ tNav:'التنقل',openT:'متاح للمساعدين',openNote:'يرى المساعد هذا المساق (طلابه وأعمدته) ويرسل درجاته من Grade عبر المستودع الخاص marks-bus. تراجع كل دفعة قبل تطبيقها. المساق المغلق أو المقفل يرفض درجاته.',busRej:(f,x,r)=>`أرسل ${f} «${x}» لمساق ${r==='locked'?'مقفل':'غير متاح للمساعدين'}: رُفضت`,wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
  propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يرسل Marks ملاحظاتك إلى Claude، ويستقبل الدرجات من Grade وCheck، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
@@ -1600,6 +1600,8 @@ function courseProps(c){
       mem.map(e=>`<div class="mem" data-em="${esc(e)}"><span class="em">${esc(e)}</span><div class="s-seg" data-pk="role"><button data-v="ed" class="${(c.editorEmails||[]).includes(e)?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${(c.editorEmails||[]).includes(e)?'':'on'}">${esc(t('roleVi'))}</button></div><button class="s-btn" data-pa="unshare" data-ic="trash-2" data-tk="nDel"></button></div>`).join('')+
       `<label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-grid"><div class="s-seg c2" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
   h+=SEC(t('shareT'),own?INF(t('shareNote')):'',sb,'m-share');
+  // 2.5 (user 2026-12-10): open this course to assistants through marks-bus (owner only)
+  if(own)h+=SEC(t('openT'),INF(t('openNote')),SEG('busOn',[['1',t('on')],['0',t('off')]],c.bus?'1':'0'),'m-bus');
   // pass marks
   const pd0=dis||role(c)==='viewer'?' disabled':'';
   h+=SEC(t('passT'),'',`<div class="s-grid">${FLD(t('passAll'),`data-pass="" inputmode="decimal"${pd0}`,c.pass.all,'','c2')}<span></span>${secs.map(x=>FLD(t('passSec',x),`data-pass="${esc(x)}" inputmode="decimal"${pd0}`,c.pass.sec[x]??'','','c2')+'<span></span>').join('')}</div>`,'m-pass');
@@ -1733,6 +1735,7 @@ function propSeg(key,val,seg){
   const c=C();if(!c)return;const v=VC[sel.c],s=ROWS[sel.r];
   if(key==='sort'){const d=+val;setSort(v.key,d);return}
   if(key==='f100'){const x=val==='1';if(!guard()){renderProps();return}const T=FOC==='row'?[s]:selMulti()?bulkTargets().map(y=>y.s):[s];snap();T.forEach(y=>{const st=c.students.find(z=>z.id===y.id);if(st)st.f100=x});CS=ACT=null;save();redrawCells();renderProps();return}
+  if(key==='busOn'){if(!isOwner(c)){renderProps();return}snap();c.bus=val==='1';save();return}
   if(key==='curveOn'){if(c.lock.r||!isOwner(c)||!guard()){renderProps();return}c.curve.on=val==='1';save();render();return}
   if(key==='newRole'){NEWROLE=val;return}
   if(key==='role'){const em=seg.closest('[data-em]').dataset.em;updateDoc(cRef(c.id),{editorEmails:val==='ed'?arrayUnion(em):arrayRemove(em)}).catch(failed);return}
@@ -1768,7 +1771,7 @@ function appSettings(){renderInfo();const g=ST.gh();
   ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
     <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
     <div class="st2"><span class="n">${esc(t('ghKey'))}</span>${INF(t('ghKeyH'))}</div>
-    <div class="s-row"><label class="s-field s-fill"><input id="aKey" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" value="${esc(g.token||'')}"></label><button class="s-btn w f" id="aKeyOk">${esc(t('save'))}</button></div>
+    <div class="s-row"><label class="s-field s-fill"><input id="aKey" type="password" data-key dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" value="${esc(g.token||'')}"></label><button class="s-btn w f" id="aKeyOk">${esc(t('save'))}</button></div>
     <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
     <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
   onOpen:d=>{
@@ -1809,27 +1812,43 @@ addEventListener('resize',()=>{if(editing)placeEd()});
 let READY=false,busIdx='',busT=0,busBusy=false;const busSeen=new Set();
 const ghOn=()=>READY&&navigator.onLine&&!!ST.gh().token&&!!ME;
 function busLater(){clearTimeout(busT);busT=setTimeout(busIndex,4000)}
-async function ghPutRetry(path,make,msg){for(let i=0;i<3;i++){const f=await ST.ghFile(path);const txt=make(f.text);if(txt==null)return false;
-  try{await ST.ghPut(path,txt,f.sha,msg);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
+// repo: undefined = organize-inbox (the owner's channel), 'marks-bus' = the assistants' channel (2.5; core ghFile/ghPut take the repo)
+async function ghPutRetry(path,make,msg,repo){for(let i=0;i<3;i++){const f=await ST.ghFile(path,repo);const txt=make(f.text);if(txt==null)return false;
+  try{await ST.ghPut(path,txt,f.sha,msg,repo);return true}catch(e){if(!(e.status===409||e.status===422))throw e}}return false}
+const BUS='marks-bus';let busIdx2='';
+const idxCourse=c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),stu:c.students.map(x=>({sid:x.sid||'',name:x.name||'',sec:x.sec||''})),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))});
+const putIdx=(path,o,key,msg,repo)=>ghPutRetry(path,txt=>{try{if(txt){const p=JSON.parse(txt),q={};Object.keys(o).forEach(k=>q[k]=p[k]);if(JSON.stringify(q)===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),...o},null,1)},msg,repo);
 async function busIndex(){if(!ghOn())return;
   const {I,T}=instData(),insts=I.map(x=>({id:x.id,name:x.name})),terms=T.map(x=>({id:x.id,name:x.name,inst:x.instId||''}));
-  const courses=S.courses.filter(c=>role(c)!=='viewer').map(c=>({id:c.id,name:c.name,code:c.code||'',term:(c.term&&c.term.id)||'',secs:secsOf(c),stu:c.students.map(x=>({sid:x.sid||'',name:x.name||'',sec:x.sec||''})),cols:c.cols.filter(x=>!catOf(c,x.cat)?.part).map(x=>({id:x.id,name:x.name,max:+x.max}))}));
-  const key=JSON.stringify({insts,terms,courses});if(key===busIdx)return;
-  try{await ghPutRetry('marks-index.json',txt=>{try{if(txt){const o=JSON.parse(txt);if(JSON.stringify({insts:o.insts,terms:o.terms,courses:o.courses})===key)return null}}catch(e){}return JSON.stringify({at:new Date().toISOString(),insts,terms,courses},null,1)},'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}}
-// a batch that was applied while offline is marked done when the connection is back
+  const courses=S.courses.filter(c=>role(c)!=='viewer').map(idxCourse);
+  const key=JSON.stringify({insts,terms,courses});
+  if(key!==busIdx)try{await putIdx('marks-index.json',{insts,terms,courses},key,'Marks index');busIdx=key}catch(e){console.warn('marks-index',e)}
+  // the assistants see only the courses you opened to them, and only the terms and institutions those use
+  const open=S.courses.filter(c=>c.bus&&isOwner(c)),oc=open.map(c=>({...idxCourse(c),locked:!!c.lock.g}));
+  const tt=terms.filter(x=>oc.some(c=>c.term===x.id)),ii=insts.filter(x=>tt.some(y=>y.inst===x.id)),key2=JSON.stringify({insts:ii,terms:tt,courses:oc});
+  if(key2!==busIdx2)try{await putIdx('index.json',{insts:ii,terms:tt,courses:oc},key2,'Marks: courses open to assistants',BUS);busIdx2=key2}catch(e){console.warn('marks-bus index',e)}}
+// a batch that was applied (or refused) while offline is marked when the connection is back; each entry knows its channel
 const busQ=()=>{try{return JSON.parse(localStorage.getItem('marks-bus-done')||'[]')}catch(e){return[]}},busQset=q=>{try{localStorage.setItem('marks-bus-done',JSON.stringify(q))}catch(e){}};
-async function busMarkDone(){const q=busQ();if(!q.length||!ghOn())return;
-  try{await ghPutRetry('marks-in.json',txt=>{let o;try{o=JSON.parse(txt||'{"batches":[]}')}catch(e){return null}let ch=false;q.forEach(d=>{const b=(o.batches||[]).find(x=>x.id===d.id);if(b&&!b.done){b.done={at:d.at,n:d.n,ver:VER};ch=true}});return ch?JSON.stringify(o):null},'Marks applied marks');busQset([])}catch(e){console.warn('marks-in',e)}}
+const CH=[{path:'marks-in.json'},{path:'in.json',repo:BUS}];
+async function busMarkDone(){const q=busQ();if(!q.length||!ghOn())return;const left=[];
+  for(const ch of CH){const mine=q.filter(d=>(d.repo||'')===(ch.repo||''));if(!mine.length)continue;
+    try{await ghPutRetry(ch.path,txt=>{let o;try{o=JSON.parse(txt||'{"batches":[]}')}catch(e){return null}let ch2=false;
+      mine.forEach(d=>{const b=(o.batches||[]).find(x=>x.id===d.id);if(b&&!b.done){b.done=d.rej?{at:d.at,rejected:d.rej,ver:VER}:{at:d.at,n:d.n,ver:VER};ch2=true}});return ch2?JSON.stringify(o):null},'Marks applied marks',ch.repo)}
+    catch(e){console.warn(ch.path,e);left.push(...mine)}}
+  busQset(left)}
 async function busCheck(){if(!ghOn()||busBusy||ov||document.querySelector('.s-veil'))return;busBusy=true;
-  try{await busMarkDone();const f=await ST.ghFile('marks-in.json');if(!f.text)return;let o;try{o=JSON.parse(f.text)}catch(e){return}
-    const q=new Set(busQ().map(x=>x.id));
-    const b=(o.batches||[]).find(x=>!x.done&&!busSeen.has(x.id)&&!q.has(x.id)&&Array.isArray(x.rows)&&x.rows.length);if(!b)return;busSeen.add(b.id);
-    ST.toast(t('busNew',b.from||'Grade',(b.ex&&b.ex.name)||'',b.rows.length),[[t('busOpen'),()=>busApply(b)],[t('busLater'),()=>{}]],15000)}
+  try{await busMarkDone();const q=new Set(busQ().map(x=>x.id));
+    for(const ch of CH){let f;try{f=await ST.ghFile(ch.path,ch.repo)}catch(e){console.warn(ch.path,e);continue}if(!f.text)continue;let o;try{o=JSON.parse(f.text)}catch(e){continue}
+      for(const b of (o.batches||[])){if(b.done||busSeen.has(b.id)||q.has(b.id)||!Array.isArray(b.rows)||!b.rows.length)continue;busSeen.add(b.id);
+        if(ch.repo){   // an assistant's batch: only for a course you opened and did not lock
+          const cid=(b.link&&b.link.course)||b.course,c=S.courses.find(x=>x.id===cid),rej=!c||!c.bus||!isOwner(c)?'closed':c.lock.g?'locked':'';
+          if(rej){const Q=busQ();Q.push({id:b.id,repo:BUS,rej,at:new Date().toISOString()});busQset(Q);ST.toast(t('busRej',b.from||'Grade',(b.ex&&b.ex.name)||'',rej));busMarkDone();return}}
+        ST.toast(t('busNew',b.from||'Grade',(b.ex&&b.ex.name)||'',b.rows.length),[[t('busOpen'),()=>busApply(b,ch.repo)],[t('busLater'),()=>{}]],15000);return}}}
   catch(e){console.warn('marks-in',e)}finally{busBusy=false}}
-function busApply(b){const out=+b.max||0;
+function busApply(b,repo){const out=+b.max||0;
   const g={course:b.course||'',ex:(b.ex&&b.ex.name)||'',out,rows:b.rows.map(r=>({id:normNum(r.sid||''),name:r.name||'',fin:r.mark==null||r.mark===''?'':String(r.mark),out}))};
   let link=null;if(b.link){const c=S.courses.find(x=>x.id===b.link.course);if(c&&role(c)!=='viewer'&&c.cols.some(k=>k.id===b.link.col))link={course:c.id,col:b.link.col}}
-  dlgImport(g,null,{link,from:b.from||'Grade',done:n=>{const q=busQ();q.push({id:b.id,n,at:new Date().toISOString()});busQset(q);busMarkDone().then(()=>setTimeout(busCheck,1500))}})}
+  dlgImport(g,null,{link,from:b.from||'Grade',done:n=>{const q=busQ();q.push({id:b.id,n,repo:repo||'',at:new Date().toISOString()});busQset(q);busMarkDone().then(()=>setTimeout(busCheck,1500))}})}
 
 /* ---------- Organize: an exercise with a due date is a task with its stages in Organize's inbox (inbox.json) ---------- */
 const orgRec=()=>{try{return JSON.parse(localStorage.getItem('marks-org')||'{}')}catch(e){return{}}},orgRecSet=r=>{try{localStorage.setItem('marks-org',JSON.stringify(r))}catch(e){}};
@@ -1877,8 +1896,8 @@ const auth=initializeAuth(fbApp,{persistence:[indexedDBLocalPersistence,browserL
 const db=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 let ME=null,unsubC=null;const unsubS={},BASE={};
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
-const CF=['name','code','cats','cols','lock','curve','pass','links','term'],SF=['sid','name','sec','f100','mid','ord'];
-function snapC(c){return clone({name:c.name,code:c.code||'',term:c.term||null,cats:c.cats,cols:c.cols,lock:c.lock,curve:c.curve,pass:c.pass,links:c.links||{},students:c.students,marks:c.marks,ov:c.ov||{}})}
+const CF=['name','code','cats','cols','lock','curve','pass','links','term','bus'],SF=['sid','name','sec','f100','mid','ord'];
+function snapC(c){return clone({name:c.name,code:c.code||'',term:c.term||null,bus:!!c.bus,cats:c.cats,cols:c.cols,lock:c.lock,curve:c.curve,pass:c.pass,links:c.links||{},students:c.students,marks:c.marks,ov:c.ov||{}})}
 // the list of changes that turns course state a into course state b
 function diffOps(a,b){const ops=[],J=JSON.stringify,nv=x=>x===undefined?null:x;
   CF.forEach(f=>{if(J(nv(a[f]))!==J(nv(b[f])))ops.push({t:'cf',f,v:clone(b[f])})});
