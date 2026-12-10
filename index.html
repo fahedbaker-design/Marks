@@ -32,7 +32,10 @@ svg.i{width:var(--ic);height:var(--ic)}
 .g tr.band .bq svg.i{width:14px;height:14px;flex:none;stroke-width:var(--sw)}
 .g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
 .g tr.band .bq input::-webkit-search-cancel-button{display:none}
-#bLock.lk{background:var(--bad);color:#fff}
+#tabs .tlk{display:inline-flex;align-items:center;margin-inline-start:2px;padding:2px;border-radius:4px;color:var(--ink3)}
+#tabs .tlk:hover{background:var(--btn)}
+#tabs .tlk.lk{color:var(--bad)}
+#tabs>button .tlk svg.i{width:12px;height:12px;stroke-width:var(--sw)}
 #nocourse{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink2);padding:24px}
 #nocourse .t24{color:var(--ink)}
 
@@ -235,7 +238,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 /* pop-ups also open from the course-settings window */
 .s-pop{z-index:76}
 /* the new-column button at the end of the header row */
-.g tr.band .bico{display:inline-flex;vertical-align:middle;width:22px;height:22px;margin-inline-start:4px;align-items:center;justify-content:center;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:6px;padding:0}
+.g tr.band .bico{display:inline-flex;position:absolute;top:2px;inset-inline-end:4px;width:22px;height:22px;align-items:center;justify-content:center;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:6px;padding:0}
 .g tr.band .bico svg.i{width:14px;height:14px;stroke-width:var(--sw)}
 .g tr.band .bico:hover{background:var(--btn)}
 .g th.addc{text-align:center;padding:0;cursor:pointer;color:var(--ink2)}
@@ -276,7 +279,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <span class="s-vsep"></span>
         <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
         <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
-        <button class="s-btn" id="bLock"></button>
         <span class="s-vsep"></span>
         <button class="s-btn" id="bAdd"></button><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
       </div>
@@ -314,7 +316,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.3';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.6.4';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -603,8 +605,10 @@ function render(){
   renderSide();
   
   const pc=partCat(c),nw=c.cols.filter(x=>x.cat===pc.id).length;
-  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${c.lock.g?ic('lock'):ic('table')}${t('grades')}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${c.lock[PKc(c,k)]?ic('lock'):ic('hand')}${esc(catName(k))}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${c.lock.r?ic('lock'):ic('flag')}${t('results')}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
-  const lk=c.lock[LK()];{const bl=$('#bLock');bl.dataset.ic=lk?'lock':'lock-open';bl.dataset.tk=lk?'tUnlock':'tLock';bl.classList.toggle('lk',!!lk);ST.icons(bl.parentElement);ST.apply(bl.parentElement)}
+  /* the lock sits inside the tab, after its word (user 2026-12-10): open on the chosen tab, closed on any locked tab; a tap toggles it */
+  const tlk=(on,lk)=>on||lk?`<span class="tlk${lk?' lk':''}" data-lk="1" data-tk="${lk?'tUnlock':'tLock'}">${ST.ic(lk?'lock':'lock-open')}</span>`:'';
+  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${ic('table')}${t('grades')}${tlk(sh==='g',c.lock.g)}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${ic('hand')}${esc(catName(k))}${tlk(sh==='p'&&k===pc,c.lock[PKc(c,k)])}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${ic('flag')}${t('results')}${tlk(sh==='r',c.lock.r)}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
+  const lk=c.lock[LK()];ST.apply($('#tabs'));
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#tcard').classList.toggle('locked',!!lk);
   const gw=$('#gw');
@@ -644,9 +648,13 @@ function colsMenu(btn){const c=C();if(!c||SH()==='a')return;const H=hidK(c),all=
   ST.pop(btn,all.map(v=>({ic:H.includes(v.key)?'eye-off':'eye',t:colTitle(v),on:!H.includes(v.key),act:()=>{toggleHid(c,v.key);render();setTimeout(()=>colsMenu(btn),0)}})))}
 // the title of a column in one word where possible; the details go to its bubble (long press or hover)
 const HT={cw0:'cwH',fin0:'finH',cwF:'cwH',finF:'finH'};
+/* «تمرين 3» shows as «الثالث» under its group's band (user 2026-12-10); the stored name stays as typed */
+const ORD_AR=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
+function ordName(n){const m=String(n||'').trim().match(/^\S+\s+([0-9٠-٩]+)$/);if(!m)return n;const k=+normNum(m[1]);if(!(k>=1&&k<=20))return n;
+  return UI.lang==='en'?k+(k%10===1&&k!==11?'st':k%10===2&&k!==12?'nd':k%10===3&&k!==13?'rd':'th'):ORD_AR[k-1]}
 function hdName(c,v){let name,meta;
   if(v.k==='c'&&v.col.date){name=dayName(v.col.date);meta=dm(v.col.date)}
-  else if(v.k==='c'){name=v.col.name;meta=''}
+  else if(v.k==='c'){name=ordName(v.col.name);meta=''}
   else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta=''}
   else if(v.k==='sub'){name=v.cat.bonus?t('bonus'):t('subH');meta=''}
   else if(v.k==='tot'){name='';meta=''}
@@ -1736,8 +1744,8 @@ $('#bCols').onclick=e=>colsMenu(e.currentTarget);$('#bSideX').onclick=closeSide;
 {const go2=()=>{const T=bulkTargets(),v=$('#sbV').value;if(T.length>1&&v!==''&&guard())bulkApply(T,v,()=>{$('#sbV').value=''})};$('#sbGo').onclick=go2;
  $('#sbV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go2()}else if(e.key==='Escape'){e.preventDefault();$('#sbV').blur();focusKb()}e.stopPropagation()})}
 $('#ncNew').onclick=()=>dlgCourse(true);
-$('#bLock').onclick=toggleLock;
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
+
+$('#tabs').addEventListener('click',e=>{const tb=e.target.closest('[data-sh]'),l=tb&&tb.querySelector('.tlk');/* a button's children may not be the event target: hit-test the lock by position */if(l&&tb.classList.contains('on')){const r=l.getBoundingClientRect();if(e.clientX>=r.left-4&&e.clientX<=r.right+4)return toggleLock()}const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
 $('#bNav').onclick=()=>navOpen($('#navPane').hidden);
