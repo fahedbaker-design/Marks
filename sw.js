@@ -5,7 +5,7 @@ const V='marks-2.9.0';
 const LIB='marks-lib';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const LIBS=['https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js',
-  'https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.18.1','https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.18.1','https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.18.1'];
+  'https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.19.0','https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.19.0','https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.19.0'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(V).then(c=>c.addAll(CORE)),
   // non-fatal: a library that can't be fetched now is cached the first time the page loads it
