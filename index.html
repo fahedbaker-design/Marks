@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.16.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.17.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -17,6 +17,10 @@ button,th,td,.ul{-webkit-touch-callout:none;-webkit-user-select:none;user-select
 .warnt{color:var(--bad)}
 .sp{flex:1}
 .wrapc{display:flex;flex-direction:column}
+.cs2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.cs2.n{grid-template-columns:2fr 1fr}.cs2>*{min-width:0}
+/* course settings window: sections run edge to edge like core's .s-sheet>.b>.s-sec (no double margin), no line under the title (user 2026-12-10) */
+.s-sheet>.b>.wrapc{margin:calc(-1 * var(--p)) calc(-1 * var(--p)) 0}
+.s-sheet>.b>.wrapc>.s-sec:first-child{border-top:0}
 svg.i{width:var(--ic);height:var(--ic)}
 [dir=rtl] svg.flip{transform:scaleX(-1)}
 
@@ -27,9 +31,15 @@ svg.i{width:var(--ic);height:var(--ic)}
 #tabs>button{display:inline-flex;align-items:center;gap:6px}
 #tabs>button svg.i{width:14px;height:14px}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
-.qf{width:190px;flex:none;height:var(--c)}
-.qf input::-webkit-search-cancel-button{display:none}
-#bLock.lk{background:var(--bad);color:#fff}
+#tabs{flex:1;justify-content:center}  /* user 2026-12-10: the tabs in the middle of the top bar */
+.g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
+.g tr.band .bq svg.i{width:14px;height:14px;flex:none}
+.g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
+.g tr.band .bq input::-webkit-search-cancel-button{display:none}
+#tabs .tlk{display:inline-flex;align-items:center;margin-inline-start:2px;padding:2px;border-radius:4px;color:var(--ink3)}
+#tabs .tlk:hover{background:var(--btn)}
+#tabs .tlk.lk{color:var(--bad)}
+#tabs>button .tlk svg.i{width:12px;height:12px}
 #nocourse{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink2);padding:24px}
 #nocourse .t24{color:var(--ink)}
 
@@ -39,9 +49,9 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .g th,.g td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-color:var(--cell)}
 .g thead th{position:sticky;z-index:3;background-color:var(--head);text-align:start;cursor:pointer}
 .g tr.band th{top:0;height:26px;font-size:var(--fx);font-weight:600;color:var(--ink)}
-.g tr.hd th{top:26px;height:44px;vertical-align:middle;line-height:16px}
-.g tr.hd th .n{display:block;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis}
-.g tr.hd th .m{display:flex;align-items:center;gap:4px;font-size:var(--fx);color:var(--ink3);font-weight:400}
+.g tr.hd th{top:26px;height:26px;vertical-align:middle;line-height:16px;white-space:nowrap}
+.g tr.hd th .n{display:inline;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis}
+.g tr.hd th .m{display:inline-flex;vertical-align:middle;margin-inline-start:4px;align-items:center;gap:4px;font-size:var(--fx);color:var(--ink3);font-weight:400}
 .g tr.hd th .m svg{width:12px;height:12px;stroke:var(--acc);stroke-width:2}
 .g th.inact .n,.g th.inact .m{opacity:.45}
 .g th.ses,.g td.ses{padding:0 6px;text-align:center}.g th.ses .m{justify-content:center}
@@ -98,6 +108,10 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .mem{display:grid;grid-template-columns:minmax(0,1fr) auto var(--c);gap:6px;align-items:center}
 .mem .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start;font-size:var(--fs)}
 .mem .s-seg{height:28px}
+.mem.own{display:flex;gap:8px}
+.mem.own .em{min-width:0}
+.mem.add .s-field{min-width:0}
+.mem.add .s-seg{height:var(--c)}
 .s-val>.v.ok{color:var(--good)}.s-val>.v.no{color:var(--bad)}
 .dotv{display:inline-flex;align-items:center;gap:6px}.dotv i{width:7px;height:7px;border-radius:50%;background:var(--good)}.dotv.off i{background:var(--bad)}
 
@@ -156,6 +170,12 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:var(--f)}
 .keys kbd{font:600 var(--fs)/1 var(--font);background:var(--btn);border-radius:6px;padding:5px 7px;white-space:nowrap;justify-self:start;direction:ltr}
 .catrow,.cathd{display:grid;grid-template-columns:40px minmax(0,1fr) 72px 164px 76px 40px;gap:8px;align-items:center}
+.catsec{display:flex;flex-direction:column;gap:var(--g)}.cgl{display:flex;flex-direction:column;gap:6px}
+.cg{display:grid;grid-template-columns:24px minmax(0,1fr) 64px auto var(--c);gap:6px;align-items:center}
+.cg>.s-field{min-width:0}.cg>.s-seg{height:var(--c)}
+.cgrip{width:24px;height:var(--c);border:0;padding:0;background:none;color:var(--gc);display:grid;place-items:center;cursor:grab;touch-action:none}
+.pmf{width:88px;flex:none}
+.cgf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cgf>.sp{flex:1}
 .kindseg{width:164px}.kindseg button{flex:1;justify-content:center}
 .grip{width:36px;height:36px;border:0;background:var(--gc);color:var(--ink);display:grid;place-items:center;cursor:grab;touch-action:none;border-radius:8px;padding:0;-webkit-user-select:none;user-select:none}
 .grip svg{width:20px;height:20px}
@@ -193,7 +213,6 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #login .gbtn svg{width:20px;height:20px}
 #login .err{color:var(--bad);font-size:var(--fs);font-weight:600;min-height:18px}
 #login .lnk{background:none;border:0;color:var(--ink2);font-size:var(--fs);font-weight:600;text-decoration:underline}
-@media (max-width:900px){.qf{width:140px}}
 /* ---- 2.1: Navigator picker row [▾][+], offline status, guidance bubbles, sort mark ---- */
 .pk{display:flex;gap:var(--g);align-items:center}
 .pk>.s-sel{flex:1}
@@ -217,7 +236,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
-#bNav{max-width:240px;flex:none}
+#bNav{width:var(--cw);max-width:none;flex:none;background:none;justify-content:flex-start}
 #bNav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
 .s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
 .pk+.pk{margin-top:var(--g)}
@@ -232,6 +251,9 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 /* pop-ups also open from the course-settings window */
 .s-pop{z-index:76}
 /* the new-column button at the end of the header row */
+.g tr.band .bico{display:inline-flex;position:absolute;top:2px;inset-inline-end:4px;width:22px;height:22px;align-items:center;justify-content:center;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:6px;padding:0}
+.g tr.band .bico svg.i{width:14px;height:14px}
+.g tr.band .bico:hover{background:var(--btn)}
 .g th.addc{text-align:center;padding:0;cursor:pointer;color:var(--ink2)}
 .g th.addc svg.i{width:18px;height:18px}
 .g td.addc{background-color:transparent;border-inline-end:0}
@@ -241,10 +263,9 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #selbar .s-field input{color:inherit}
 #selbar .s-btn{color:inherit}
 .s-pop{max-height:70vh;overflow:auto}
-@media (max-width:900px){.qf{width:140px}}
 .s-pop.fit>button>.l{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .st2{display:flex;align-items:center;gap:4px;font-size:var(--fs);font-weight:600;color:var(--ink2)}
-.st2>.n{flex:1}
+.st2>.n{flex:none}  /* the ⓘ right after the title (user 2026-12-10) */
 .acct{font-size:var(--fs);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
 </style>
 </head>
@@ -265,14 +286,12 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <button class="s-btn w" id="bNav" data-tk="tNav"><span id="cTitle"></span></button>
         <div class="s-tabs" id="tabs"></div>
         <span class="locknote" id="locknote"></span>
-        <span class="sp"></span>
-        <label class="s-field qf" id="qf"><span class="k" data-ic="search"></span><input type="search" id="q" autocomplete="off" data-ph="search"></label>
+        
         <span class="netc" id="netc" hidden></span>
         <button class="s-btn" id="bCols" data-ic="eye" data-tk="tCols"></button>
         <span class="s-vsep"></span>
         <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
         <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
-        <button class="s-btn" id="bLock"></button>
         <span class="s-vsep"></span>
         <button class="s-btn" id="bAdd"></button><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
       </div>
@@ -301,8 +320,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.16.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.16.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.17.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.17.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -310,7 +329,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.6.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.7.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -320,7 +339,7 @@ const L={
 en:{tMenu:'Menu',tMenuD:'Settings, notes for changes, appearance, language, shortcuts',tLock:'Lock this sheet',tLockD:'Nobody can change marks on it · ⌘L',tUnlock:'Unlock this sheet',tUnlockD:'Marks can be changed again · ⌘L',tSd:'Standard-deviation scaling',tSdD:'Target average and deviation, in the course properties',
 on:'On',off:'Off',yes:'Yes',no:'No',pCells:n=>`${n} cells`,pValue:'Value',pAll:'Value for all',pAllH:n=>`Enters one value in ${n} cells; Return or the tick.`,pApply:'Enter',pCol:'Column',pStats:'Statistics',pMarked:'Marked',
 sAsc:'Low → high',sDesc:'High → low',sAZ:'A → Z',sZA:'Z → A',sOrig:'Original',pStuN:n=>`${n} students`,delSel0:'Delete the selected students',pCourse:'Course',pCols:'Columns',pSess:'Sessions',secsT:'Sections',
-pickHintP:'Tap a cell, a column title or a student number to see its properties here.',fileMenu:'File',shareT:'Sharing with colleagues',
+pickHintP:'Tap a cell, a column title or a student number to see its properties here.',fileMenu:'File',shareT:'Sharing with colleagues',shareOffFirst:'Remove the colleagues first',shareS:'Sharing',
  courses:'Courses',newCourse:'New course',students:'Students',studentsL:'students',weights:'Weights',export:'Export',numpad:'Number pad',addCol:'Column',addWeek:'Session',
  tCourses:'Courses',tUndo:'Undo (⌘Z)',tRedo:'Redo (⇧⌘Z)',tLang:'العربية',tKp:'Number pad for the pencil (N)',tTheme:'Theme',tSettings:'Course settings',tKeys:'Keyboard shortcuts (?)',tUndoD:'Reverts your last change',tRedoD:'Brings back what you undid',tLangD:'Switch the interface language',tKpD:'Big number keys for entering marks with the pencil',tThemeD:'Switch between light and dark',tSettingsD:'Name, sharing, account, backup and deleting the course',tKeysD:'',tStu:'Students',tStuD:'Add, import from Excel or Moodle, or delete students',tAddC:'New column',tAddCD:'An exercise or exam column in a group',tAddW:'New session',tAddWD:'A participation session by its date, or a whole schedule',tWts:'Groups and weights',tWtsD:'Weights, coursework or final, extra groups and participation items',tImp:'Import from Grade',tImpD:'Reads marks from a Grade CSV into a column',tExp:'Export',tExpD:'Submission file, full workbook or CSV',tNotes:'Notes for changes',tNotesD:'Write what you want changed in the app, then copy it to Claude',syncD:'Changes are saved to Firebase as you type',offlineS:'Offline',sharedN:n=>`shared · ${n}`,nTitle:'Notes for changes',nWhat:'What you want changed in the app',nAdd:'Add',nCopy:'Copy all',nFile:'Save as file',nCopied:'Copied',nNoCopy:'Could not copy',nNone:'No notes yet.',nDel:'Delete note',nHint:'Kept on this iPad. Copy them and send them to Claude for the next update.',
  search:'Search name or ID',grades:'Grades',part:'Participation',lock:'Lock this sheet',unlock:'Unlock this sheet',lockedNote:'Locked — marks can’t be changed',locked:'This sheet is locked',lockedOn:'Sheet locked',lockedOff:'Sheet unlocked',
@@ -335,7 +354,7 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  noWeeks:'No sessions yet',noWeeksMsg:'Add a column for each class session by its date, or a whole schedule at once (for example every Sunday and Tuesday).',addWeeks:'Add sessions',
  uid:'University ID',addOne:'Add this student',addedX:n=>`Added ${n}`,pasteList:'Or paste a list — one student per line: ID, name, section',found:(n,d)=>`${n} students found${d?` · ${d} already in the course (skipped)`:''}`,addList:'Add list',dupId:'This ID is already in the course',nAdded:n=>`${n} students added`,
  addColT:'Add column',editColT:'Edit column',addWeekT:'Add sessions',group:'Group',colName:'Name',outOfF:'Out of',howMany:'How many',manyNote:'Several at once are numbered: “Exercise” × 4 makes Exercise 1 … Exercise 4.',manyNoteP:'Each week is a column; the sheet adds them up into one Participation mark.',
- groupsT:'Groups and weights',groupsNote:'Each group’s subtotal = its marks ÷ its maximum × its weight. Participation has its own sheet and shows as one column. Extra groups have a weight too and are added after the total is complete; the course total never passes 100.',grp:'Group',wPct:'Weight %',addGroup:'Add group',addPart:'Add participation item',newPart:'New participation',partSheetH:'own sheet',kCw:'Coursework',kFin:'Final',lastPart:'Keep at least one participation item',dragH:'Drag to reorder · tap to change colour',totalPct:p=>`Total ${p}%`,newGroup:'New group',moveFirst:n=>`Move or delete its ${n} column${n>1?'s':''} first`,partFixed:'Own sheet',
+ groupsT:'Mark distribution',groupsNote:'Each group’s subtotal = its marks ÷ its maximum × its weight. Participation has its own sheet and shows as one column. Extra groups have a weight too and are added after the total is complete; the course total never passes 100.',grp:'Group',wPct:'Weight %',addGroup:'Add group',addPart:'Add participation item',newPart:'New participation',partSheetH:'own sheet',kCw:'Coursework',kFin:'Final',lastPart:'Keep at least one participation item',dragH:'Drag to reorder · tap to change colour',totalPct:p=>`Total ${p}%`,newGroup:'New group',moveFirst:n=>`Move or delete its ${n} column${n>1?'s':''} first`,partFixed:'Own sheet',
  newCourseT:'New course',settingsT:'Course settings',cName:'Course name',cCode:'Code · term',tpl:'Groups and columns',tplStd:'Standard: Participation 10 · Exercises 30 · Midterm 20 · Final 40',tplSame:n=>`Same as ${n} (no students, no marks)`,
  backup:'Backup of all courses',saveBk:'Save backup',restore:'Restore…',danger:'Danger',delCourse:'Delete this course',delCourseQ:n=>`Delete “${n}”?`,delCourseMsg:'All its students and marks are removed from this iPad. Save a backup first if unsure.',restored:'Backup restored',notBk:'Not a Marks backup',dataNote:'Marks are saved in your Firebase database and kept on this iPad for offline use.',untitled:'Untitled course',
  keysT:'Keyboard shortcuts',keysNote:'Tap a column title to sort it. Text sorts alphabetically, marks sort by value; empty cells always go last.',
@@ -371,18 +390,18 @@ pickHintP:'Tap a cell, a column title or a student number to see its properties 
  bulkQ:(v,n)=>`Enter “${v}” in ${n} cells?`,bulkClearQ:n=>`Clear ${n} cells?`,bulkSkip:n=>`${n} cells can’t take this value and stay as they are.`,bulkNote:'Undo brings the old values back.',bulkGo:'Enter for all',bulkDone:n=>`Entered in ${n} cells`,bulkBtn:'Enter one value for all selected…',picked:n=>`${n} selected`,
  delOne:'Delete this student',pickMany:'Select several students',delSel:n=>`Delete ${n} student${n===1?'':'s'}`,delQ:n=>`Delete ${n} student${n===1?'':'s'}?`,delMsg:'Their marks in this course are deleted too, for everyone the course is shared with. Undo brings them back.',delDone:n=>`${n} student${n===1?'':'s'} deleted`,pickHint:'Tap row numbers to select',
  tNav:'Navigator',openT:'Open to assistants',openNote:'An assistant can see this course (its students and columns) and send marks for it from Grade, through the private repository marks-bus. You still review every batch before it is applied. Closed or locked courses refuse their marks.',busRej:(f,x,r)=>`${f} sent «${x}» for a course that is ${r==='locked'?'locked':'not open to assistants'}: refused`,wInst:'Institution',wTerm:'Term',wCourse:'Course',wSec:'Section',delW:'Delete',delInstQ:n=>`Delete the institution «${n}»?`,delTermQ:n=>`Delete the term «${n}»?`,delEmptyMsg:'It has nothing in it; your courses do not change.',tNavD:'Institution, term, courses and their sections',addInst:'New institution',addTerm:'New term',instsT:'Institutions and terms',instsH:'Add institutions and terms with + in the Navigator. Here you rename or delete them; only empty ones can be deleted.',instUsed:'This institution has terms',addInstFirst:'Add an institution first',noInst:'No institutions yet',instNone:'No institution',nameL:'Name',
- propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Subtotal',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
- termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
+ propsT:'Properties',tCourseSet:'Course settings',idH:'ID',subH:'Total',cwH:'Coursework',finH:'Final',tCols:'Columns',tColsD:'Show or hide the columns of this view',
+ termsT:'Terms',termsH:'Start by adding the term and its institution (for example: Islamic University · First term 2026/2027). Every course belongs to a term; this only organises your courses.',instL:'Institution',instL:'Institution',termL:'Term',instPh:'Institution',termPh:'First term 2026/2027',noTerm:'No term',addTermFirst:'Add a term in Settings first',termUsed:'Courses use this term',hdOut:m=>`out of ${m}`,hdDue:d=>`due ${d}`,pAllPh:'Value for all',
  appSet:'Settings',thDark:'Dark appearance',thLight:'Light appearance',infoL:'Explanation',ghKey:'GitHub key',ghKeyH:'The same key as in Organize (Contents: read and write on organize-inbox). With it Marks receives marks from Grade and Check, opens courses to assistants (marks-bus), and adds exercises with a due date to Organize.',ghSaved:'Key saved',ghCleared:'Key removed',
  dueT:'Organize',due:'Due date',dueH:'With a due date this exercise goes to Organize as a task with its stages: prepare, create on Moodle, explanation on YouTube, receive, grade, post marks. When every student has a mark in this column, the grading stage is ticked there.',orgSent:'In Organize',orgWait:'Waiting to send to Organize',orgNoKey:'Add the GitHub key in Settings to send it to Organize',orgGraded:'In Organize · graded',orgOwner:'Only the course owner sends exercises to Organize',orgNote:n=>`Marks: ${n} change(s) to exercises`,
  busNew:(f,e,n)=>`New marks from ${f}: ${e} (${n})`,busOpen:'Review',busLater:'Later',busT:f=>`Marks from ${f}`,busFile:(f,c,e,n,g)=>`From ${f}: ${c} · ${e} — ${n} students, ${g} with a mark.`,impDiff:n=>`${n} differ from the marks in this column`,
- delCourseT:'Delete this course',tStuL:'Students',
+ delCourseT:'Delete this course',tStuL:'Students',impStu:'Student list',expMk:'Mark sheet',
  cats:['Participation','Exercises','Midterm','Final'],
- K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['⌘I','Import from Grade'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
+ K:[['Arrows','Move between cells'],['⇧ Arrows','Extend the selection'],['⌘ Arrows','Jump to the edge'],['Return · ⇧ Return','Next / previous student'],['Tab · ⇧ Tab','Next / previous column'],['Type','Replace the cell'],['F2 · ⌃U · double tap','Edit the cell'],['Delete','Clear the selected marks'],['⌘C · ⌘X · ⌘V','Copy, cut, paste (Excel and Numbers)'],['⌘D','Fill down'],['⌘A','Select all'],['⌥↑ · ⌥↓','Sort by this column'],['⌘Z · ⇧⌘Z','Undo, redo'],['⌘F','Search'],['⌘1 – ⌘4','Grades · Participation · Results · Analysis'],['⌘L','Lock or unlock the sheet'],['N','Number pad'],['?','This list'],['Esc','Close, or collapse the selection']]},
 ar:{tMenu:'القائمة',tMenuD:'الإعدادات، وملاحظات التعديل، والمظهر، واللغة، والاختصارات',tLock:'قفل هذه الورقة',tLockD:'لا يستطيع أحد تغيير الدرجات فيها · ⌘L',tUnlock:'فتح القفل',tUnlockD:'يمكن تغيير الدرجات مرة أخرى · ⌘L',tSd:'التعديل بالانحراف المعياري',tSdD:'المتوسط والانحراف المستهدفان، في خصائص المساق',
 on:'مفعّل',off:'متوقف',yes:'نعم',no:'لا',pCells:n=>`${n} خانة`,pValue:'القيمة',pAll:'قيمة للكل',pAllH:n=>`تُدخل قيمة واحدة في ${n} خانة؛ بزر الإدخال أو بعلامة الصح.`,pApply:'إدخال',pCol:'العمود',pStats:'إحصاءات',pMarked:'المرصود',
 sAsc:'تصاعدي',sDesc:'تنازلي',sAZ:'أ ← ي',sZA:'ي ← أ',sOrig:'الأصلي',pStuN:n=>`${n} طلاب`,delSel0:'حذف الطلاب المحددين',pCourse:'المساق',pCols:'الأعمدة',pSess:'الجلسات',secsT:'الشعب',
-pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طالب لتظهر خصائصه هنا.',fileMenu:'ملف',shareT:'المشاركة مع الزملاء',
+pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طالب لتظهر خصائصه هنا.',fileMenu:'ملف',shareT:'المشاركة مع الزملاء',shareOffFirst:'احذف الزملاء أولاً',shareS:'المشاركة',
  courses:'المساقات',newCourse:'مساق جديد',students:'الطلاب',studentsL:'طالب',weights:'الأوزان',export:'تصدير',numpad:'لوحة الأرقام',addCol:'عمود',addWeek:'جلسة',
  tCourses:'المساقات',tUndo:'تراجع (⌘Z)',tRedo:'إعادة (⇧⌘Z)',tLang:'English',tKp:'لوحة أرقام للقلم (N)',tTheme:'المظهر',tSettings:'إعدادات المساق',tKeys:'اختصارات لوحة المفاتيح (?)',tUndoD:'يرجع آخر تعديل',tRedoD:'يعيد ما تراجعت عنه',tLangD:'تبديل لغة الواجهة',tKpD:'أزرار أرقام كبيرة لرصد الدرجات بالقلم',tThemeD:'بين الفاتح والداكن',tSettingsD:'الاسم، والمشاركة، والحساب، والنسخة الاحتياطية، وحذف المساق',tKeysD:'',tStu:'الطلاب',tStuD:'إضافة، أو استيراد من Excel أو Moodle، أو حذف طلاب',tAddC:'عمود جديد',tAddCD:'تمرين أو امتحان داخل مجموعة',tAddW:'جلسة جديدة',tAddWD:'جلسة مشاركة بتاريخها، أو جدول كامل',tWts:'المجموعات والأوزان',tWtsD:'الأوزان، وفصلي أو نهائي، والمجموعات الإضافية، وبنود المشاركة',tImp:'استيراد من Grade',tImpD:'يقرأ الدرجات من ملف CSV من Grade إلى عمود',tExp:'تصدير',tExpD:'ملف الرصد، أو الملف الكامل، أو CSV',tNotes:'ملاحظات التعديل',tNotesD:'اكتب ما تريد تغييره في التطبيق، ثم انسخه وأرسله إلى Claude',syncD:'التعديلات تُحفظ في Firebase أثناء الكتابة',offlineS:'بدون إنترنت',sharedN:n=>`مشترك · ${n}`,nTitle:'ملاحظات التعديل',nWhat:'ما تريد تغييره في التطبيق',nAdd:'إضافة',nCopy:'نسخ الكل',nFile:'حفظ كملف',nCopied:'نُسخت',nNoCopy:'تعذّر النسخ',nNone:'لا ملاحظات بعد.',nDel:'حذف الملاحظة',nHint:'محفوظة على هذا الآيباد. انسخها وأرسلها إلى Claude للتحديث القادم.',
  search:'بحث بالاسم أو الرقم',grades:'الدرجات',part:'المشاركة',lock:'قفل هذا الشيت',unlock:'فتح هذا الشيت',lockedNote:'مقفل — لا يمكن تعديل الدرجات',locked:'هذا الشيت مقفل',lockedOn:'تم قفل الشيت',lockedOff:'تم فتح الشيت',
@@ -397,7 +416,7 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  noWeeks:'لا توجد جلسات بعد',noWeeksMsg:'أضف عموداً لكل جلسة بتاريخها، أو جدولاً كاملاً دفعة واحدة (مثلاً كل أحد وثلاثاء).',addWeeks:'إضافة جلسات',
  uid:'الرقم الجامعي',addOne:'إضافة هذا الطالب',addedX:n=>`تمت إضافة ${n}`,pasteList:'أو الصق قائمة — طالب في كل سطر: الرقم، الاسم، الشعبة',found:(n,d)=>`وُجد ${n} طالب${d?` · ${d} موجودون مسبقاً (سيتم تخطيهم)`:''}`,addList:'إضافة القائمة',dupId:'هذا الرقم موجود في المساق',nAdded:n=>`تمت إضافة ${n} طالب`,
  addColT:'إضافة عمود',editColT:'تعديل العمود',addWeekT:'إضافة جلسات',group:'المجموعة',colName:'الاسم',outOfF:'من',howMany:'العدد',manyNote:'عند إضافة أكثر من عمود تُرقّم تلقائياً: «تمرين» × 4 تعطي تمرين 1 … تمرين 4.',manyNoteP:'كل أسبوع عمود، ويجمعها الشيت في درجة مشاركة واحدة.',
- groupsT:'المجموعات والأوزان',groupsNote:'المجموع الفرعي لكل مجموعة = درجاتها ÷ مجموع درجاتها القصوى × وزنها. المشاركة لها شيت مستقل وتظهر كعمود واحد. المجموعات الإضافية لها وزن أيضاً، وتُضاف بعد اكتمال المجموع، ولا يتجاوز المجموع 100.',grp:'المجموعة',wPct:'الوزن %',addGroup:'إضافة مجموعة',addPart:'إضافة بند مشاركة',newPart:'مشاركة جديدة',partSheetH:'شيت مستقل',kCw:'فصلي',kFin:'نهائي',lastPart:'يجب أن يبقى بند مشاركة واحد على الأقل',dragH:'اسحب لإعادة الترتيب · اضغط لتغيير اللون',totalPct:p=>`المجموع ${p}%`,newGroup:'مجموعة جديدة',moveFirst:n=>`انقل أو احذف أعمدتها (${n}) أولاً`,partFixed:'شيت مستقل',
+ groupsT:'توزيع الدرجات',groupsNote:'المجموع الفرعي لكل مجموعة = درجاتها ÷ مجموع درجاتها القصوى × وزنها. المشاركة لها شيت مستقل وتظهر كعمود واحد. المجموعات الإضافية لها وزن أيضاً، وتُضاف بعد اكتمال المجموع، ولا يتجاوز المجموع 100.',grp:'المجموعة',wPct:'الوزن %',addGroup:'إضافة مجموعة',addPart:'إضافة بند مشاركة',newPart:'مشاركة جديدة',partSheetH:'شيت مستقل',kCw:'فصلي',kFin:'نهائي',lastPart:'يجب أن يبقى بند مشاركة واحد على الأقل',dragH:'اسحب لإعادة الترتيب · اضغط لتغيير اللون',totalPct:p=>`المجموع ${p}%`,newGroup:'مجموعة جديدة',moveFirst:n=>`انقل أو احذف أعمدتها (${n}) أولاً`,partFixed:'شيت مستقل',
  newCourseT:'مساق جديد',settingsT:'إعدادات المساق',cName:'اسم المساق',cCode:'الرمز · الفصل',tpl:'المجموعات والأعمدة',tplStd:'افتراضي: مشاركة 10 · تمارين 30 · نصفي 20 · نهائي 40',tplSame:n=>`مثل ${n} (بدون طلاب ولا درجات)`,
  backup:'نسخة احتياطية لكل المساقات',saveBk:'حفظ نسخة',restore:'استعادة…',danger:'منطقة الخطر',delCourse:'حذف هذا المساق',delCourseQ:n=>`حذف «${n}»؟`,delCourseMsg:'سيُحذف كل طلابه ودرجاته من هذا الآيباد. احفظ نسخة احتياطية أولاً إن لم تكن متأكداً.',restored:'تمت الاستعادة',notBk:'هذا ليس ملف نسخة من Marks',dataNote:'الدرجات محفوظة في قاعدة بيانات Firebase، ونسخة منها على الآيباد للعمل بدون إنترنت.',untitled:'مساق بدون اسم',
  keysT:'اختصارات لوحة المفاتيح',keysNote:'اضغط عنوان أي عمود لترتيبه. النصوص ترتّب أبجدياً والدرجات بالقيمة، والخلايا الفارغة دائماً في الآخر.',
@@ -433,14 +452,14 @@ pickHintP:'اضغط على خانة أو عنوان عمود أو رقم طال�
  bulkQ:(v,n)=>`إدخال «${v}» في ${n} خانة؟`,bulkClearQ:n=>`مسح ${n} خانة؟`,bulkSkip:n=>`${n} خانة لا تقبل هذه القيمة وستبقى كما هي.`,bulkNote:'يمكن استرجاع القيم القديمة بالتراجع.',bulkGo:'إدخال للكل',bulkDone:n=>`أُدخلت في ${n} خانة`,bulkBtn:'إدخال قيمة واحدة لكل المحدد…',picked:n=>`${n} محدد`,
  delOne:'حذف هذا الطالب',pickMany:'تحديد عدة طلاب',delSel:n=>`حذف ${n} طالب`,delQ:n=>`حذف ${n} طالب؟`,delMsg:'تُحذف درجاتهم في هذا المساق أيضاً، عند كل من يشاركه. يمكن الاسترجاع بالتراجع.',delDone:n=>`حُذف ${n} طالب`,pickHint:'اضغط أرقام الصفوف للتحديد',
  tNav:'التنقل',openT:'متاح للمساعدين',openNote:'يرى المساعد هذا المساق (طلابه وأعمدته) ويرسل درجاته من Grade عبر المستودع الخاص marks-bus. تراجع كل دفعة قبل تطبيقها. المساق المغلق أو المقفل يرفض درجاته.',busRej:(f,x,r)=>`أرسل ${f} «${x}» لمساق ${r==='locked'?'مقفل':'غير متاح للمساعدين'}: رُفضت`,wInst:'مؤسسة',wTerm:'فصل',wCourse:'مساق',wSec:'شعبة',delW:'حذف',delInstQ:n=>`حذف المؤسسة «${n}»؟`,delTermQ:n=>`حذف الفصل «${n}»؟`,delEmptyMsg:'لا شيء فيه، ولا تتغير مساقاتك.',tNavD:'المؤسسة والفصل والمساقات وشعبها',addInst:'مؤسسة جديدة',addTerm:'فصل جديد',instsT:'المؤسسات والفصول',instsH:'تضيف المؤسسة والفصل بزر + في لوحة التنقل. هنا تعدّل أسماءهما أو تحذفهما، والحذف ممكن فقط إذا كان فارغًا.',instUsed:'في هذه المؤسسة فصول',addInstFirst:'أضف مؤسسة أولًا',noInst:'لا مؤسسات بعد',instNone:'بلا مؤسسة',nameL:'الاسم',
- propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'الفرعي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
+ propsT:'الخصائص',tCourseSet:'إعدادات المساق',idH:'الرقم',subH:'إجمالي',cwH:'الفصلي',finH:'النهائي',tCols:'الأعمدة',tColsD:'إظهار أعمدة هذا العرض أو إخفاؤها',
  termsT:'الفصول',termsH:'ابدأ بإضافة الفصل ومؤسسته (مثلًا: الجامعة الإسلامية · الفصل الأول 2026/2027). كل مساق يتبع فصلًا، وهذه البيانات لتنظيم مساقاتك فقط.',instL:'المؤسسة',termL:'الفصل',instPh:'المؤسسة',termPh:'الفصل الأول 2026/2027',noTerm:'بلا فصل',addTermFirst:'أضف فصلًا في الإعدادات أولًا',termUsed:'في هذا الفصل مساقات',hdOut:m=>`من ${m}`,hdDue:d=>`التسليم ${d}`,pAllPh:'قيمة للكل',
  appSet:'الإعدادات',thDark:'المظهر الداكن',thLight:'المظهر الفاتح',infoL:'شرح',ghKey:'مفتاح GitHub',ghKeyH:'نفس المفتاح الذي في Organize (صلاحية Contents قراءة وكتابة على organize-inbox). به يستقبل Marks الدرجات من Grade وCheck، ويفتح المساقات للمساعدين (marks-bus)، ويضيف التمارين التي لها موعد تسليم إلى Organize.',ghSaved:'حُفظ المفتاح',ghCleared:'حُذف المفتاح',
  dueT:'Organize',due:'موعد التسليم',dueH:'إذا كان للتمرين موعد تسليم يُضاف إلى Organize مهمةً بمراحلها: تجهيز التمرين، إنشاؤه على مودل، رفع الشرح على يوتيوب وربطه، الاستلام، التصحيح، رصد الدرجات والتغذية الراجعة. وعندما يُرصد لكل الطلاب في هذا العمود تُعلَّم مرحلة التصحيح هناك منجزة.',orgSent:'في Organize',orgWait:'بانتظار الإرسال إلى Organize',orgNoKey:'أضف مفتاح GitHub في الإعدادات ليُرسل إلى Organize',orgGraded:'في Organize · صُحّح',orgOwner:'مالك المساق وحده يرسل التمارين إلى Organize',orgNote:n=>`Marks: ${n} تعديل على التمارين`,
  busNew:(f,e,n)=>`درجات جديدة من ${f}: ${e} (${n})`,busOpen:'عرض',busLater:'لاحقًا',busT:f=>`درجات من ${f}`,busFile:(f,c,e,n,g)=>`من ${f}: ${c} · ${e} — ${n} طالب، ${g} لهم درجة.`,impDiff:n=>`${n} تختلف عن الدرجات الموجودة في العمود`,
- delCourseT:'حذف هذا المساق',tStuL:'الطلاب',
+ delCourseT:'حذف هذا المساق',impStu:'كشف طلاب',expMk:'كشف الدرجات',tStuL:'الطلاب',
  cats:['المشاركة','التمارين','الامتحان النصفي','النهائي'],
- K:[['الأسهم','التنقل بين الخلايا'],['⇧ الأسهم','توسيع التحديد'],['⌘ الأسهم','القفز إلى الطرف'],['Return · ⇧ Return','الطالب التالي / السابق'],['Tab · ⇧ Tab','العمود التالي / السابق'],['الكتابة','استبدال قيمة الخلية'],['F2 · ⌃U · نقرتان','تعديل الخلية'],['Delete','مسح الدرجات المحددة'],['⌘C · ⌘X · ⌘V','نسخ وقص ولصق (مع الإكسل وNumbers)'],['⌘D','تعبئة للأسفل'],['⌘A','تحديد الكل'],['⌥↑ · ⌥↓','ترتيب حسب هذا العمود'],['⌘Z · ⇧⌘Z','تراجع، إعادة'],['⌘F','بحث'],['⌘1 – ⌘4','الدرجات · المشاركة · النتيجة · التحليل'],['⌘L','قفل الشيت أو فتحه'],['⌘I','استيراد من Grade'],['N','لوحة الأرقام'],['?','هذه القائمة'],['Esc','إغلاق، أو إلغاء التحديد']]}};
+ K:[['الأسهم','التنقل بين الخلايا'],['⇧ الأسهم','توسيع التحديد'],['⌘ الأسهم','القفز إلى الطرف'],['Return · ⇧ Return','الطالب التالي / السابق'],['Tab · ⇧ Tab','العمود التالي / السابق'],['الكتابة','استبدال قيمة الخلية'],['F2 · ⌃U · نقرتان','تعديل الخلية'],['Delete','مسح الدرجات المحددة'],['⌘C · ⌘X · ⌘V','نسخ وقص ولصق (مع الإكسل وNumbers)'],['⌘D','تعبئة للأسفل'],['⌘A','تحديد الكل'],['⌥↑ · ⌥↓','ترتيب حسب هذا العمود'],['⌘Z · ⇧⌘Z','تراجع، إعادة'],['⌘F','بحث'],['⌘1 – ⌘4','الدرجات · المشاركة · النتيجة · التحليل'],['⌘L','قفل الشيت أو فتحه'],['N','لوحة الأرقام'],['?','هذه القائمة'],['Esc','إغلاق، أو إلغاء التحديد']]}};
 const t=(k,...a)=>{const v=(L[UI.lang]||L.en)[k]??L.en[k];return typeof v==='function'?v(...a):v};
 const rtl=()=>UI.lang==='ar';
 
@@ -539,7 +558,8 @@ function finalRes(c,s){
   else{const a=kindW(c,'cw'),b=kindW(c,'fin');cw=a+b?y*a/(a+b):0;if(rd)cw=Math.round(cw);fin=y-cw}
   return{cw,fin,tot:y,src,orig:p};
 }
-const passOf=(c,s)=>{const v=c.pass.sec[s.sec];return v!=null&&v!==''?+v:+c.pass.all};
+const passOn=c=>!!c.pass&&c.pass.on!==false;  // 2.7 (user 2026-12-10): pass marks have an on/off switch
+const passOf=(c,s)=>+c.pass.all;  // one pass mark per course (user 2026-12-10); old per-section values are ignored
 const wsum=c=>c.cats.filter(k=>!k.bonus).reduce((a,k)=>a+(+k.weight||0),0);
 const catName=k=>{if(!k.part)return k.name;const c=C(),f=c&&c.cats.find(x=>x.part);return(!k.name||k===f&&/^(participation|المشاركة)$/i.test(k.name.trim()))?t('part'):k.name};
 const pd=x=>{const [y,m,d]=String(x).split('-').map(Number);return new Date(y,m-1,d)};
@@ -567,7 +587,7 @@ function vcFor(c,sh){
 function val(c,s,v){switch(v.k){case'sid':return s.sid;case'name':return s.name;case'sec':return s.sec;case'c':return mark(c,s,v.col.id);case'raw':{const r=catRaw(c,s,v.cat);return r.any?r.raw:null}case'sub':return catSub(c,s,v.cat);case'tot':return total(c,s);
   case'f100':return s.f100?1:null;case'cw0':return parts(c,s).cw;case'fin0':return parts(c,s).fin;case'tot0':return graded(c,s)?total(c,s):null;
   case'cwF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).cw:null;case'finF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).fin:null;case'totF':return graded(c,s)||c.ov[s.id]!=null?finalRes(c,s).tot:null;
-  case'res':{if(!graded(c,s)&&c.ov[s.id]==null)return null;return finalRes(c,s).tot>=passOf(c,s)?t('passW'):t('failW')}}}
+  case'res':{if(!passOn(c)||!graded(c,s)&&c.ov[s.id]==null)return null;return finalRes(c,s).tot>=passOf(c,s)?t('passW'):t('failW')}}}
 function isNum(x){return typeof x==='number'||(typeof x==='string'&&x.trim()!==''&&!isNaN(+normNum(x)))}
 function cmp(a,b){if(isNum(a)&&isNum(b))return +normNum(a)-+normNum(b);return coll.compare(String(a),String(b))}
 function rowsFor(c,sh,V){
@@ -599,8 +619,10 @@ function render(){
   renderSide();
   
   const pc=partCat(c),nw=c.cols.filter(x=>x.cat===pc.id).length;
-  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${c.lock.g?ic('lock'):ic('table')}${t('grades')}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${c.lock[PKc(c,k)]?ic('lock'):ic('hand')}${esc(catName(k))} · ${c.cols.filter(x=>x.cat===k.id).length}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${c.lock.r?ic('lock'):ic('flag')}${t('results')}${c.curve.on?' · '+t('curved'):''}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
-  const lk=c.lock[LK()];{const bl=$('#bLock');bl.dataset.ic=lk?'lock':'lock-open';bl.dataset.tk=lk?'tUnlock':'tLock';bl.classList.toggle('lk',!!lk);ST.icons(bl.parentElement);ST.apply(bl.parentElement)}
+  /* the lock sits inside the tab, after its word (user 2026-12-10): open on the chosen tab, closed on any locked tab; a tap toggles it */
+  const tlk=(on,lk)=>on||lk?`<span class="tlk${lk?' lk':''}" data-lk="1" data-tk="${lk?'tUnlock':'tLock'}">${ST.ic(lk?'lock':'lock-open')}</span>`:'';
+  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${ic('table')}${t('grades')}${tlk(sh==='g',c.lock.g)}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${ic('hand')}${esc(catName(k))}${tlk(sh==='p'&&k===pc,c.lock[PKc(c,k)])}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${ic('flag')}${t('results')}${tlk(sh==='r',c.lock.r)}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
+  const lk=c.lock[LK()];ST.apply($('#tabs'));
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#tcard').classList.toggle('locked',!!lk);
   const gw=$('#gw');
@@ -608,13 +630,14 @@ function render(){
   if(sh==='a'){renderAnalysis(c);finish();return}
   if(sh==='p'&&!nw){gw.innerHTML=`<div class="empty"><span class="t24">${t('noWeeks')}</span><span>${t('noWeeksMsg')}</span><button class="btn dark" data-act="addC">${t('addWeeks')}</button></div>`;finish();return}
   const Lp=stickyOff();
-  const addc=(sh==='g'||sh==='p')&&role(c)!=='viewer';  // + at the end of the header row: a new column (or session)
+  const canAdd=(sh==='g'||sh==='p')&&role(c)!=='viewer',addc=canAdd&&sh==='g'&&!c.cols.some(x=>!catOf(c,x.cat)?.part);  // «+» sits in each group's band; the end column only while no group has a column
+  const bplus=k=>canAdd?`<button class="bico" data-act="addC" data-cat="${k.id}" data-tk="${sh==='p'?'tAddW':'tAddC'}">${ST.ic('plus')}</button>`:'';  // + at the end of the header row: a new column (or session)
   const cg=`<colgroup><col style="width:44px">${VC.map(v=>`<col style="width:${v.w}px">`).join('')}${addc?'<col style="width:44px">':''}</colgroup>`;
   const nfx=VC.filter(v=>v.k==='sid'||v.k==='name'||v.k==='sec').length;
-  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${t('student')}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
+  let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${FIND||UI.q?`<span class="bq">${ST.ic('search')}<input type="search" id="q" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(UI.q||'')}"></span>`:`${t('student')}<button class="bico" data-act="find" data-tk="search">${ST.ic('search')}</button>`}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
   if(sh==='r')band+=`<th colspan="4" data-band="o">${t('origL')}</th><th colspan="3" data-band="f" style="background-color:var(--k0)">${t('final')}${c.curve.on?' · '+t('curved'):''}</th><th data-band="x"></th>`;
-  else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}</th>`}
-  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(catName(k))}</th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
+  else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}${bplus(pc)}</th>`}
+  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}${bplus(k)}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
   const so=c.sort[SKs(sh)];
   let hd=`<th class="st" style="inset-inline-start:0;text-align:center" data-c="-1"><span class="m" style="justify-content:center">#</span></th>`;
   VC.forEach((v,i)=>{
@@ -639,13 +662,17 @@ function colsMenu(btn){const c=C();if(!c||SH()==='a')return;const H=hidK(c),all=
   ST.pop(btn,all.map(v=>({ic:H.includes(v.key)?'eye-off':'eye',t:colTitle(v),on:!H.includes(v.key),act:()=>{toggleHid(c,v.key);render();setTimeout(()=>colsMenu(btn),0)}})))}
 // the title of a column in one word where possible; the details go to its bubble (long press or hover)
 const HT={cw0:'cwH',fin0:'finH',cwF:'cwH',finF:'finH'};
+/* «تمرين 3» shows as «الثالث» under its group's band (user 2026-12-10); the stored name stays as typed */
+const ORD_AR=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
+function ordName(n){const m=String(n||'').trim().match(/^\S+\s+([0-9٠-٩]+)$/);if(!m)return n;const k=+normNum(m[1]);if(!(k>=1&&k<=20))return n;
+  return UI.lang==='en'?k+(k%10===1&&k!==11?'st':k%10===2&&k!==12?'nd':k%10===3&&k!==13?'rd':'th'):ORD_AR[k-1]}
 function hdName(c,v){let name,meta;
   if(v.k==='c'&&v.col.date){name=dayName(v.col.date);meta=dm(v.col.date)}
-  else if(v.k==='c'){name=v.col.name;meta='/ '+fmt(+v.col.max)}
-  else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta='/ '+fmt(mx)}
-  else if(v.k==='sub'){name=v.part||v.cat.part?catName(v.cat):v.cat.bonus?t('bonus'):t('subH');meta=v.cat.bonus?'+ '+fmt(+v.cat.weight||0):'/ '+fmt(+v.cat.weight||0)}
-  else if(v.k==='tot'){name=t('total');meta='/ '+fmt(wsum(c))}
-  else if(RT[v.k]){name=t(HT[v.k]||RT[v.k]);meta=v.mx!=null?'/ '+fmt(v.mx):''}
+  else if(v.k==='c'){name=ordName(v.col.name);meta=''}
+  else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta=''}
+  else if(v.k==='sub'){name=v.cat.bonus?t('bonus'):t('subH');meta=''}
+  else if(v.k==='tot'){name='';meta=''}
+  else if(RT[v.k]){name=t(HT[v.k]||RT[v.k]);meta=''}
   else{name=v.label;meta=''}
   return{name,meta}}
 function hdTip(c,v){const d=[];
@@ -713,7 +740,7 @@ function selBar(){const b=$('#selbar'),c=C(),on=!!c&&SH()!=='a'&&FOC==='cell'&&!
 function go(r,c,extend){FOC='cell';sel.r=r;sel.c=c;if(!extend){sel.ar=r;sel.ac=c}clampSel();paintSel();reveal();kpShow()}
 function reveal(){
   const g=$('#g'),gw=$('#gw');if(!g)return;const td=g.tBodies[0].rows[sel.r]?.cells[sel.c+1];if(!td)return;
-  const W=gw.getBoundingClientRect(),b=td.getBoundingClientRect(),top=W.top+72,bottom=W.bottom-36,sw=STW;
+  const W=gw.getBoundingClientRect(),b=td.getBoundingClientRect(),top=W.top+54,bottom=W.bottom-36,sw=STW;
   if(b.top<top)gw.scrollTop-=top-b.top;else if(b.bottom>bottom)gw.scrollTop+=b.bottom-bottom;
   if(sel.c>=2){const lo=W.left+(rtl()?0:sw),hi=W.right-(rtl()?sw:0);if(b.left<lo)gw.scrollLeft-=lo-b.left;else if(b.right>hi)gw.scrollLeft+=b.right-hi}
 }
@@ -818,11 +845,10 @@ kb.addEventListener('keydown',e=>{
   if(m&&code==='KeyY'){e.preventDefault();return undo(true)}
   if(m&&code==='KeyD'){e.preventDefault();return fillDown()}
   if(m&&code==='KeyL'){e.preventDefault();return toggleLock()}
-  if(m&&code==='KeyI'){e.preventDefault();return pickImport()}
   if(m&&code==='Digit1'){e.preventDefault();return setSheet('g')}
   if(m&&code==='Digit2'){e.preventDefault();const L=partCats(C());if(SH()==='p'&&L.length>1){const i=L.indexOf(partCat(C()));return setSheet('p',L[(i+1)%L.length].id)}return setSheet('p')}
   if(m&&code==='KeyA'){e.preventDefault();sel.ar=0;sel.ac=0;sel.r=ROWS.length-1;sel.c=VC.length-1;return paintSel()}
-  if(m&&code==='KeyF'){e.preventDefault();if($('.s-app').classList.contains('s-min'))ST.toggleUI(false);return $('#q').focus()}
+  if(m&&code==='KeyF'){e.preventDefault();if($('.s-app').classList.contains('s-min'))ST.toggleUI(false);return findOpen()}
   if(m&&code==='Digit3'){e.preventDefault();return setSheet('r')}
   if(m&&code==='Digit4'){e.preventDefault();return setSheet('a')}
   if(m)return;
@@ -843,14 +869,15 @@ gw.addEventListener('pointerdown',e=>{
   if(td){const r=+td.dataset.r,c=+td.dataset.c;wasAct=r===sel.r&&c===sel.c&&sel.ar===r&&sel.ac===c;go(r,c,e.shiftKey);if(e.pointerType==='mouse'){drag=true;gw.setPointerCapture(e.pointerId)}focusKb()}
   else if(rh&&!PICK){const r=+rh.dataset.rh;if(!e.shiftKey)sel.ar=r;sel.r=r;sel.ac=0;sel.c=VC.length-1;FOC='row';paintSel();focusKb()}
 });
-gw.addEventListener('mousedown',e=>{if(e.target.closest('td,th'))e.preventDefault()});
+gw.addEventListener('mousedown',e=>{if(e.target.closest('td,th')&&e.target.id!=='q')e.preventDefault()});
 gw.addEventListener('pointermove',e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('td[data-r]');if(el){sel.r=+el.dataset.r;sel.c=+el.dataset.c;paintSel()}});
 gw.addEventListener('pointerup',()=>{drag=false});
 gw.addEventListener('click',e=>{
   if(e.target.closest('[data-act="addS"]'))return dlgStudents();
   if(e.target.closest('[data-act="impS"]'))return pickStudentsFile();
   const rhc=e.target.closest('td[data-rh]');if(rhc){if(PICK){rowTap(+rhc.dataset.rh,rhc,e.shiftKey);return}const r=+rhc.dataset.rh,now=Date.now();if(rhTap&&rhTap.r===r&&now-rhTap.t<400){rhTap=null;openSide('row')}else rhTap={r,t:now};return}
-  if(e.target.closest('[data-act="addC"]'))return dlgCol();
+  {const a=e.target.closest('[data-act="addC"]');if(a)return dlgCol(null,a.dataset.cat)}
+  if(e.target.closest('[data-act="find"]'))return findOpen();
   const td=e.target.closest('td[data-r]')||(e.target===gw?downTd:null);
   if(td&&VC[+td.dataset.c]?.k==='f100'&&!e.shiftKey){startEdit();return}
   if(td&&wasAct&&!kpOn()){wasAct=false;startEdit(null,false);return}
@@ -936,12 +963,12 @@ function dlgStudents(pre,sec0){
     d.querySelector('#addL').onclick=()=>{const P=parseStudents(d.querySelector('#alist').value).filter(s=>!(s.sid&&c.students.some(x=>x.sid===s.sid)));if(!P.length){closeDlg();return}snap();P.forEach(s=>c.students.push({id:uid(),...s}));save();closeDlg();render();toast(t('nAdded',P.length))};
   });
 }
-function dlgCol(col){
+function dlgCol(col,cat0){
   const c=C(),sh=SH(),pc=partCat(c),isNew=!col,isP=col?!!catOf(c,col.cat)?.part:sh==='p';
   if(!guard())return;
   if(isP)return dlgSession(col);
   const gcats=c.cats.filter(k=>!k.part);
-  if(isNew)col=isP?{name:t('weekN'),cat:pc.id,max:2}:{name:t('exercise'),cat:(gcats.find(k=>/exer|تمار/i.test(k.name))||gcats[0]||{}).id,max:10};
+  if(isNew)col=isP?{name:t('weekN'),cat:pc.id,max:2}:{name:t('exercise'),cat:(gcats.find(k=>k.id===cat0)||gcats.find(k=>/exer|تمار/i.test(k.name))||gcats[0]||{}).id,max:10};
   dlg(isNew?t(isP?'addWeekT':'addColT'):t('editColT'),`
     ${isP?'':`<div class="fld"><span class="lab">${t('group')}</span><select id="ccat">${gcats.map(k=>`<option value="${k.id}"${k.id===col.cat?' selected':''}>${esc(k.name)}${k.bonus?` · ${t('xtra')} +${+k.weight||0}%`:` · ${+k.weight||0}%`}</option>`).join('')}</select></div>`}
     <div class="row"><div class="fld"><span class="lab">${t('colName')}</span><input type="text" id="cnm" dir="auto" value="${esc(col.name)}" autofocus></div><div class="fld" style="flex:0 0 100px"><span class="lab">${t('outOfF')}</span><input type="text" id="cmx" inputmode="decimal" value="${esc(col.max)}"></div>${isNew?`<div class="fld" style="flex:0 0 100px"><span class="lab">${t('howMany')}</span><input type="text" id="cn" inputmode="numeric" value="1"></div>`:''}</div>
@@ -1008,13 +1035,29 @@ function bindCats(d,W,colsOf){
   d.querySelector('#padd').onclick=()=>{W.push({id:uid(),name:t('newPart'),weight:0,k:W.length%6,kind:'cw',part:true,bonus:false});draw();box.lastElementChild.querySelector('[data-f=name]').select()};
   return draw}
 const catsOut=W=>W.map(k=>({...k,name:String(k.name).trim()||(k.part?t('newPart'):t('newGroup')),weight:+normNum(k.weight)||0,...(k.bonus?{xw:1}:{})}));
-function dlgCats(){
-  if(!guard())return;const c=C(),W=JSON.parse(JSON.stringify(c.cats));
-  dlg(t('groupsT'),catsHTML(false),`<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="ok">${t('save')}</button>`,d=>{
-    d.classList.add('wide');bindCats(d,W,id=>c.cols.filter(x=>x.cat===id).length);
-    d.querySelector('#ok').onclick=()=>{snap();c.cats=catsOut(W);save();closeDlg();render()}});
-}
+// groups and weights live in the course window: open it with that section unfolded
+function dlgCats(){if(!guard())return;const c=C();if(!c)return;courseSet(c.id);
+  setTimeout(()=>{const sec=document.querySelector('#csBody [data-sec=m-cats]');if(!sec)return;if(sec.classList.contains('min'))sec.querySelector('[data-s=secfold]')?.click();sec.scrollIntoView({block:'start'})},50)}
+function catsBind(b,c){const d=b.querySelector('.catsec');if(!d)return;const W=JSON.parse(JSON.stringify(c.cats)),colsOf=id=>c.cols.filter(x=>x.cat===id).length;let tm=0;
+  /* one line per group: colour grip · name · weight % · فصلي|نهائي|إضافي · delete; core fields and segments (user 2026-12-10) */
+  const kv=k=>k.bonus?'x':k.kind==='fin'?'fin':'cw';
+  const row=(k,i)=>`<div class="cg" data-i="${i}"><button class="cgrip" data-grip style="--gc:var(--k${k.k})" data-tk="dragH">${ic(k.part?'hand':'grip')}</button><label class="s-field"><input data-f="name" dir="auto" value="${esc(k.part?catName(k):k.name)}"></label><label class="s-field w"><input data-f="weight" inputmode="decimal" value="${esc(k.weight)}"><span class="u">%</span></label><div class="s-seg" data-kd>${[['cw',t('kCw')],['fin',t('kFin')],['x',t('xtra')]].map(([v,l])=>`<button data-v="${v}" class="${kv(k)===v?'on':''}">${esc(l)}</button>`).join('')}</div><button class="s-btn" data-del data-ic="trash-2" data-tk="nDel"></button></div>`;
+  const sumH=()=>{const S0=W.filter(k=>!k.bonus).reduce((a,k)=>a+(+normNum(k.weight)||0),0),kw=kd=>W.filter(k=>!k.bonus&&(k.kind||'cw')===kd).reduce((a,k)=>a+(+normNum(k.weight)||0),0);return `${t('kCw')} ${fmt(kw('cw'))} · ${t('kFin')} ${fmt(kw('fin'))} · <span class="${S0!==100?'warnt':''}">${t('totalPct',fmt(S0))}</span>`};
+  const draw=()=>{d.innerHTML=`<div class="cgl">${W.map(row).join('')}</div><span class="s-hint" id="cgsum">${sumH()}</span><div class="cgf"><button class="s-btn w" data-add="g">${ST.ic("plus")}<span>${esc(t('addGroup'))}</span></button><button class="s-btn w" data-add="p">${ic('hand')}<span>${esc(t('addPart'))}</span></button></div>`;ST.icons(d);ST.apply(d)};
+  const commit=()=>{clearTimeout(tm);tm=setTimeout(()=>{const out=catsOut(W);if(JSON.stringify(out)===JSON.stringify(c.cats))return;snap();c.cats=out;save();render()},500)};
+  draw();
+  d.addEventListener('input',e=>{const r=e.target.closest('[data-i]');if(!r)return;const k=W[+r.dataset.i],f=e.target.dataset.f;if(f==='name')k.name=e.target.value;if(f==='weight'){k.weight=e.target.value;$('#cgsum').innerHTML=sumH()}commit()});
+  d.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=a.dataset.add==='p';W.push({id:uid(),name:t(p?'newPart':'newGroup'),weight:0,k:W.length%6,kind:'cw',...(p?{part:true,bonus:false}:{})});draw();commit();d.querySelector('.cg:last-child [data-f=name]').select();return}
+    const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i,k=W[i];
+    const sb=e.target.closest('[data-kd] [data-v]');if(sb){const v=sb.dataset.v;k.bonus=v==='x';if(k.bonus)k.xw=1;else{delete k.xw;k.kind=v}draw();commit();return}
+    if(e.target.closest('[data-del]')){const n=colsOf(k.id);if(n){toast(t('moveFirst',n));return}if(k.part&&W.filter(x=>x.part).length<2){toast(t('lastPart'));return}W.splice(i,1);draw();commit();return}
+    if(e.target.closest('[data-grip]')&&!moved){k.k=(k.k+1)%6;draw();commit()}});
+  let moved=false;d.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;let i=+g.closest('[data-i]').dataset.i;const y0=e.clientY;let on=false;moved=false;const box=d.querySelector('.cgl');
+    const mv=ev=>{if(!on&&Math.abs(ev.clientY-y0)<8)return;on=true;moved=true;ev.preventDefault();const rs=[...box.children];let j=rs.findIndex(r=>{const q=r.getBoundingClientRect();return ev.clientY<q.top+q.height/2});if(j<0)j=rs.length-1;else if(j>i)j--;if(j!==i){const [x]=W.splice(i,1);W.splice(j,0,x);i=j;draw()}};
+    const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(on)commit();setTimeout(()=>moved=false,0)};
+    document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})}
 /* terms: an institution and a term, kept on this device and on every course that uses them (only to organise the courses) */
+let CSINST=null;  // the institution picked in course settings before its term
 const termLabel=x=>x&&x.name?x.name+(x.inst?' · '+x.inst:''):'';
 /* institutions and terms (2.3): two lists on this device; every course carries its term {id,name,inst,instId} */
 const LSget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1135,8 +1178,8 @@ function drawHist(c,D){
     if(two)g+=`<path d="${bp(x0+bw+2,Y(B[i]),bw,ih-(Y(B[i])-P.t))}" style="fill:var(--s2)"/>`}
   const curve=(st,col)=>{if(!st||!(st.sd>0))return'';let d='';for(let x=0;x<=100;x+=1)d+=(x?'L':'M')+X(x).toFixed(1)+','+Y(st.n*10*pdf(x,st.mean,st.sd)).toFixed(1);return `<path d="${d}" fill="none" style="stroke:${col}" stroke-width="2" stroke-linejoin="round"/>`};
   g+=curve(D.s0,'var(--s1)')+curve(D.s1,'var(--s2)');
-  const sec=UI.sec&&UI.sec[c.id],pm=sec&&c.pass.sec[sec]!=null?+c.pass.sec[sec]:+c.pass.all;
-  g+=`<line x1="${X(pm)}" x2="${X(pm)}" y1="${P.t-6}" y2="${P.t+ih}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(pm)+(pm>85?-4:4)}" y="${P.t-8}" text-anchor="${pm>85?'end':'start'}" style="fill:var(--ink);font-weight:600">${t('lgPass')} ${fmt(pm)}</text>`;
+  const sec=UI.sec&&UI.sec[c.id],pm=+c.pass.all;
+  if(passOn(c))g+=`<line x1="${X(pm)}" x2="${X(pm)}" y1="${P.t-6}" y2="${P.t+ih}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(pm)+(pm>85?-4:4)}" y="${P.t-8}" text-anchor="${pm>85?'end':'start'}" style="fill:var(--ink);font-weight:600">${t('lgPass')} ${fmt(pm)}</text>`;
   g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih}" y2="${P.t+ih}" stroke="var(--mute)" stroke-width="1"/>`;
   for(let i=0;i<10;i++)g+=`<rect data-b="${i}" x="${X(i*10)}" y="${P.t}" width="${gwid}" height="${ih}" fill="transparent"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
@@ -1481,9 +1524,11 @@ const sideOn=()=>!$('#propPane').hidden;
 function openSide(f){if(f)FOC=f;$('#propPane').hidden=false;renderProps(true);reveal()}
 function closeSide(){$('#propPane').hidden=true;focusKb()}
 // sections that start folded until the user opens them once
-const DEFOLD={'m-share':1,'m-pass':1,'m-sd':1};
+const DEFOLD={'m-share':1,'m-pass':1,'m-sd':1,'m-cats':1};
 const secF=k=>{if(!k)return false;try{const o=JSON.parse(localStorage.getItem('studio-secs')||'{}');if(k in o)return !!o[k]}catch(e){}return !!DEFOLD[k]};
 const SEC=(title,actions,body,key,big)=>{const f=secF(key);return `<div class="s-sec${f?' min':''}"${key?` data-sec="${key}"`:''}><div class="s-st"><span class="n${big?' big':''}" dir="auto">${esc(title)}</span>${actions||''}${key?`<button class="s-btn" data-s="secfold" data-ic="chevron-up" data-tk="${f?'expand':'collapse'}"></button>`:''}</div>${body}</div>`};
+/* core 1.17.0 rule 16: a section that turns something on/off has the switch instead of the fold arrow; on = open */
+const OSEC=(title,info,body,key,on,dis)=>`<div class="s-sec${on?'':' opt'}" data-sec="${key}"><div class="s-st"><span class="n" dir="auto">${esc(title)}</span>${info?ST.inf(info):''}<button data-s="secopt"${dis?' disabled':''}></button></div>${body}</div>`;
 const PB=(icn,tk,act,cls)=>`<button class="s-btn${cls?' '+cls:''}" data-ic="${icn}" data-tk="${tk}" data-pa="${act}"></button>`;
 const VAL=(l,v,cls)=>`<div class="s-val"><span class="l">${esc(l)}</span><span class="v${cls?' '+cls:''}" dir="auto">${v}</span></div>`;
 const FLD=(k,attrs,v,u,cls)=>`<label class="s-field${cls?' '+cls:''}"><span class="k">${esc(k)}</span><input ${attrs} value="${esc(v??'')}">${u?`<span class="u">${esc(u)}</span>`:''}</label>`;
@@ -1537,7 +1582,7 @@ function colProps(c,v,under){
     else body+=ed?`<div class="s-grid">${FLD(t('colName'),'data-pf="name" dir="auto"',col.name,'','c2')}<span></span>${FLD(t('outOfF'),'data-pf="max" inputmode="decimal"',fmt(+col.max),'')}<button class="s-sel" data-pa="group" style="grid-column:span 1"><span class="v">${esc((catOf(c,col.cat)||{}).name||'')}</span>${ST.ic('chevron-down')}</button><span></span></div>`:VAL(t('outOfF'),fmt(+col.max))+VAL(t('group'),esc(catName(catOf(c,col.cat)||{name:''})));
     body+=sortSeg;
     if(ed){acts=PB('trash-2','delCol','del','bad');
-      body+=`<div class="s-list">${ROWS.length>1?LI('pencil',t('bulkBtn'),'bulkCol'):''}${sh==='g'?LI('download',t('impBtn'),'imp'):''}${LI('circle-dashed',t('fill0'),'zero')}${LI('eraser',t('clearCol'),'clear')}</div>`}
+      body+=`<div class="s-list">${ROWS.length>1?LI('pencil',t('bulkBtn'),'bulkCol'):''}${LI('circle-dashed',t('fill0'),'zero')}${LI('eraser',t('clearCol'),'clear')}</div>`}
   }else if(v.k==='sub'){
     body+=VAL(v.cat.bonus?t('xtra'):t('wPct'),(v.cat.bonus?'+':'')+fmt(+v.cat.weight||0)+'%')+VAL(t('kindL'),esc(t(v.cat.kind==='fin'?'kFin':'kCw')))+sortSeg;
     body+=`<div class="s-list">${v.part?LI('hand',t('openPart',catName(v.cat)),'part'):''}${LI('scale',t('editW'),'cats')}</div>`;
@@ -1562,45 +1607,55 @@ function rowProps(c){
   const ed=!viewer&&!isLocked(),f=graded(c,s)||c.ov[s.id]!=null?finalRes(c,s):null;
   let b=ed?`<div class="s-grid">${FLD(t('uid'),'data-pf="sid" inputmode="numeric"',s.sid,'','c2')}<span></span>${FLD(t('name'),'data-pf="sname" dir="auto"',s.name,'','c3')}${FLD(t('sec'),'data-pf="ssec" dir="auto"',s.sec,'','c2')}<span></span></div>`:VAL(t('uid'),esc(s.sid))+VAL(t('sec'),esc(s.sec||'—'));
   b+=`<div class="s-st" style="margin:0"><span class="n">${esc(t('f100'))}</span></div>`+SEG('f100',[['1',t('yes')],['0',t('no')]],s.f100?'1':'0');
-  b+=VAL(t('cwS'),f?fmt(f.cw):'—')+VAL(t('finS'),f?fmt(f.fin):'—')+VAL(t('total'),f?fmt(f.tot):'—',f?(f.tot>=passOf(c,s)?'ok':'no'):'');
+  b+=VAL(t('cwS'),f?fmt(f.cw):'—')+VAL(t('finS'),f?fmt(f.fin):'—')+VAL(t('total'),f?fmt(f.tot):'—',f&&passOn(c)?(f.tot>=passOf(c,s)?'ok':'no'):'');
   if(!viewer)b+=`<div class="s-list">${LI('list-checks',t('pickMany'),'pick')}</div>`;
   return SEC(s.name||s.sid||t('student'),viewer?'':PB('trash-2','delOne','delRow','bad'),b,'',1);
 }
 // the course (nothing chosen): course, sharing, pass marks, standard-deviation scaling
-function courseProps(c){
+function courseProps(c,full){
   const own=isOwner(c),k=c.curve,dis=c.lock.r||!own,cs=cstats(c);
   const secs=[...new Set(c.students.map(s=>s.sec).filter(Boolean))].sort(coll.compare),nw=c.cols.filter(x=>catOf(c,x.cat)?.part).length;
   const gc=VC.length&&SH()==='g'?VC.filter(v=>v.k==='c'&&!v.cat.bonus):c.cols.filter(x=>!catOf(c,x.cat)?.part&&!catOf(c,x.cat)?.bonus).map(col=>({col}));let mk=0;const all=c.students.length*gc.length;
   c.students.forEach(s=>gc.forEach(v=>{if(mark(c,s,v.col.id)!=null)mk++}));
-  let h=SEC(t('pCourse'),own?PB('trash-2','delCourseT','delCourse','bad'):'',
-    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+`<div class="s-list">${LI('upload',t('tExp'),'exp')}</div>`:`<div class="s-grid">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name,'','c3')}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'','','c3')}<button class="s-sel c3" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(termLabel(c.term)||t('noTerm'))}</span>${ST.ic('chevron-down')}</button></div><div class="s-list">${LI('users',t('tStuL'),'stu','',c.students.length)}${LI('download',t('tImp'),'impc')}${LI('upload',t('tExp'),'exp')}${LI('scale',t('tWts'),'cats')}</div>`)+
-    VAL(t('secsT'),secs.length)+VAL(t('pCols'),c.cols.length-nw)+VAL(t('pSess'),nw)+(all?VAL(t('pMarked'),`${mk} / ${all} · ${Math.round(mk/all*100)}%`):''),'m-course',1);
+  const SEC0=full?(a,b,body)=>`<div class="s-sec">${body}</div>`:SEC;
+  let h=SEC0(t('pCourse'),own?PB('trash-2','delCourseT','delCourse','bad'):'',
+    (role(c)==='viewer'?VAL(t('cName'),esc(c.name))+VAL(t('cCode'),esc(c.code||'—'))+ST.setRow({label:t('tStuL'),value:c.students.length,end:`<button class="s-btn w" data-pa="exp">${ST.ic('upload')}<span>${esc(t('expMk'))}</span></button>`}):`<div class="cs2 n">${FLD(t('cName'),'data-pf="cname" dir="auto"',c.name)}${FLD(t('cCode'),'data-pf="ccode" dir="auto"',c.code||'')}</div><div class="cs2">${(()=>{const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'',I=instData().I,inm=(I.find(x=>x.id===iid)||{}).name||'';return `<button class="s-sel" data-pa="inst"><span class="k">${esc(t('instL'))}</span><span class="v">${esc(inm||'—')}</span>${ST.ic('chevron-down')}</button><button class="s-sel" data-pa="term"><span class="k">${esc(t('termL'))}</span><span class="v">${esc(c.term&&c.term.instId===iid?c.term.name:t('noTerm'))}</span>${ST.ic('chevron-down')}</button>`})()}</div>${ST.setRow({label:t('tStuL'),value:c.students.length,end:`<button class="s-btn w" data-pa="stu">${ST.ic('download')}<span>${esc(t('impStu'))}</span></button><button class="s-btn w" data-pa="exp">${ST.ic('upload')}<span>${esc(t('expMk'))}</span></button>${full&&own?`<button class="s-btn w bad" data-pa="delCourse">${ST.ic('trash-2')}<span>${esc(t('delW'))}</span></button>`:''}`})}`),'m-course',1);
+  // groups and weights: a folding section of the course window (user 2026-12-10), saved as you edit
+  if(full&&role(c)!=='viewer')h+=SEC(t('groupsT'),ST.inf(t('groupsNote')),`<div class="catsec"></div>`+ST.setRow({label:t('passT'),end:`<label class="s-field pmf"><input data-pass="" inputmode="decimal" value="${esc(c.pass.all)}"${passOn(c)?'':' disabled'}></label>${ST.sw(passOn(c),'data-passon')}`}),'m-cats');
   // sharing with colleagues
   let sb='';
   if(!own)sb=`<div class="s-hint" dir="auto">${esc(t('ownerIs',c.ownerEmail||''))} · ${esc(t('yourRole',t(role(c)==='editor'?'roleEd':'roleVi')))}</div>`;
   else{const mem=(c.memberEmails||[]).filter(e=>e!==c.ownerEmail);
-    sb=`<div class="mem"><span class="em">${esc(c.ownerEmail||'')}</span><span class="s-hint">${esc(t('owner'))}</span><span></span></div>`+
+    sb=`<div class="mem own"><span class="s-hint">${esc(t('owner'))}</span><span class="em">${esc(c.ownerEmail||'')}</span></div>`+
       mem.map(e=>`<div class="mem" data-em="${esc(e)}"><span class="em">${esc(e)}</span><div class="s-seg" data-pk="role"><button data-v="ed" class="${(c.editorEmails||[]).includes(e)?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${(c.editorEmails||[]).includes(e)?'':'on'}">${esc(t('roleVi'))}</button></div><button class="s-btn" data-pa="unshare" data-ic="trash-2" data-tk="nDel"></button></div>`).join('')+
-      `<label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-grid"><div class="s-seg c2" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
-  h+=SEC(t('shareT'),own?INF(t('shareNote')):'',sb,'m-share');
+      `<div class="mem add"><label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-seg" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
+  // one «المشاركة» section (user 2026-12-10): colleagues in Marks, then the assistants row (Grade / Check through marks-bus)
+  /* user 2026-12-11: Marks stays on the owner's device only; no sharing with colleagues. Assistants work in Grade / Check and send marks
+     through marks-bus, so the window has one switch «متاح للمساعدين». A course that was already shared keeps its colleague list here
+     only so the owner can remove them. */
+  const mem0=(c.memberEmails||[]).filter(e=>e!==c.ownerEmail);
+  if(own)h+=OSEC(t('openT'),t('openNote'),'','m-bus',!!c.bus);
+  if(own&&mem0.length)h+=SEC(t('shareT'),'',sb.replace(/<div class="mem add">[\s\S]*$/,''),'m-share');
   // 2.5 (user 2026-12-10): open this course to assistants through marks-bus (owner only)
-  if(own)h+=SEC(t('openT'),INF(t('openNote')),SEG('busOn',[['1',t('on')],['0',t('off')]],c.bus?'1':'0'),'m-bus');
   // pass marks
   const pd0=dis||role(c)==='viewer'?' disabled':'';
-  h+=SEC(t('passT'),'',`<div class="s-grid">${FLD(t('passAll'),`data-pass="" inputmode="decimal"${pd0}`,c.pass.all,'','c2')}<span></span>${secs.map(x=>FLD(t('passSec',x),`data-pass="${esc(x)}" inputmode="decimal"${pd0}`,c.pass.sec[x]??'','','c2')+'<span></span>').join('')}</div>`,'m-pass');
+  // pass mark: in «توزيع الدرجات» (full window); the side card keeps no copy
   // standard-deviation scaling
   const cd=dis?' disabled':'';
-  h+=SEC(t('curveT'),cs?INF(t('curveNote',cs.n,fmt(cs.mean),fmt(cs.sd))):'',SEG('curveOn',[['1',t('on')],['0',t('off')]],k.on?'1':'0')+
+  h+=OSEC(t('curveT'),cs?t('curveNote',cs.n,fmt(cs.mean),fmt(cs.sd)):'',
     `<div class="s-grid">${FLD(t('tMean'),`data-cv="mean" inputmode="decimal"${cd}`,k.mean)}${FLD(t('tSd'),`data-cv="sd" inputmode="decimal"${cd}`,k.sd)}<span></span>${FLD(t('tMin'),`data-cv="min" inputmode="decimal"${cd}`,k.min)}${FLD(t('tMax'),`data-cv="max" inputmode="decimal"${cd}`,k.max)}<span></span></div>`+
     `<div class="s-list">${LI(k.noDrop?'check':'square',t('noDrop'),'noDrop',dis?'off':'')}${LI(k.round?'check':'square',t('roundI'),'round',dis?'off':'')}</div>`+
-    (cs?'':`<div class="s-hint">${esc(t('noData'))}</div>`)+(own?'':`<div class="s-hint">${esc(t('onlyOwner'))}</div>`),'m-sd');
+    (cs?'':`<div class="s-hint">${esc(t('noData'))}</div>`)+(own?'':`<div class="s-hint">${esc(t('onlyOwner'))}</div>`),'m-sd',!!k.on,c.lock.r||!own);
+  // import and export: their own section at the bottom (user 2026-12-10)
+  // marks from Grade arrive by themselves (marks-bus); export is the «كشف الدرجات» button beside «كشف طلاب» (user 2026-12-10)
+
   return h;
 }
 let NEWROLE='ed';
 // course settings: a window of its own, opened from the Navigator (the settings button in front of each course)
 function courseSet(id){if(id&&(!C()||C().id!==id))pickCourse(id);const c=C();if(!c)return;
   ST.sheet({title:c.name,body:'<div class="wrapc" id="csBody"></div>',onOpen:d=>{csDraw();bindProps(d.querySelector('#csBody'),csDraw)}})}
-function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c);ST.icons(b);ST.apply(b)}
+function csDraw(){const b=$('#csBody'),c=C();if(!b||!c)return;const a=document.activeElement;if(b.contains(a)&&a.matches('input,textarea'))return;b.innerHTML=courseProps(c,true);catsBind(b,c);ST.icons(b);ST.apply(b)}
 // the start card: courses and sections
 /* 2.4 (core 1.14.0 rule 9, user decision 2026-12-10): the Navigator is one tree, institution › term › course.
    A tap on an institution or a term folds it; press and hold any row for its menu «تسمية · حذف» (renamed in place; user 2026-12-10:
@@ -1669,14 +1724,16 @@ const addInst=()=>askName(t('addInst'),'',v=>{const {I,T}=instData(),x={id:uid()
 // no status line (core 1.11): the sheet card shows «offline» only when it is; account and data size go to Settings › About
 function renderInfo(){
   const net=navigator.onLine,n=$('#netc');if(n){n.hidden=net;if(!net)n.innerHTML=ST.ic('cloud-off')+`<span>${esc(t('offlineS'))}</span>`}
-  ST.info(ME?[ME.email,t('infoK',S.courses.length,Math.ceil(JSON.stringify(S.courses.map(snapC)).length/1024))]:[])}
+  ST.info(ME?[t('infoK',S.courses.length,Math.ceil(JSON.stringify(S.courses.map(snapC)).length/1024))]:[])}
 function renderProg(){renderInfo()}
 // actions in the properties card
 function propAct(a,el){
   const c=C();if(!c)return;const v=VC[sel.c],s=ROWS[sel.r],sh=SH();
   const colOp=fn=>{if(!guard())return;snap();fn();save();redrawCells();renderProps()};
   switch(a){
-    case'term':{if(role(c)==='viewer')return;const T=termsAll();if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name,instId:x.instId||''};UI.term=UI.nTerm=x.id;if(x.instId)UI.nInst=x.instId;saveUI();save();renderProps();renderSide()})}
+    case'inst':{if(role(c)==='viewer')return;const I=instData().I;if(!I.length){toast(t('addTermFirst'));return}const cur=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'';
+      return SEL(el,I.map(x=>({t:x.name,v:x.id})),cur,id=>{CSINST={c:c.id,i:id};renderProps();if(typeof csDraw==='function')csDraw()})}
+    case'term':{if(role(c)==='viewer')return;const iid=CSINST&&CSINST.c===c.id?CSINST.i:(c.term&&c.term.instId)||'';const T=termsAll().filter(x=>!iid||x.instId===iid);if(!T.length){toast(t('addTermFirst'));return appSettings()}return SEL(el,T.map(x=>({t:iid?x.name:termLabel(x),v:x.id})),c.term&&c.term.id,id=>{const x=T.find(y=>y.id===id);if(!x)return;snap();c.term={id:x.id,inst:x.inst||'',name:x.name,instId:x.instId||''};UI.term=UI.nTerm=x.id;if(x.instId)UI.nInst=x.instId;saveUI();save();renderProps();renderSide()})}
     case'delCourse':if(!isOwner(c))return;return confirmDlg(t('delCourseQ',c.name),t('delCourseCloud'),t('delCourse'),()=>{ST.closeSheet();S.courses=S.courses.filter(x=>x!==c);S.cur=S.courses[0]?S.courses[0].id:null;FOC='course';save();render()});
     case'bulkGo':{const inp=document.querySelector('#propBody [data-pf=bulk]');if(!inp)return;const T=bulkTargets();if(T.length>1&&guard())bulkApply(T,inp.value,()=>{});return}
     case'bulkCol':{if(!guard())return;sel.ac=sel.c;sel.r=0;sel.ar=ROWS.length-1;FOC='cell';paintSel();return startEdit(null,false)}
@@ -1730,8 +1787,8 @@ $('#bCols').onclick=e=>colsMenu(e.currentTarget);$('#bSideX').onclick=closeSide;
 {const go2=()=>{const T=bulkTargets(),v=$('#sbV').value;if(T.length>1&&v!==''&&guard())bulkApply(T,v,()=>{$('#sbV').value=''})};$('#sbGo').onclick=go2;
  $('#sbV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go2()}else if(e.key==='Escape'){e.preventDefault();$('#sbV').blur();focusKb()}e.stopPropagation()})}
 $('#ncNew').onclick=()=>dlgCourse(true);
-$('#bLock').onclick=toggleLock;
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
+
+$('#tabs').addEventListener('click',e=>{const tb=e.target.closest('[data-sh]'),l=tb&&tb.querySelector('.tlk');/* a button's children may not be the event target: hit-test the lock by position */if(l&&tb.classList.contains('on')){const r=l.getBoundingClientRect();if(e.clientX>=r.left-4&&e.clientX<=r.right+4)return toggleLock()}const b=e.target.closest('[data-sh]');if(b)setSheet(b.dataset.sh,b.dataset.pc)});
 function pickCourse(id){if(PICK)endPick(true);endEdit(true);S.cur=id;sel={r:0,c:1,ar:0,ac:1};FOC='cell';save();render();focusKb();ST.enter($('#gw'))}
 function navOpen(on){$('#navPane').hidden=!on;UI.navOn=!!on;saveUI();renderSide()}
 $('#bNav').onclick=()=>navOpen($('#navPane').hidden);
@@ -1750,10 +1807,9 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   // a backup comes back as new courses owned by you (new ids), so it never overwrites anyone's live course
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();
-  ST.settings({title:t('appSet'),body:`<div class="st2"><span class="n">${esc(t('account'))}</span></div>
-    <div class="s-row"><span class="acct s-fill">${esc(ME?ME.email:'')}</span><button class="s-btn w" id="aOut">${esc(t('signOut'))}</button></div>
-    <div class="st2"><span class="n">${esc(t('backup'))}</span>${INF(t('dataNote'))}</div>
-    <div class="s-row"><button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button></div>`,
+  /* core 1.17.0 rule 16: label (+ ⓘ) at the start, value after it, buttons at the far end */
+  ST.settings({title:t('appSet'),body:ST.setRow({label:t('account'),value:ME?ME.email:'',end:`<button class="s-btn w" id="aOut">${esc(t('signOut'))}</button>`})+
+    ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
   onOpen:d=>{
     d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     /* core rule 12: the key is the core «مفتاح GitHub» row at the bottom; Marks only adds its hint and what to do after saving */
@@ -1761,7 +1817,12 @@ function appSettings(){renderInfo();
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
 function bindProps(P,redraw){
 P.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b){e.preventDefault();propAct(b.dataset.pa,b)}});
-P.addEventListener('change',e=>{const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
+P.addEventListener('studio:secopt',e=>{const sec=e.target.closest('[data-sec]'),key=sec&&sec.dataset.sec,on=e.detail.on,c=C();if(!c)return;
+  if(key==='m-bus')return propSeg('busOn',on?'1':'0');
+  if(key==='m-sd')return propSeg('curveOn',on?'1':'0');
+  if(key==='m-pass'){if(role(c)==='viewer'){csDraw();renderProps();return}snap();c.pass.on=on;save();render();return}
+  if(key==='m-share'){const mem=(c.memberEmails||[]).filter(x=>x!==c.ownerEmail);if(!on&&mem.length){toast(t('shareOffFirst'));ST.secOpt(sec,true);return}if(!on&&c.bus)propSeg('busOn','0');UI.shareOpen=UI.shareOpen||{};UI.shareOpen[c.id]=on;saveUI()}});
+P.addEventListener('change',e=>{{const bs=e.target.closest&&e.target.closest('[data-buson]');if(bs&&e.detail){propSeg('busOn',e.detail.value?'1':'0');return}}{const ps=e.target.closest&&e.target.closest('[data-passon]');if(ps&&e.detail){const c=C();if(!c||role(c)==='viewer')return;snap();c.pass.on=!!e.detail.value;save();render();if(typeof csDraw==='function')csDraw();return}}const sg=e.target.closest('.s-seg[data-pk]');if(sg&&e.detail){propSeg(sg.dataset.pk,e.detail.value,sg);return}
   const x=e.target;if(x.dataset.pf)propField(x);
   if(x.dataset.cv!=null||x.dataset.pass!=null){if(SH()==='r')redrawCells();renderInfo()}});
 P.addEventListener('keydown',e=>{const x=e.target;if(e.key==='Enter'&&x.matches('input')){e.preventDefault();if(x.dataset.pf==='bulk')return propAct('bulkGo');if(x.dataset.pf==='shareEmail')return shareAdd();x.blur()}
@@ -1771,8 +1832,12 @@ P.addEventListener('input',e=>{const x=e.target,c=C();if(!c)return;
   if(x.dataset.cv!=null){if(!isOwner(c)||c.lock.r)return;const v=normNum(x.value);if(v===''||isNaN(+v))return;c.curve[x.dataset.cv]=+v;save();if(SH()==='a')fillAnalysis(c)}
   if(x.dataset.pass!=null){if(role(c)==='viewer')return;const v=normNum(x.value),key=x.dataset.pass;if(key===''){if(v===''||isNaN(+v))return;c.pass.all=+v}else{if(v==='')delete c.pass.sec[key];else if(!isNaN(+v))c.pass.sec[key]=+v;else return}save();if(SH()==='a')fillAnalysis(c)}})}
 bindProps($('#propBody'),()=>renderProps());
-$('#q').addEventListener('input',e=>{UI.q=e.target.value;render()});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
+/* search lives in the «الطالب» band (user 2026-12-10): the field is drawn with the table, so it keeps focus and caret across renders */
+let FIND=false;
+function findOpen(){FIND=true;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+gw.addEventListener('input',e=>{if(e.target.id!=='q')return;const p=e.target.selectionStart;UI.q=e.target.value;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(p,p)}});
+gw.addEventListener('focusout',e=>{if(e.target.id==='q'&&!e.target.value){FIND=false;setTimeout(render,0)}});
+gw.addEventListener('keydown',e=>{if(e.target.id!=='q')return;if(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'){e.preventDefault();if(e.key==='Escape'){e.target.value='';UI.q='';render()}go(0,sel.c);focusKb()}});
 document.addEventListener('keydown',e=>{
   if(!C()&&!ov)return;
   if(e.key==='Escape'){if(pop){closePop();focusKb();return}if(ov){closeDlg();return}}
@@ -2015,7 +2080,7 @@ if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
 UI.lang=ST.lang();UI.theme=ST.theme();
 if(UI.navOn)navOpen(true);$('#bNav').prepend(document.createRange().createContextualFragment(ST.ic('panel-left','flip')));
 
-$('#q').value=UI.q||'';
+
 applyLang();loginText();$('#lgSub').textContent=t('loading');render();
 
 focusKb();
