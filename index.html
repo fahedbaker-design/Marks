@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.17.1">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.18.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -320,8 +320,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.17.1"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.17.1"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.18.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.18.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -329,7 +329,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.7.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.8.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1109,7 +1109,7 @@ function dlgCourse(pre){   // pre: the term id from the chosen place in the Navi
       migrate(nc);ownCourse(nc);S.courses.push(nc);S.cur=nc.id;save();closeDlg();render()};
   });
 }
-function dlgKeys(){dlg(t('keysT'),`<span class="lab2 note">${INF(t('keysNote'))}</span><div class="keys">${t('K').map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>`,'')}
+function dlgKeys(){ST.keys()}  // Settings › اختصارات (core 1.18.0)
 
 
 /* ---------- analysis: distribution, bell curve, pass marks ---------- */
@@ -1798,9 +1798,7 @@ $('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]'
 // Navigator menu ≡: rare app-wide actions (one home each)
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
-  {ic:dark?'sun':'moon',t:dark?t('thLight'):t('thDark'),act:()=>ST.setTheme(dark?'light':'dark')},
-  {ic:'languages',t:en?'العربية':'English',act:()=>ST.setLang(en?'ar':'en')},
-  {ic:'keyboard',t:t('keysT'),kbd:'?',act:dlgKeys}])};
+  {ic:dark?'sun':'moon',t:dark?t('thLight'):t('thDark'),act:()=>ST.setTheme(dark?'light':'dark')}])};  // core 1.18.0 rule 17: language and shortcuts live in Settings
 // Settings: account, GitHub key, backup of all courses; the core adds App + version, file info and the core version at its bottom
 function saveBackup(){saveFile(`Marks backup ${new Date().toISOString().slice(0,10)}.json`,new Blob([JSON.stringify({courses:S.courses.map(x=>({...snapC(x),id:x.id}))})],{type:'application/json'}))}
 function restoreBackup(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.courses))throw 0;
@@ -2073,7 +2071,7 @@ load();
 let firstUI=false;const oldLang=UI.lang||'ar',oldTheme=UI.theme||'light';try{firstUI=!localStorage.getItem('studio-ui')}catch(e){}
 moveOldNotes();
 const STR={};['en','ar'].forEach(l=>Object.entries(L[l]).forEach(([k,v])=>{if(typeof v==='string'){(STR[k]=STR[k]||{})[l]=v}}));
-ST.init({app:APP,ver:VER,strings:STR,lang:UI.lang,stage:'table.g',update:true,
+ST.init({app:APP,ver:VER,strings:STR,lang:UI.lang,stage:'table.g',update:true,keys:()=>t('K'),
   onLang:l=>{UI.lang=l;saveUI();endEdit(true);applyLang();loginText();render();if(kpOn())kpShow()},
   onTheme:th=>{UI.theme=th;saveUI();if(SH()==='a'&&C())render()}});
 if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
