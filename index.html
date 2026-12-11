@@ -32,7 +32,7 @@ svg.i{width:var(--ic);height:var(--ic)}
 #tabs>button svg.i{width:14px;height:14px}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
 #tabs{flex:1 1 0;padding-inline-start:0;margin-inline-start:-10px;overflow-x:auto;overflow-y:hidden;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;justify-content:stretch;min-width:0}  /* user 2026-12-11: six equal slots (grades, two tables, results, analysis, one spare) from the start of the table */
-#tabs>button{justify-content:center;min-width:0;max-width:none;width:100%;white-space:nowrap;padding-inline:10px}#tabs>button>svg.i{flex:none}#tabs.meas>button{width:max-content}
+#tabs>button{justify-content:center;min-width:0;max-width:none;width:100%;white-space:nowrap;padding-inline:10px}#tabs>button>svg.i{flex:none}#tabs.meas>button{width:max-content}#tabs.ico>button:not(.on) .tl{display:none}#tabs.ico>button:not(.on){padding-inline:8px}
 .g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
 .g tr.band .bq svg.i{width:14px;height:14px;flex:none}
 .g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
@@ -341,7 +341,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.9.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.9.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -633,7 +633,7 @@ function render(){
   const pc=partCat(c),nw=c.cols.filter(x=>x.cat===pc.id).length;
   /* the lock sits inside the tab, after its word (user 2026-12-10): open on the chosen tab, closed on any locked tab; a tap toggles it */
   const tlk=(on,lk)=>on||lk?`<span class="tlk${lk?' lk':''}" data-lk="1" data-tk="${lk?'tUnlock':'tLock'}">${ST.ic(lk?'lock':'lock-open')}</span>`:'';
-  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${ic('table')}${t('grades')}${tlk(sh==='g',c.lock.g)}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${ic('hand')}${esc(catName(k))}${tlk(sh==='p'&&k===pc,c.lock[PKc(c,k)])}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${ic('flag')}${t('results')}${tlk(sh==='r',c.lock.r)}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
+  $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${ic('table')}<span class="tl">${t('grades')}</span>${tlk(sh==='g',c.lock.g)}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${ic('hand')}<span class="tl">${esc(catName(k))}</span>${tlk(sh==='p'&&k===pc,c.lock[PKc(c,k)])}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${ic('flag')}<span class="tl">${t('results')}</span>${tlk(sh==='r',c.lock.r)}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}<span class="tl">${t('analysis')}</span></button>`;
   const lk=c.lock[LK()];ST.apply($('#tabs'));tabsFit();
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#tcard').classList.toggle('locked',!!lk);
@@ -679,11 +679,14 @@ const ORD_AR=['الأول','الثاني','الثالث','الرابع','الخ�
 function ordName(n){const m=String(n||'').trim().match(/^\S+\s+([0-9٠-٩]+)$/);if(!m)return n;const k=+normNum(m[1]);if(!(k>=1&&k<=20))return n;
   return UI.lang==='en'?k+(k%10===1&&k!==11?'st':k%10===2&&k!==12?'nd':k%10===3&&k!==13?'rd':'th'):ORD_AR[k-1]}
 /* 2.9.0 (user 2026-12-11): six equal tab slots, each wide enough for its icon, name and lock with the inner margin */
-function tabsFit(){const T=$('#tabs');if(!T)return;const n=T.children.length;T.style.gridTemplateColumns=`repeat(${Math.max(n,1)},max-content)`;T.classList.add('meas');
+function tabsFit(){const T=$('#tabs');if(!T)return;const n=T.children.length;T.classList.remove('ico');T.style.gridTemplateColumns=`repeat(${Math.max(n,1)},max-content)`;T.classList.add('meas');
   const w=Math.ceil(Math.max(0,...[...T.children].map(b=>b.getBoundingClientRect().width)));T.classList.remove('meas');
   // the real tabs never shrink below their content; the spare slots give way first, then the bar scrolls (core .s-tabs)
   const sp=n<6?` repeat(${6-n},minmax(0,1fr))`:'',fits=n*w+(n-1)*4<=T.clientWidth;
-  // equal slots when there is room; on a narrow screen each tab keeps its own width so none is cut
+  T.style.gridTemplateColumns=`repeat(${n},max-content)`;T.classList.add('meas');const sum=[...T.children].reduce((a,b)=>a+b.getBoundingClientRect().width,0)+(n-1)*4;T.classList.remove('meas');
+  // equal slots when there is room; then each tab at its own width; on a narrow screen (2.9.1, user 2026-12-11) icons only with a tooltip, the chosen tab keeps its name
+  const ico=!fits&&sum>T.clientWidth;T.classList.toggle('ico',ico);
+  [...T.children].forEach(b=>{const l=b.querySelector('.tl');if(ico&&l)b.dataset.tip=l.textContent;else delete b.dataset.tip});
   T.style.gridTemplateColumns=(fits?`repeat(${n},minmax(${w}px,1fr))`:`repeat(${n},minmax(max-content,1fr))`)+sp}
 addEventListener('resize',()=>tabsFit());
 function hdName(c,v){let name,meta;
