@@ -31,7 +31,8 @@ svg.i{width:var(--ic);height:var(--ic)}
 #tabs>button{display:inline-flex;align-items:center;gap:6px}
 #tabs>button svg.i{width:14px;height:14px}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
-#tabs{flex:1;justify-content:center}  /* user 2026-12-10: the tabs in the middle of the top bar */
+#tabs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;justify-content:stretch;min-width:0}  /* user 2026-12-11: six equal slots (grades, two tables, results, analysis, one spare) from the start of the table */
+#tabs>button{justify-content:center;min-width:0;max-width:none;width:100%;overflow:hidden;white-space:nowrap}
 .g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
 .g tr.band .bq svg.i{width:14px;height:14px;flex:none}
 .g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
