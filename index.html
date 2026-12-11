@@ -31,8 +31,8 @@ svg.i{width:var(--ic);height:var(--ic)}
 #tabs>button{display:inline-flex;align-items:center;gap:6px}
 #tabs>button svg.i{width:14px;height:14px}
 .locknote{font-size:var(--fs);font-weight:600;color:var(--bad);white-space:nowrap}
-#tabs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;justify-content:stretch;min-width:0}  /* user 2026-12-11: six equal slots (grades, two tables, results, analysis, one spare) from the start of the table */
-#tabs>button{justify-content:center;min-width:0;max-width:none;width:100%;overflow:hidden;white-space:nowrap}
+#tabs{flex:1 1 0;overflow-x:auto;overflow-y:hidden;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;justify-content:stretch;min-width:0}  /* user 2026-12-11: six equal slots (grades, two tables, results, analysis, one spare) from the start of the table */
+#tabs>button{justify-content:center;min-width:0;max-width:none;width:100%;white-space:nowrap;padding-inline:10px}#tabs>button>svg.i{flex:none}#tabs.meas>button{width:max-content}
 .g tr.band .bq{display:flex;align-items:center;gap:4px;color:var(--ink2)}
 .g tr.band .bq svg.i{width:14px;height:14px;flex:none}
 .g tr.band .bq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:400;color:var(--ink);padding:0}
@@ -49,9 +49,9 @@ svg.i{width:var(--ic);height:var(--ic)}
 table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-variant-numeric:tabular-nums;margin-bottom:24px}
 .g th,.g td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-color:var(--cell)}
 .g thead th{position:sticky;z-index:3;background-color:var(--head);text-align:start;cursor:pointer}
-.g tr.band th{top:0;height:26px;font-size:var(--fx);font-weight:600;color:var(--ink)}
-.g tr.hd th{top:26px;height:26px;vertical-align:middle;line-height:16px;white-space:nowrap}
-.g tr.hd th .n{display:inline;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis}
+.g tr.band th{top:0;height:34px;font-size:var(--f);font-weight:600;color:var(--ink)}
+.g tr.hd th{top:34px;height:34px;vertical-align:middle;line-height:16px;white-space:nowrap}
+.g tr.hd th .n{display:inline;font-weight:600;font-size:var(--f);overflow:hidden;text-overflow:ellipsis}
 .g tr.hd th .m{display:inline-flex;vertical-align:middle;margin-inline-start:4px;align-items:center;gap:4px;font-size:var(--fx);color:var(--ink3);font-weight:400}
 .g tr.hd th .m svg{width:12px;height:12px;stroke:var(--acc);stroke-width:2}
 .g th.inact .n,.g th.inact .m{opacity:.45}
@@ -240,7 +240,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .pane{width:var(--cw);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--card)}
 .pane[hidden]{display:none}
 #navPane{border-inline-end:1px solid var(--line)}
-#navTree{margin:0;padding:6px}   /* 2.4: the tree keeps the side-card width; only a small inner margin so the counts stay inside */
+#navTree{margin:0;padding:1px 6px 6px}  /* 2.9.0: tree rows (32 + 2) line up with the table rows (34) */   /* 2.4: the tree keeps the side-card width; only a small inner margin so the counts stay inside */
 #propPane{border-inline-start:1px solid var(--line)}
 .pane>.s-top{border-bottom:1px solid var(--line)}
 .pane>.pb{flex:1;min-height:0;overflow:auto}
@@ -634,7 +634,7 @@ function render(){
   /* the lock sits inside the tab, after its word (user 2026-12-10): open on the chosen tab, closed on any locked tab; a tap toggles it */
   const tlk=(on,lk)=>on||lk?`<span class="tlk${lk?' lk':''}" data-lk="1" data-tk="${lk?'tUnlock':'tLock'}">${ST.ic(lk?'lock':'lock-open')}</span>`:'';
   $('#tabs').innerHTML=`<button data-sh="g" class="${sh==='g'?'on':''}">${ic('table')}${t('grades')}${tlk(sh==='g',c.lock.g)}</button>${partCats(c).map(k=>`<button data-sh="p" data-pc="${k.id}" class="${sh==='p'&&k===pc?'on':''}">${ic('hand')}${esc(catName(k))}${tlk(sh==='p'&&k===pc,c.lock[PKc(c,k)])}</button>`).join('')}<button data-sh="r" class="${sh==='r'?'on':''}">${ic('flag')}${t('results')}${tlk(sh==='r',c.lock.r)}</button><button data-sh="a" class="${sh==='a'?'on':''}">${ic('chart')}${t('analysis')}</button>`;
-  const lk=c.lock[LK()];ST.apply($('#tabs'));
+  const lk=c.lock[LK()];ST.apply($('#tabs'));tabsFit();
   $('#locknote').textContent=lk?t('lockedNote'):'';
   $('#tcard').classList.toggle('locked',!!lk);
   const gw=$('#gw');
@@ -649,7 +649,7 @@ function render(){
   let band=`<th class="st" style="inset-inline-start:0"></th><th class="st" colspan="${NST}" style="inset-inline-start:${Lp[0]}px" data-band="fix">${FIND||UI.q?`<span class="bq">${ST.ic('search')}<input type="search" id="q" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(UI.q||'')}"></span>`:`${t('student')}<button class="bico" data-act="find" data-tk="search">${ST.ic('search')}</button>`}</th>${nfx>NST?`<th data-band="fix" colspan="${nfx-NST}"></th>`:''}`;
   if(sh==='r')band+=`<th colspan="4" data-band="o">${t('origL')}</th><th colspan="3" data-band="f" style="background-color:var(--k0)">${t('final')}${c.curve.on?' · '+t('curved'):''}</th><th data-band="x"></th>`;
   else if(sh==='p'){const mx=[...new Set(c.cols.filter(x=>x.cat===pc.id).map(x=>+x.max))];band+=`<th colspan="${nw+2}" data-band="${pc.id}" style="background-color:var(--k${pc.k})">${esc(catName(pc))} · ${pc.bonus?t('xtra')+' · +'+(+pc.weight||0)+'%':(+pc.weight||0)+'%'}${mx.length===1?' · '+t('sesEach',fmt(mx[0])):''}${bplus(pc)}</th>`}
-  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})"></th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}${bplus(k)}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
+  else{c.cats.forEach(k=>{const n=k.part?0:c.cols.filter(x=>x.cat===k.id).length;if(k.part)band+=`<th data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(catName(k))}</th>`;else if(n)band+=`<th colspan="${n+1}" data-band="${k.id}" style="background-color:var(--k${k.k})">${esc(k.name)} · ${k.bonus?t('xtra')+' · +'+(+k.weight||0)+'%':(+k.weight||0)+'%'}${bplus(k)}</th>`});band+=`<th data-band="tot">${t('course')}</th>`}
   const so=c.sort[SKs(sh)];
   let hd=`<th class="st" style="inset-inline-start:0;text-align:center" data-c="-1"><span class="m" style="justify-content:center">#</span></th>`;
   VC.forEach((v,i)=>{
@@ -678,12 +678,20 @@ const HT={cw0:'cwH',fin0:'finH',cwF:'cwH',finF:'finH'};
 const ORD_AR=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
 function ordName(n){const m=String(n||'').trim().match(/^\S+\s+([0-9٠-٩]+)$/);if(!m)return n;const k=+normNum(m[1]);if(!(k>=1&&k<=20))return n;
   return UI.lang==='en'?k+(k%10===1&&k!==11?'st':k%10===2&&k!==12?'nd':k%10===3&&k!==13?'rd':'th'):ORD_AR[k-1]}
+/* 2.9.0 (user 2026-12-11): six equal tab slots, each wide enough for its icon, name and lock with the inner margin */
+function tabsFit(){const T=$('#tabs');if(!T)return;const n=T.children.length;T.style.gridTemplateColumns=`repeat(${Math.max(n,1)},max-content)`;T.classList.add('meas');
+  const w=Math.ceil(Math.max(0,...[...T.children].map(b=>b.getBoundingClientRect().width)));T.classList.remove('meas');
+  // the real tabs never shrink below their content; the spare slots give way first, then the bar scrolls (core .s-tabs)
+  const sp=n<6?` repeat(${6-n},minmax(0,1fr))`:'',fits=n*w+(n-1)*4<=T.clientWidth;
+  // equal slots when there is room; on a narrow screen each tab keeps its own width so none is cut
+  T.style.gridTemplateColumns=(fits?`repeat(${n},minmax(${w}px,1fr))`:`repeat(${n},minmax(max-content,1fr))`)+sp}
+addEventListener('resize',()=>tabsFit());
 function hdName(c,v){let name,meta;
   if(v.k==='c'&&v.col.date){name=dayName(v.col.date);meta=dm(v.col.date)}
   else if(v.k==='c'){name=ordName(v.col.name);meta=''}
   else if(v.k==='raw'){const mx=c.cols.filter(x=>x.cat===v.cat.id&&isAct(c,x)).reduce((a,x)=>a+(+x.max||0),0);name=t('total');meta=''}
   else if(v.k==='sub'){name=v.cat.bonus?t('bonus'):t('subH');meta=''}
-  else if(v.k==='tot'){name='';meta=''}
+  else if(v.k==='tot'){name=t('subH');meta=''}  // user 2026-12-11: «المساق» › «إجمالي»
   else if(RT[v.k]){name=t(HT[v.k]||RT[v.k]);meta=''}
   else{name=v.label;meta=''}
   return{name,meta}}
