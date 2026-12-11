@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.17.0">
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.18.1">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -174,6 +174,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .cg{display:grid;grid-template-columns:24px minmax(0,1fr) 64px auto var(--c);gap:6px;align-items:center}
 .cg>.s-field{min-width:0}.cg>.s-seg{height:var(--c)}
 .cgrip{width:24px;height:var(--c);border:0;padding:0;background:none;color:var(--gc);display:grid;place-items:center;cursor:grab;touch-action:none}
+.me{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block}
 .pmf{width:88px;flex:none}
 .cgf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cgf>.sp{flex:1}
 .kindseg{width:164px}.kindseg button{flex:1;justify-content:center}
@@ -288,12 +289,13 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
         <span class="locknote" id="locknote"></span>
         
         <span class="netc" id="netc" hidden></span>
+        <button class="s-btn" id="bAdd"></button>  <!-- user 2026-12-11: «+» right before the eye -->
         <button class="s-btn" id="bCols" data-ic="eye" data-tk="tCols"></button>
         <span class="s-vsep"></span>
         <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
         <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
         <span class="s-vsep"></span>
-        <button class="s-btn" id="bAdd"></button><button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
+        <button class="s-btn" id="bMenu" data-ic="menu" data-tk="tMenu"></button>
       </div>
       <div class="tbody">
         <aside class="pane" id="navPane" hidden>
@@ -320,8 +322,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.17.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.17.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.18.1"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.18.1"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -329,7 +331,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.7.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.8.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1109,7 +1111,7 @@ function dlgCourse(pre){   // pre: the term id from the chosen place in the Navi
       migrate(nc);ownCourse(nc);S.courses.push(nc);S.cur=nc.id;save();closeDlg();render()};
   });
 }
-function dlgKeys(){dlg(t('keysT'),`<span class="lab2 note">${INF(t('keysNote'))}</span><div class="keys">${t('K').map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>`,'')}
+function dlgKeys(){ST.keys()}  // Settings › اختصارات (core 1.18.0)
 
 
 /* ---------- analysis: distribution, bell curve, pass marks ---------- */
@@ -1796,11 +1798,11 @@ ST.addMenu($('#bAdd'),()=>{const P=navPlace(),c=P.course||C();return[{ic:'gradua
   {ic:'file',t:t('wCourse'),act:()=>dlgCourse(P.term?P.term.id:'')},...(c&&role(c)!=='viewer'?[{ic:'users-round',t:t('wSec'),act:addSection}]:[])]});
 $('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]');NAVAT=r?r.dataset.tid:''},true);
 // Navigator menu ≡: rare app-wide actions (one home each)
+/* user 2026-12-11: ≡ shows the Google profile picture; its menu starts with the account (email · sign out), which left Settings */
+function meBtn(){const b=$('#bMenu');if(!b)return;if(ME&&ME.photo){b.innerHTML=`<img class="me" src="${esc(ME.photo)}" alt="" referrerpolicy="no-referrer">`;b.querySelector('img').onerror=()=>{b.innerHTML=ST.ic('menu')}}}
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
-  {ic:'settings',t:t('appSet'),act:appSettings},'-',
-  {ic:dark?'sun':'moon',t:dark?t('thLight'):t('thDark'),act:()=>ST.setTheme(dark?'light':'dark')},
-  {ic:'languages',t:en?'العربية':'English',act:()=>ST.setLang(en?'ar':'en')},
-  {ic:'keyboard',t:t('keysT'),kbd:'?',act:dlgKeys}])};
+  ...(ME?[{ic:'users-round',t:ME.email,act:()=>{}},{ic:'door-open',t:t('signOut'),act:()=>{stopSync();signOut(auth)}},'-']:[]),
+  {ic:'settings',t:t('appSet'),act:appSettings}])};  // core 1.18.x rules 17: language, dark mode and shortcuts live in Settings
 // Settings: account, GitHub key, backup of all courses; the core adds App + version, file info and the core version at its bottom
 function saveBackup(){saveFile(`Marks backup ${new Date().toISOString().slice(0,10)}.json`,new Blob([JSON.stringify({courses:S.courses.map(x=>({...snapC(x),id:x.id}))})],{type:'application/json'}))}
 function restoreBackup(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.courses))throw 0;
@@ -1808,10 +1810,8 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();
   /* core 1.17.0 rule 16: label (+ ⓘ) at the start, value after it, buttons at the far end */
-  ST.settings({title:t('appSet'),body:ST.setRow({label:t('account'),value:ME?ME.email:'',end:`<button class="s-btn w" id="aOut">${esc(t('signOut'))}</button>`})+
-    ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
+  ST.settings({title:t('appSet'),body:ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
   onOpen:d=>{
-    d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     /* core rule 12: the key is the core «مفتاح GitHub» row at the bottom; Marks only adds its hint and what to do after saving */
     const kr=d.querySelector('[data-s=ghkey]');if(kr)kr.addEventListener('click',e=>{e.stopPropagation();ST.ghKey({back:true,hint:t('ghKeyH'),onSave:v=>{if(v){busLater();busCheck();orgLater()}}})});
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
@@ -2063,7 +2063,7 @@ $('#lgLang').onclick=()=>ST.setLang(rtl()?'en':'ar');
 {let rd=null;try{rd=localStorage.getItem('marks-redir');localStorage.removeItem('marks-redir')}catch(e){}
  if(rd)getRedirectResult(auth,browserPopupRedirectResolver).catch(e=>{$('#lgErr').textContent=t('signErr',e.code||e.message);$('#gPop').hidden=false})}
 onAuthStateChanged(auth,u=>{
-  if(u){ME={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||''};startSync()}
+  if(u){ME={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||'',photo:u.photoURL||''};meBtn();startSync()}
   else{ME=null;stopSync();$('#login').hidden=false;$('#gIn').hidden=false;$('#lgErr').textContent='';loginText();render()}
 });
 addEventListener('online',()=>renderInfo());addEventListener('offline',()=>renderInfo());
@@ -2073,7 +2073,7 @@ load();
 let firstUI=false;const oldLang=UI.lang||'ar',oldTheme=UI.theme||'light';try{firstUI=!localStorage.getItem('studio-ui')}catch(e){}
 moveOldNotes();
 const STR={};['en','ar'].forEach(l=>Object.entries(L[l]).forEach(([k,v])=>{if(typeof v==='string'){(STR[k]=STR[k]||{})[l]=v}}));
-ST.init({app:APP,ver:VER,strings:STR,lang:UI.lang,stage:'table.g',update:true,
+ST.init({app:APP,ver:VER,strings:STR,lang:UI.lang,stage:'table.g',update:true,keys:()=>t('K'),
   onLang:l=>{UI.lang=l;saveUI();endEdit(true);applyLang();loginText();render();if(kpOn())kpShow()},
   onTheme:th=>{UI.theme=th;saveUI();if(SH()==='a'&&C())render()}});
 if(firstUI){ST.setTheme(oldTheme);ST.setLang(oldLang)}
