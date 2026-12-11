@@ -174,6 +174,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 .cg{display:grid;grid-template-columns:24px minmax(0,1fr) 64px auto var(--c);gap:6px;align-items:center}
 .cg>.s-field{min-width:0}.cg>.s-seg{height:var(--c)}
 .cgrip{width:24px;height:var(--c);border:0;padding:0;background:none;color:var(--gc);display:grid;place-items:center;cursor:grab;touch-action:none}
+.me{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block}
 .pmf{width:88px;flex:none}
 .cgf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cgf>.sp{flex:1}
 .kindseg{width:164px}.kindseg button{flex:1;justify-content:center}
@@ -1796,7 +1797,10 @@ ST.addMenu($('#bAdd'),()=>{const P=navPlace(),c=P.course||C();return[{ic:'gradua
   {ic:'file',t:t('wCourse'),act:()=>dlgCourse(P.term?P.term.id:'')},...(c&&role(c)!=='viewer'?[{ic:'users-round',t:t('wSec'),act:addSection}]:[])]});
 $('#navBody').addEventListener('click',e=>{const r=e.target.closest('[data-tid]');NAVAT=r?r.dataset.tid:''},true);
 // Navigator menu ≡: rare app-wide actions (one home each)
+/* user 2026-12-11: ≡ shows the Google profile picture; its menu starts with the account (email · sign out), which left Settings */
+function meBtn(){const b=$('#bMenu');if(!b)return;if(ME&&ME.photo){b.innerHTML=`<img class="me" src="${esc(ME.photo)}" alt="" referrerpolicy="no-referrer">`;b.querySelector('img').onerror=()=>{b.innerHTML=ST.ic('menu')}}}
 $('#bMenu').onclick=e=>{const dark=ST.theme()==='dark',en=ST.lang()==='en';ST.pop(e.currentTarget,[
+  ...(ME?[{ic:'users-round',t:ME.email,act:()=>{}},{ic:'door-open',t:t('signOut'),act:()=>{stopSync();signOut(auth)}},'-']:[]),
   {ic:'settings',t:t('appSet'),act:appSettings},'-',
   {ic:dark?'sun':'moon',t:dark?t('thLight'):t('thDark'),act:()=>ST.setTheme(dark?'light':'dark')}])};  // core 1.18.0 rule 17: language and shortcuts live in Settings
 // Settings: account, GitHub key, backup of all courses; the core adds App + version, file info and the core version at its bottom
@@ -1806,10 +1810,8 @@ function restoreBackup(){const i=document.createElement('input');i.type='file';i
   j.courses.forEach(x=>{migrate(x);const n=JSON.parse(JSON.stringify(x));n.id=uid();ownCourse(n);S.courses.push(n);S.cur=n.id});save();ST.closeSheet();render();toast(t('restoredN',j.courses.length))}catch(_){toast(t('notBk'))}};i.click()}
 function appSettings(){renderInfo();
   /* core 1.17.0 rule 16: label (+ ⓘ) at the start, value after it, buttons at the far end */
-  ST.settings({title:t('appSet'),body:ST.setRow({label:t('account'),value:ME?ME.email:'',end:`<button class="s-btn w" id="aOut">${esc(t('signOut'))}</button>`})+
-    ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
+  ST.settings({title:t('appSet'),body:ST.setRow({label:t('backup'),info:t('dataNote'),end:`<button class="s-btn w" id="aBk">${ST.ic('save')}<span>${esc(t('saveBk'))}</span></button><button class="s-btn w" id="aRs">${ST.ic('download')}<span>${esc(t('restore'))}</span></button>`}),
   onOpen:d=>{
-    d.querySelector('#aOut').onclick=()=>{ST.closeSheet();stopSync();signOut(auth)};
     /* core rule 12: the key is the core «مفتاح GitHub» row at the bottom; Marks only adds its hint and what to do after saving */
     const kr=d.querySelector('[data-s=ghkey]');if(kr)kr.addEventListener('click',e=>{e.stopPropagation();ST.ghKey({back:true,hint:t('ghKeyH'),onSave:v=>{if(v){busLater();busCheck();orgLater()}}})});
     d.querySelector('#aBk').onclick=saveBackup;d.querySelector('#aRs').onclick=restoreBackup}})}
@@ -2061,7 +2063,7 @@ $('#lgLang').onclick=()=>ST.setLang(rtl()?'en':'ar');
 {let rd=null;try{rd=localStorage.getItem('marks-redir');localStorage.removeItem('marks-redir')}catch(e){}
  if(rd)getRedirectResult(auth,browserPopupRedirectResolver).catch(e=>{$('#lgErr').textContent=t('signErr',e.code||e.message);$('#gPop').hidden=false})}
 onAuthStateChanged(auth,u=>{
-  if(u){ME={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||''};startSync()}
+  if(u){ME={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||'',photo:u.photoURL||''};meBtn();startSync()}
   else{ME=null;stopSync();$('#login').hidden=false;$('#gIn').hidden=false;$('#lgErr').textContent='';loginText();render()}
 });
 addEventListener('online',()=>renderInfo());addEventListener('offline',()=>renderInfo());
