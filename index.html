@@ -1630,8 +1630,12 @@ function courseProps(c,full){
       mem.map(e=>`<div class="mem" data-em="${esc(e)}"><span class="em">${esc(e)}</span><div class="s-seg" data-pk="role"><button data-v="ed" class="${(c.editorEmails||[]).includes(e)?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${(c.editorEmails||[]).includes(e)?'':'on'}">${esc(t('roleVi'))}</button></div><button class="s-btn" data-pa="unshare" data-ic="trash-2" data-tk="nDel"></button></div>`).join('')+
       `<div class="mem add"><label class="s-field"><input data-pf="shareEmail" inputmode="email" autocapitalize="off" dir="ltr" placeholder="${esc(t('shareEmail'))}"></label><div class="s-seg" data-pk="newRole"><button data-v="ed" class="${NEWROLE==='ed'?'on':''}">${esc(t('roleEd'))}</button><button data-v="vi" class="${NEWROLE==='vi'?'on':''}">${esc(t('roleVi'))}</button></div><button class="s-btn f" data-pa="share" data-ic="plus" data-tk="shareAdd"></button></div>`}
   // one «المشاركة» section (user 2026-12-10): colleagues in Marks, then the assistants row (Grade / Check through marks-bus)
-  if(own)sb+=ST.setRow({label:t('openT'),info:t('openNote'),end:ST.sw(!!c.bus,'data-buson')});
-  h+=own?OSEC(t('shareS'),t('shareNote'),sb,'m-share',!!(c.memberEmails||[]).filter(e=>e!==c.ownerEmail).length||!!c.bus||!!UI.shareOpen?.[c.id]):SEC(t('shareS'),'',sb,'m-share');
+  /* user 2026-12-11: Marks stays on the owner's device only; no sharing with colleagues. Assistants work in Grade / Check and send marks
+     through marks-bus, so the window has one switch «متاح للمساعدين». A course that was already shared keeps its colleague list here
+     only so the owner can remove them. */
+  const mem0=(c.memberEmails||[]).filter(e=>e!==c.ownerEmail);
+  if(own)h+=OSEC(t('openT'),t('openNote'),'','m-bus',!!c.bus);
+  if(own&&mem0.length)h+=SEC(t('shareT'),'',sb.replace(/<div class="mem add">[\s\S]*$/,''),'m-share');
   // 2.5 (user 2026-12-10): open this course to assistants through marks-bus (owner only)
   // pass marks
   const pd0=dis||role(c)==='viewer'?' disabled':'';
