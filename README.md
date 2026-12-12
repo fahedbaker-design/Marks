@@ -1,6 +1,6 @@
-# Marks
+# Grade
 
-Grade sheet for the iPad (Studio family: Grade, Marks, Check, Organize, Design — UI from Studio Core).
+Grade sheet for the iPad (Studio family: Grade, Sketch, Check, Organize, Design, Build, Animate — UI from Studio Core).
 
 - App: https://marks-512a7.firebaseapp.com
 - Every push to `main` is published to Firebase Hosting by `.github/workflows/deploy.yml`

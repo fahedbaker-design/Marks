@@ -1,4 +1,4 @@
-name: Deploy Marks to Firebase Hosting
+name: Deploy Grade to Firebase Hosting
 
 on:
   push:
