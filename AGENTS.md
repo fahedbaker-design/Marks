@@ -5,7 +5,7 @@ Read `https://github.com/fahedbaker-design/Studio-core/blob/main/AGENTS.md` firs
 - Every push to `main` deploys to Firebase Hosting (`.github/workflows/deploy.yml`). Push only working code.
 - Bump `APP_VER` in `index.html` and `V` in `sw.js` together.
 
-## `organize-inbox/marks-index.json` (written by Grade, read by Draw and Check)
+## `organize-inbox/marks-index.json` (written by Grade, read by Sketch and Check)
 Since 2.4.0:
 ```
 { "at": ISO time,
