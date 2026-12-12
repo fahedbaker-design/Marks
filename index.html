@@ -1,5 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Marks</title>
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.19.0">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marks"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ececeb"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="brand/Grade-180.png"><link rel="icon" type="image/png" href="brand/Grade-192.png"><title>Marks</title>
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.20.0">
 <style>
 /* Marks 2.1 — the grade sheet on Studio Core 1.11 (floating cards over a fixed workspace).
    Workspace: the sheet card (#tcard) the full width of the screen, from under the top row of the cards down to the bottom margin.
@@ -74,8 +74,8 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .g tfoot td.st{z-index:4}
 .g td.ovr{color:var(--acc)}.g td.ovr::after{content:'•';margin-inline-start:4px}
 .g td.fail{color:var(--bad);font-weight:600}.g td.pass{color:var(--good);font-weight:600}
-.g td.tick{text-align:center;font-size:18px;color:var(--ink3);cursor:pointer}.g td.tick.on{color:var(--acc)}
-.g td.rh.pk{font-size:15px;color:var(--ink3)}.g td.rh.pk.on{color:var(--bad)}
+.g td.tick{text-align:center;font-size:var(--fh);color:var(--ink3);cursor:pointer}.g td.tick.on{color:var(--acc)}
+.g td.rh.pk{font-size:var(--fl);color:var(--ink3)}.g td.rh.pk.on{color:var(--bad)}
 .empty{padding:48px 24px;text-align:center;color:var(--ink2);display:flex;flex-direction:column;gap:12px;align-items:center}
 .empty .t24{color:var(--ink)}
 #ed{position:fixed;z-index:30;border:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--acc);background:var(--card);color:var(--ink);padding:0 6px;min-width:0;box-sizing:border-box;height:34px;font-size:var(--f);outline:none;unicode-bidi:plaintext}
@@ -87,7 +87,7 @@ table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-c
 .card h3{margin:0;font-size:var(--f);font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .tile{background:var(--btn);border-radius:var(--rb);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.tile b{overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:600;white-space:nowrap}.tile b i{font-style:normal;color:var(--ink3);font-weight:400;font-size:var(--f)}
+.tile b{overflow:hidden;text-overflow:ellipsis;font-size:var(--fh);font-weight:600;white-space:nowrap}.tile b i{font-style:normal;color:var(--ink3);font-weight:400;font-size:var(--f)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs);color:var(--ink2);font-weight:600}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .legend i.ln{height:0;border-top:2px dashed var(--ink);border-radius:0}
@@ -123,7 +123,7 @@ td.kpt{color:var(--on)}
 /* the button is Studio.anchorBtn and the bubble is placed with Studio.beside (core 1.14.0) */
 .kp{position:fixed;inset-inline-end:calc(2 * var(--m) + var(--sar));bottom:calc(var(--mb) + var(--m) + 36px);z-index:40;width:184px;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
 .kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;direction:ltr}
-.kpg button{height:40px;border-radius:var(--rb);border:0;background:var(--btn);font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.kpg button{height:40px;border-radius:var(--rb);border:0;background:var(--btn);font-size:var(--fh);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .kpg button:active{background:var(--btnh)}.kpg button.q{font-size:var(--fs);font-weight:600}
 .kpg button.go{background:var(--on);color:var(--onink)}
 .kpg svg.i{width:18px;height:18px}
@@ -216,7 +216,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 #login{position:fixed;inset:0;z-index:120;background:var(--canvas);display:flex;align-items:center;justify-content:center;padding:24px}
 #login .lc{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);padding:32px 24px}
 #login img{width:88px;height:88px;border-radius:20px}
-#login .t24{font-size:28px}
+#login .t24{font-size:var(--fh)}
 #login .gbtn{height:44px;padding:0 20px;border-radius:var(--rb);border:0;background:var(--btn);display:inline-flex;align-items:center;gap:12px;font-weight:600;color:var(--ink)}
 #login .gbtn svg{width:20px;height:20px}
 #login .err{color:var(--bad);font-size:var(--fs);font-weight:600;min-height:18px}
@@ -279,7 +279,7 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 </head>
 <body>
 <div id="login"><div class="lc">
-  <img src="apple-touch-icon.png" alt="">
+  <img src="brand/Grade-180.png" alt="">
   <span class="t24">Marks</span>
   <span class="lab" id="lgSub"></span>
   <button class="gbtn" id="gIn" hidden><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span id="gInT"></span></button>
@@ -332,8 +332,8 @@ button.btn[disabled]{opacity:.35;pointer-events:none}
 <div class="kp ul" id="kp" hidden>
   <div class="kpg" id="kpg"></div>
 </div>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.19.0"></script>
-<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.19.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.20.0"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.20.0"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithRedirect,signInWithPopup,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
@@ -341,7 +341,7 @@ import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,co
 // The app lives on the Firebase Hosting domain so Google sign-in works in Safari and in the Home Screen app.
 if(location.hostname==='marks-512a7.web.app')location.replace('https://marks-512a7.firebaseapp.com'+location.pathname+location.search+location.hash);
 {
-const APP_VER='2.9.1';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
+const APP_VER='2.10.0';const APP='Marks', VER=APP_VER;  /* one number: shown at the bottom and compared by the update check */const ST=window.Studio;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1334,7 +1334,7 @@ function dlgImportStudents(rows,fname){
       <div class="row"><label class="fld"><span class="lab">${t('colName')}</span><select data-k="name">${opt(st.name,true)}</select></label><label class="fld"><span class="lab">${t('colName2')}</span><select data-k="name2">${opt(st.name2,true)}</select></label></div>
       <span class="lab">${t('impSPrev')}</span>
       <div class="pvw"><table class="pv"><tr><th>${t('colId')}</th><th>${t('colName')}</th><th>${t('colSec')}</th></tr>${M.slice(0,8).map(x=>`<tr><td dir="ltr">${esc(x.sid)}</td><td>${esc(x.name)}</td><td>${esc(x.sec)}</td></tr>`).join('')}</table></div>
-      <b style="font-size:14px">${esc(t('impSRes',ok.length-upd,upd,M.length-ok.length))}</b>`};
+      <b style="font-size:var(--f)">${esc(t('impSRes',ok.length-upd,upd,M.length-ok.length))}</b>`};
   dlg(t('impS'),'<div id="isB" style="display:flex;flex-direction:column;gap:12px"></div>',`<button class="btn" data-x>${t('cancel')}</button><button class="btn dark" id="isGo">${t('impSGo')}</button>`,d=>{
     d.classList.add('wide');const B=d.querySelector('#isB');B.innerHTML=body();
     B.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=+e.target.value;B.innerHTML=body()});
