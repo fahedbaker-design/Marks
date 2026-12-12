@@ -1,7 +1,7 @@
-// Marks service worker — caches the app shell, Studio Core and the Firebase SDK files, so the app opens without a connection.
+// Grade service worker — caches the app shell, Studio Core and the Firebase SDK files, so the app opens without a connection.
 // Firestore and sign-in traffic is never touched (Firestore keeps its own offline copy).
-const V='marks-2.10.0';
-// versioned files (Firebase SDK 13.4.0, Studio Core ?v=…) live in their own cache, kept across Marks versions
+const V='marks-2.11.0';
+// versioned files (Firebase SDK 13.4.0, Studio Core ?v=…) live in their own cache, kept across Grade versions
 const LIB='marks-lib';
 const CORE=['./','./index.html','./manifest.webmanifest','./brand/Grade-180.png','./brand/Grade-192.png','./brand/Grade-512.png'];
 const LIBS=['https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js',
