@@ -1,11 +1,11 @@
 // Grade service worker — caches the app shell, Studio Core and the Firebase SDK files, so the app opens without a connection.
 // Firestore and sign-in traffic is never touched (Firestore keeps its own offline copy).
-const V='marks-2.11.0';
+const V='marks-2.11.1';
 // versioned files (Firebase SDK 13.4.0, Studio Core ?v=…) live in their own cache, kept across Grade versions
 const LIB='marks-lib';
 const CORE=['./','./index.html','./manifest.webmanifest','./brand/Grade-180.png','./brand/Grade-192.png','./brand/Grade-512.png'];
 const LIBS=['https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js',
-  'https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.20.0','https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.20.0','https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.20.0'];
+  'https://fahedbaker-design.github.io/Studio-core/1/studio.css?v=1.20.1','https://fahedbaker-design.github.io/Studio-core/1/icons.js?v=1.20.1','https://fahedbaker-design.github.io/Studio-core/1/studio.js?v=1.20.1'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(V).then(c=>c.addAll(CORE)),
   // non-fatal: a library that can't be fetched now is cached the first time the page loads it
